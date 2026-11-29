@@ -23,12 +23,12 @@ export const BLOCK_GUIDES: Guide[] = [
 		slug: "iphone",
 		path: "/block-spam-calls/iphone",
 		section: "block",
-		title: "How to silence and block spam calls on iPhone",
+		title: "How to Stop Spam Calls on iPhone (2026 Guide)",
 		description:
-			"Use Silence Unknown Callers and related iPhone tools to send unknown numbers to voicemail, then add carrier filters. Follow Apple’s official steps, which can change with iOS versions.",
-		headline: "How to silence and block spam calls on iPhone",
+			"Learn how to reduce spam calls on your iPhone using built-in settings, free carrier tools and spam-blocking apps. Follow our step-by-step guide.",
+		headline: "How to stop spam calls on iPhone (2026 guide)",
 		answer:
-			"On iPhone, you can send calls from unknown numbers to voicemail with Apple’s unknown-caller controls, block specific numbers in the Phone app, and report junk in Messages. Pair that with your carrier’s free spam tools. Follow the current Apple Support article, because menu names change with iOS.",
+			"On iPhone, turn on Screen Unknown Callers (iOS 26) or Silence Unknown Callers, block specific numbers in the Phone app, turn on your carrier’s free spam filter, and add a call-blocking app under Settings → Apps → Phone → Call Blocking & Identification. Follow the current Apple Support article, because menu names change with iOS.",
 		schema: "HowTo",
 		howToName: "How to silence unknown callers on iPhone",
 		howToSteps: [
@@ -47,6 +47,10 @@ export const BLOCK_GUIDES: Guide[] = [
 			{
 				name: "Turn on your carrier’s free spam tools",
 				text: "Add AT&T ActiveArmor, Verizon Call Filter, T-Mobile Scam Shield, or your carrier’s equivalent, and review our carrier guides."
+			},
+			{
+				name: "Add a call-blocking app",
+				text: "Install a Call Directory app such as NoSpamCalls, then turn it on in Settings → Apps → Phone → Call Blocking & Identification. It blocks or labels known spam numbers before your phone rings."
 			}
 		],
 		crumbs: block("iphone", "iPhone"),
@@ -79,6 +83,13 @@ export const BLOCK_GUIDES: Guide[] = [
 				)
 			},
 			{
+				heading: "Add a spam-blocking app (Call Blocking & Identification)",
+				html: paragraphs(
+					'iPhone lets approved apps hand iOS a list of numbers to block or label. Install one, then turn it on in Settings → Apps → Phone → Call Blocking &amp; Identification. <a href="/iphone-app">NoSpamCalls for iPhone</a> blocks only confirmed spam (three or more separate FCC/FTC complaints on at least two different days), labels other reported numbers “Spam Risk”, and filters scam texts from unknown senders. Core blocking is free; it needs no account and collects no data.',
+					'Compare options in our <a href="/best-spam-call-blockers">best spam call blockers for iPhone</a> guide. For texts, see <a href="/spam-text-blocker">how to block spam texts on iPhone</a>.'
+				)
+			},
+			{
 				heading: "Add carrier tools, then report serious scams",
 				html: paragraphs(
 					'Your carrier can label or block many scam-likely calls on the network. See our guides for <a href="/block-spam-calls/att">AT&amp;T</a>, <a href="/block-spam-calls/verizon">Verizon</a>, and <a href="/block-spam-calls/t-mobile">T-Mobile</a>, or [[fccBlocking]] for a broader list.',
@@ -87,6 +98,9 @@ export const BLOCK_GUIDES: Guide[] = [
 			}
 		],
 		related: [
+			{ href: "/iphone-app", label: "NoSpamCalls spam call blocker for iPhone" },
+			{ href: "/spam-text-blocker", label: "Spam text blocker for iPhone" },
+			{ href: "/best-spam-call-blockers", label: "Best spam call blockers for iPhone" },
 			{ href: "/block-spam-calls/android", label: "Block spam calls on Android" },
 			{ href: "/block-spam-calls/att", label: "AT&T ActiveArmor" },
 			{ href: "/block-spam-calls/verizon", label: "Verizon Call Filter" },

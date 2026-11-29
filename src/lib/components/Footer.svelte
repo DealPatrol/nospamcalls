@@ -35,7 +35,7 @@
 			<nav aria-label="About">
 				<strong>More</strong>
 				<a href="/business">Free Scam Likely check</a>
-				<a href="/app">NoSpamCalls Pro early access</a>
+				<a href="/iphone-app">NoSpamCalls for iPhone</a> · <a href="/app">Website automation early access</a>
 				<a href="/support">iPhone app support</a>
 				<a href="/privacy">Privacy</a>
 				<a href="/terms">Terms</a>
