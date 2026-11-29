@@ -5,25 +5,28 @@ import { toNanpInt } from '#lib/nanp';
 
 /**
  * Two-tier feed for the NoSpamCalls iOS Call Directory extension (format 2).
- *  - blocked: numbers with repeated FCC/FTC complaints (>= BLOCK_THRESHOLD) — the app blocks these.
- *  - labeled: numbers with a single complaint — the app lets them ring, labeled "Reported spam".
+ *  - blocked: CONFIRMED spam only (App Store Guideline 2.5.12): at least BLOCK_MIN_COMPLAINTS separate FCC/FTC
+ *    consumer complaints (unique complaint IDs) filed on at least 2 different days. The app blocks these.
+ *  - labeled: every other reported number. The app lets them ring with the category label "Spam Risk".
+ * No names, owners or businesses are ever sent: numbers only. No prefix/range entries.
  * Each list is 11-digit NANP integers (1 + NPA + NXX + XXXX), deduplicated and strictly ascending,
  * the order CXCallDirectoryExtensionContext requires. A number never appears in both lists.
  */
 const FORMAT_VERSION = 2;
-const BLOCK_THRESHOLD = 2;
+const BLOCK_MIN_COMPLAINTS = 3;
+const CRITERIA = 'blocked = 3+ separate FCC/FTC consumer complaints filed on 2+ different days; labeled = any other FCC/FTC complaint';
 const CACHE = 'public, max-age=3600, s-maxage=21600';
 
 export const GET: RequestHandler = async ({ request }) => {
-	let rows: { e164: string; total_gov_count: number }[];
+	let rows: { e164: string; total_gov_count: number; multi_day: boolean }[];
 	let updatedAt: string | null = null;
 	try {
 		const sql = sqlClient();
 		const [list, meta] = await Promise.all([
-			sql`SELECT e164, total_gov_count FROM gov_spam_numbers WHERE total_gov_count > 0`,
+			sql`SELECT e164, total_gov_count, (last_reported_at::date > first_reported_at::date) AS multi_day FROM gov_spam_numbers WHERE total_gov_count > 0`,
 			sql`SELECT max(updated_at) AS updated_at FROM gov_spam_numbers`
 		]);
-		rows = list as { e164: string; total_gov_count: number }[];
+		rows = list as { e164: string; total_gov_count: number; multi_day: boolean }[];
 		const u = (meta[0] as { updated_at: unknown } | undefined)?.updated_at;
 		updatedAt = u ? new Date(String(u)).toISOString() : null;
 	} catch (err) {
@@ -34,21 +37,21 @@ export const GET: RequestHandler = async ({ request }) => {
 		});
 	}
 
-	// Several e164 spellings can map to one integer; keep the highest complaint count.
-	const counts = new Map<number, number>();
+	// Several e164 spellings can map to one integer; a number is confirmed if any spelling meets the rule.
+	const confirmed = new Map<number, boolean>();
 	for (const r of rows) {
 		const n = toNanpInt(r.e164);
 		if (n === null) continue;
-		const c = Number(r.total_gov_count) || 0;
-		counts.set(n, Math.max(counts.get(n) ?? 0, c));
+		const ok = (Number(r.total_gov_count) || 0) >= BLOCK_MIN_COMPLAINTS && r.multi_day === true;
+		confirmed.set(n, (confirmed.get(n) ?? false) || ok);
 	}
 	const blocked: number[] = [];
 	const labeled: number[] = [];
-	for (const [n, c] of counts) (c >= BLOCK_THRESHOLD ? blocked : labeled).push(n);
+	for (const [n, ok] of confirmed) (ok ? blocked : labeled).push(n);
 	blocked.sort((a, b) => a - b);
 	labeled.sort((a, b) => a - b);
 
-	const digest = createHash('sha1').update(`${BLOCK_THRESHOLD}|${blocked.join(',')}|${labeled.join(',')}`).digest('hex').slice(0, 20);
+	const digest = createHash('sha1').update(`${CRITERIA}|${blocked.join(',')}|${labeled.join(',')}`).digest('hex').slice(0, 20);
 	const etag = `"cd${FORMAT_VERSION}-${digest}"`;
 	const headers: Record<string, string> = {
 		'Content-Type': 'application/json; charset=utf-8',
@@ -67,7 +70,9 @@ export const GET: RequestHandler = async ({ request }) => {
 		version: etag.slice(1, -1),
 		updatedAt,
 		source: 'FCC Consumer Complaints + FTC Do Not Call reports via nospamcalls.org',
-		threshold: BLOCK_THRESHOLD,
+		threshold: BLOCK_MIN_COMPLAINTS,
+		criteria: CRITERIA,
+		label: 'Spam Risk',
 		counts: { blocked: blocked.length, labeled: labeled.length },
 		blocked,
 		labeled

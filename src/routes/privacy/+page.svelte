@@ -14,7 +14,7 @@
 
 <article class="prose">
 	<h1>Privacy policy</h1>
-	<p class="muted">Last updated: November 26, 2026</p>
+	<p class="muted">Last updated: November 28, 2026</p>
 	<p>
 		NoSpamCalls is a free website for looking up and reporting phone numbers and for publishing practical
 		guides. This policy explains what we collect and why. It is not legal advice.
@@ -125,23 +125,29 @@
 
 	<h2 id="ios-app">NoSpamCalls iPhone app</h2>
 	<p>
-		The NoSpamCalls: Robocall Blocker iPhone app is built to work without an account. Apart from the optional burner
-		number described below, nothing you enter in it is sent to us.
+		The NoSpamCalls: Robocall Blocker iPhone app works without an account and <strong>does not collect personal
+		data</strong>. Its App Store privacy label is “Data Not Collected.” Nothing you enter in the app is sent to us.
 	</p>
 	<ul>
 		<li>
-			<strong>Stays on your iPhone:</strong> your personal blocklist, blocked prefixes, custom text rules, exposure
+			<strong>Stays on your iPhone:</strong> your personal blocklist, Never Block list, custom text rules, exposure
 			checklist, opt-out progress, TCPA evidence log, family checklist, and settings. Saved passwords are stored in the
 			iOS Keychain on your device and can be protected with Face ID.
 		</li>
 		<li>
 			<strong>Spam-number updates:</strong> the app downloads the public list at <code>/api/call-directory.json</code>.
-			That request contains no personal information beyond what any web request includes (such as IP address and
-			user-agent, which our host may log).
+			The request carries no personal information, no account and no device identifier. Like any web request it reaches
+			our host with an IP address and user-agent; our host may keep short-lived operational logs for security, and we do
+			not use them to identify you, link them to you, or build profiles.
 		</li>
 		<li>
-			<strong>Call blocking:</strong> iOS gives the app’s Call Directory extension a list of numbers to block. The app
-			never sees your call history, contacts, or who calls you.
+			<strong>What gets blocked:</strong> only confirmed spam, meaning numbers with three or more separate FCC or FTC
+			consumer complaints filed on at least two different days. Other reported numbers ring with the category label
+			“Spam Risk.” The list holds phone numbers only, never names, owners or addresses.
+		</li>
+		<li>
+			<strong>Call blocking:</strong> iOS gives the app’s Call Directory extension a list of numbers to block or label.
+			The app never sees your call history, contacts, or who calls you, so it cannot count blocked calls.
 		</li>
 		<li>
 			<strong>Text filtering:</strong> iOS asks the app’s message filter to sort texts from unknown senders. It runs only
@@ -154,20 +160,15 @@
 			never leaves your iPhone.
 		</li>
 		<li>
-			<strong>Burner number (optional, Pro + Burner only):</strong> if you turn on a burner number, the app sends us a
-			random install ID, the area code you pick, the phone number you want burner calls forwarded to, your call-handling
-			choice (forward or voicemail), and your App Store subscription transaction so we can confirm the subscription. We
-			buy and operate the number through our telephone carrier, Twilio. Calls and texts to the burner number are
-			processed by Twilio: calls are forwarded to your number or recorded as voicemail, and we store texts received
-			(sender number and message), voicemail recordings (caller number, length, and audio), and monthly call minutes so
-			the app can show them to you. Your main phone line is never forwarded through us. When you burn the number,
-			release it, or your Pro + Burner subscription ends (after a 3-day grace period), we release the number and delete
-			its stored texts, voicemails, recordings, and forwarding number. We do not sell this data or use it for advertising.
+			<strong>Purchases:</strong> subscriptions are processed by Apple with StoreKit on your device. We do not receive
+			your payment details, your Apple Account, or your purchase history.
 		</li>
+		<li><strong>No tracking:</strong> the app has no ads, no analytics, no third-party SDKs and no tracking.</li>
 		<li>
-			<strong>Purchases:</strong> subscriptions are processed by Apple. We do not receive your payment details.
+			<strong>Future features:</strong> an optional second phone number is planned for a later version. It is not in the
+			current app. If we add it, it will be opt-in, and we will update this policy and the App Store privacy label
+			before it ships.
 		</li>
-		<li><strong>No tracking:</strong> the app has no ads, analytics, or tracking SDKs.</li>
 	</ul>
 	<p>Deleting the app, or using “Erase all data” in its settings, removes everything it stored on your device.</p>
 

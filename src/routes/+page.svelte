@@ -3,9 +3,10 @@
 	import SeoHead from "#lib/components/SeoHead.svelte";
 	import QuickBlock from "#lib/components/QuickBlock.svelte";
 	import EmailCaptureBar from "#lib/components/EmailCaptureBar.svelte";
-	import ProWaitlist from "#lib/components/ProWaitlist.svelte";
+	import AppCta from "#lib/components/AppCta.svelte";
 	import Faq from "#lib/components/Faq.svelte";
-	import { FREE_TODAY, PRO_FEATURES } from "#lib/content/pro";
+	import { FREE_TODAY } from "#lib/content/pro";
+	import { APP_FREE_FEATURES, APP_PRICING, APP_PRO_FEATURES, APP_STATUS_LABEL, APP_STORE_URL, APP_TRUST } from "#lib/content/iphone-app";
 	import { PAID_FEATURES, PAID_CHECKED } from "#lib/content/paid-features";
 	import { faqJsonLd, organizationJsonLd, websiteJsonLd } from "#lib/seo";
 	import { formatNational, e164ToSlug } from "#lib/phone";
@@ -25,7 +26,7 @@
 		},
 		{
 			q: "Is NoSpamCalls free?",
-			a: "Yes. The lookup, blocklist, Get Paid tools, data-broker opt-out kit, email shield, and phone setup wizard are free. Downloads and printables ask for your email once. NoSpamCalls Pro — automated call screening, done-for-you data-broker removal, and automated TCPA recovery — is not launched, has no price yet, and you can join the free early-access list."
+			a: "Yes. The lookup, blocklist, Get Paid tools, data-broker opt-out kit, email shield, and phone setup wizard are free. Downloads and printables ask for your email once. The NoSpamCalls iPhone app (coming soon to the App Store) has free core call blocking and scam-text filtering; NoSpamCalls Pro in the app is optional at $39.99/year with a 7-day free trial, or $4.99/month."
 		},
 		{
 			q: "Can I get money from robocallers?",
@@ -95,25 +96,32 @@
 
 <QuickBlock heading="A spam call got through? Block it so it won’t again" />
 
-<section id="free-vs-pro">
-	<h2>What’s free today vs. coming in NoSpamCalls Pro</h2>
+<AppCta source="home_quickblock" />
+
+<section id="iphone-app">
+	<h2>NoSpamCalls for iPhone <span class="pill">{APP_STATUS_LABEL}</span></h2>
+	<p>Blocks confirmed spam calls, labels other reported numbers “Spam Risk”, and filters scam texts from unknown senders, right inside the Phone and Messages apps. {APP_TRUST}</p>
 	<div class="hero-grid">
 		<div class="tool-card">
-			<p class="answer-label">Free now</p>
-			<ul>
-				{#each FREE_TODAY as f}
-					<li><a href={f.href}><strong>{f.label}</strong></a> — {f.text}</li>
-				{/each}
-			</ul>
+			<p class="answer-label">Free in the app</p>
+			<ul>{#each APP_FREE_FEATURES as f}<li><strong>{f.label}</strong> — {f.text}</li>{/each}</ul>
 		</div>
 		<div class="tool-card">
-			<p class="answer-label">Pro · coming soon (no price yet, nothing charged)</p>
-			<ul>
-				{#each PRO_FEATURES as f}<li><strong>{f.label}</strong> — {f.text}</li>{/each}
-			</ul>
+			<p class="answer-label">NoSpamCalls Pro · {APP_PRICING.annual} ({APP_PRICING.annualTrial}) or {APP_PRICING.monthly}</p>
+			<ul>{#each APP_PRO_FEATURES as f}<li><strong>{f.label}</strong> — {f.text}</li>{/each}</ul>
+			<p class="muted small">Optional, billed through your Apple Account. Cancel anytime in Settings.</p>
 		</div>
 	</div>
-	<ProWaitlist />
+	<p><a class="btn" href={APP_STORE_URL ?? "/iphone-app?ref=home"}>{APP_STORE_URL ? APP_STATUS_LABEL : "See the iPhone app"}</a></p>
+</section>
+
+<section id="free-tools">
+	<h2>Free on the website today</h2>
+	<ul>
+		{#each FREE_TODAY as f}
+			<li><a href={f.href}><strong>{f.label}</strong></a> — {f.text}</li>
+		{/each}
+	</ul>
 </section>
 
 <section>
@@ -172,6 +180,7 @@
 		<article class="card"><h3><a href="/spam-call-data">Live spam call data index</a></h3><p>Top reported numbers, area codes, and topics from federal complaints.</p></article>
 		<article class="card"><h3><a href="/compare">Best spam blockers compared</a></h3><p>Honest free vs. paid comparison with verified prices.</p></article>
 		<article class="card"><h3><a href="/report">Report a number</a></h3><p>Add a community report so the next person is warned.</p></article>
-		<article class="card"><h3><a href="/app">NoSpamCalls Pro early access</a></h3><p>Vote for the automated features you want. Free to join.</p></article>
+		<article class="card"><h3><a href="/iphone-app">NoSpamCalls for iPhone</a></h3><p>Free confirmed-spam call blocking and a scam text filter. Coming soon to the App Store.</p></article>
+		<article class="card"><h3><a href="/best-spam-call-blockers">Best spam call blockers for iPhone</a></h3><p>Prices, privacy and limits, side by side.</p></article>
 	</div>
 </section>

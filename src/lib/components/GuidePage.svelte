@@ -12,6 +12,7 @@
 	import SeoHead from "./SeoHead.svelte";
 	import TopicCta from "./TopicCta.svelte";
 	import EmailCaptureBar from "./EmailCaptureBar.svelte";
+	import AppCta from "./AppCta.svelte";
 
 	let { guide, origin }: { guide: Guide; origin: string } = $props();
 
@@ -75,6 +76,8 @@
 			href="/report"
 			label="Report a number"
 		/>
+	{:else if guide.path === "/block-spam-calls/iphone"}
+		<AppCta source="guide_iphone" />
 	{:else if guide.section === "block"}
 		<TopicCta
 			variant="protect"
@@ -142,6 +145,6 @@
 			href="/protect"
 			label="Get my plan"
 		/>
-		<p class="fine-print">Want it automated? <a href="/app#pro">Join the free NoSpamCalls Pro early-access list</a> and vote for the features you want. Compare options in our <a href="/compare">spam blocker comparison</a>.</p>
+		<p class="fine-print">On iPhone? <a href="/iphone-app">NoSpamCalls for iPhone</a> blocks confirmed spam calls and filters scam texts, with free core blocking. Compare options in our <a href="/compare">spam blocker comparison</a>.</p>
 	</div>
 </article>

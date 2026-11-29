@@ -3,6 +3,7 @@
 	import Breadcrumbs from "#lib/components/Breadcrumbs.svelte";
 	import Faq from "#lib/components/Faq.svelte";
 	import EmailCaptureBar from "#lib/components/EmailCaptureBar.svelte";
+	import AppCta from "#lib/components/AppCta.svelte";
 	import { postJson } from "#lib/account";
 	import { formatNational, e164ToSlug } from "#lib/phone";
 	import { breadcrumbJsonLd, faqJsonLd, howToJsonLd, webAppJsonLd, type Crumb } from "#lib/seo";
@@ -160,6 +161,7 @@
 				<a class="btn small secondary" href="https://reportfraud.ftc.gov/" rel="noopener noreferrer">Report to the FTC</a>
 				<a class="btn small secondary" href="/blocklist">Open my blocklist</a>
 			</div>
+			<AppCta heading="Get scam texts filtered automatically" body="NoSpamCalls for iPhone checks texts from unknown senders on your device and moves likely scams to Junk. It also blocks confirmed spam calls." source="text_scam_check" />
 		{:else}
 			<p class="muted">Your result appears here: a verdict, every red flag we found, each link’s domain age, and what to do next.</p>
 		{/if}

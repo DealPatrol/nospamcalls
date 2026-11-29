@@ -30,18 +30,25 @@
 		<li>Turn on <strong>NoSpamCalls</strong>.</li>
 	</ol>
 	<p>
-		Numbers with two or more complaints in the FCC Consumer Complaints data or the FTC Do Not Call
-		reports are blocked. Numbers with a single complaint ring with a “Reported spam” label and are
-		not blocked. You can add numbers to <strong>Never Block</strong> so they always ring, or
-		<strong>Pause</strong> blocking for 1 hour or 24 hours, on the Calls tab. Neighbor-spoof prefix
-		blocking (a whole 10,000-number range) is off unless you turn it on with a Pro subscription.
-		Emergency numbers such as 911 cannot be blocked.
+		<strong>Only confirmed spam is blocked.</strong> A number counts as confirmed spam when it has three
+		or more separate consumer complaints in the FCC Consumer Complaints data or the FTC Do Not Call
+		reports, filed on at least two different days. Every other reported number is not blocked: it
+		rings with the category label “Spam Risk” so you can decide. Labels are categories only; the app
+		never shows a name, business or owner. You can switch the list to labels only, add numbers to
+		<strong>Never Block</strong> so they always ring, or <strong>Pause</strong> blocking for 1 hour
+		or 24 hours, on the Calls tab. Numbers you add to your own blocklist are blocked because you chose
+		them. The app never blocks whole number ranges or prefixes. Emergency numbers such as 911 cannot be
+		blocked.
+	</p>
+	<p>
+		Spoofed calls can show any number, so no app can stop every spam call. If a legitimate caller is
+		labeled or blocked, add the number to Never Block and email us so we can review it.
 	</p>
 
 	<h2>Turn on scam-text filtering</h2>
 	<ol>
 		<li>Go to Settings → Apps → Messages → Unknown &amp; Spam.</li>
-		<li>Under SMS Filter, choose <strong>NoSpamCalls</strong>.</li>
+		<li>Under SMS Filtering, choose <strong>NoSpamCalls</strong>.</li>
 	</ol>
 	<p>
 		iOS only asks the filter about texts from unknown senders. It never sees iMessage or texts from
@@ -50,20 +57,21 @@
 
 	<h2>Subscriptions</h2>
 	<p>
-		Optional auto-renewing subscriptions are sold only through your Apple ID: NoSpamCalls Pro
-		($2.99/week, or $39.99/year with a 1-week free trial) and NoSpamCalls Pro + Burner ($4.99/week or
-		$69.99/year). Manage or cancel any time in Settings → your name → Subscriptions, or tap Restore
-		purchases / Manage subscription in the app. Refunds are handled by Apple. A burner number is
-		released when you burn or release it, when you erase all data, or within 3 days after the
-		subscription ends.
+		Core call blocking and scam-text filtering are free. <strong>NoSpamCalls Pro</strong> is an optional
+		auto-renewing subscription sold only through your Apple Account: <strong>$39.99 per year</strong>
+		(new subscribers get a 7-day free trial if eligible) or <strong>$4.99 per month</strong>. Pro adds an
+		unlimited personal blocklist, custom text-filter rules, a Face ID password vault and an unlimited
+		TCPA evidence log. Manage or cancel any time in Settings → your name → Subscriptions at least 24
+		hours before renewal, or tap Restore Purchases / Manage subscription in the app. Refunds are handled
+		by Apple.
 	</p>
 
 	<h2>Erase your data</h2>
 	<p>
-		The app does not use an account. Settings → <strong>Erase all data</strong> deletes what the app
-		stored on your iPhone, clears the Call Directory lists, and releases a burner number if you have
-		one (its texts and voicemails are deleted on our servers). It does not cancel a subscription.
-		Privacy policy: <a href="/privacy#ios-app">nospamcalls.org/privacy#ios-app</a>. Terms:
+		The app does not use an account and does not collect personal data. Settings →
+		<strong>Erase all data</strong> deletes what the app stored on your iPhone and clears the Call
+		Directory lists. It does not cancel a subscription. Privacy policy:
+		<a href="/privacy#ios-app">nospamcalls.org/privacy#ios-app</a>. Terms:
 		<a href="/terms#ios-subscriptions">nospamcalls.org/terms#ios-subscriptions</a>.
 	</p>
 </article>

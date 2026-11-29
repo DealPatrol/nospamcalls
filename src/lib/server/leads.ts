@@ -17,7 +17,9 @@ export const LEAD_MAGNETS = [
 	'voicemail_shield',
 	'neighbor_spoof',
 	'exposure_check',
-	'family_setup'
+	'family_setup',
+	'iphone_app_launch',
+	'burner_waitlist'
 ] as const;
 export type LeadMagnet = (typeof LEAD_MAGNETS)[number];
 

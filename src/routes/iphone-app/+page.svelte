@@ -1,0 +1,156 @@
+<script lang="ts">
+	import SeoHead from '#lib/components/SeoHead.svelte';
+	import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+	import Faq from '#lib/components/Faq.svelte';
+	import EmailCaptureBar from '#lib/components/EmailCaptureBar.svelte';
+	import {
+		APP_FREE_FEATURES,
+		APP_NAME,
+		APP_PRICING,
+		APP_PRO_FEATURES,
+		APP_STATUS_LABEL,
+		APP_STORE_URL,
+		APP_TRUST,
+		CONFIRMED_SPAM_RULE
+	} from '#lib/content/iphone-app';
+	import { breadcrumbJsonLd, faqJsonLd, type Crumb } from '#lib/seo';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+	const path = '/iphone-app';
+	const canonical = $derived(`${data.origin}${path}`);
+	const crumbs: Crumb[] = [
+		{ href: '/', label: 'Home' },
+		{ href: path, label: 'Spam call blocker for iPhone' }
+	];
+	const title = 'Spam Call Blocker for iPhone | NoSpamCalls';
+	const description =
+		'Block known spam calls, filter scam texts and keep your data private with NoSpamCalls for iPhone. Get started with free core blocking tools.';
+
+	const faqs = [
+		{
+			q: 'Is NoSpamCalls for iPhone free?',
+			a: `Yes. Confirmed-spam call blocking, “Spam Risk” labels, the scam text filter, Never Block, Pause and Check a Number are free. NoSpamCalls Pro is optional: ${APP_PRICING.annual} with a ${APP_PRICING.annualTrial} for eligible new subscribers, or ${APP_PRICING.monthly}. Cancel anytime in your iPhone’s Settings.`
+		},
+		{
+			q: 'Which calls does it block?',
+			a: `Only confirmed spam: numbers with ${CONFIRMED_SPAM_RULE}. Every other reported number still rings, labeled “Spam Risk”, so a real caller is never silently dropped. It never blocks whole prefixes or number ranges.`
+		},
+		{
+			q: 'Does it read my texts or contacts?',
+			a: 'No. iOS only shows the filter texts from unknown senders, and the check runs on your iPhone. It never sees iMessages or texts from your contacts, and the app never asks for your contacts.'
+		},
+		{
+			q: 'Does it collect my data?',
+			a: 'No. There is no account, no analytics and no ads. The App Store privacy label is “Data Not Collected.” The app only downloads the public spam list.'
+		},
+		{
+			q: 'Will it show how many calls it blocked?',
+			a: 'No, because iOS doesn’t tell apps which calls were blocked, and we won’t show a made-up number. The app shows whether blocking is on and how fresh your spam list is.'
+		},
+		{
+			q: 'Can it stop every robocall?',
+			a: 'No app can. Scammers spoof random numbers, so pair NoSpamCalls with iOS Screen Unknown Callers and your carrier’s free spam filter. Our setup guide walks you through both.'
+		}
+	];
+</script>
+
+<SeoHead
+	{title}
+	{description}
+	{canonical}
+	type="website"
+	jsonLd={[breadcrumbJsonLd(data.origin, crumbs), faqJsonLd(faqs)]}
+/>
+<Breadcrumbs {crumbs} />
+
+<article class="prose">
+	<h1>Spam call blocker for iPhone</h1>
+	<p class="lede">
+		<strong>{APP_NAME}</strong> blocks confirmed spam calls, labels other reported numbers “Spam Risk”,
+		and sends scam texts from unknown senders to Junk. It works inside Apple’s own Phone and Messages
+		apps, with no account.
+	</p>
+	<p>
+		{#if APP_STORE_URL}
+			<a class="cta-button" href={`${APP_STORE_URL}?ct=iphone_app_page`}>{APP_STATUS_LABEL}</a>
+		{:else}
+			<span class="pill">{APP_STATUS_LABEL}</span> Leave your email below and we’ll send one message the
+			day it’s live.
+		{/if}
+	</p>
+
+	<div class="answer-box">
+		<p class="answer-label">In short</p>
+		<p>{APP_PRICING.summary} {APP_TRUST}</p>
+	</div>
+
+	{#if !APP_STORE_URL}
+		<EmailCaptureBar
+			headline="Get one email when NoSpamCalls hits the App Store"
+			sub="Plus the free Top-100 spammer blocklist (.vcf) you can use today. Unsubscribe anytime."
+			leadMagnet="iphone_app_launch"
+			button="Notify me"
+		/>
+	{/if}
+
+	<h2>What you get free</h2>
+	<ul>
+		{#each APP_FREE_FEATURES as f}<li><strong>{f.label}.</strong> {f.text}</li>{/each}
+	</ul>
+
+	<h2>NoSpamCalls Pro (optional)</h2>
+	<p>
+		<strong>{APP_PRICING.annual}</strong> with a {APP_PRICING.annualTrial} for eligible new subscribers,
+		or <strong>{APP_PRICING.monthly}</strong>. Billed through your Apple Account; cancel anytime in
+		Settings at least 24 hours before renewal.
+	</p>
+	<ul>
+		{#each APP_PRO_FEATURES as f}<li><strong>{f.label}.</strong> {f.text}</li>{/each}
+	</ul>
+
+	<h2>How the blocking works</h2>
+	<p>
+		The app uses Apple’s Call Directory extension. Every day it downloads a list built from public
+		FCC Consumer Complaints data and FTC Do Not Call reports. A number is blocked only when it is
+		confirmed spam: {CONFIRMED_SPAM_RULE}. All other reported numbers ring with the category label
+		“Spam Risk.” Labels are categories only; the app never shows a name, business or owner. You can
+		switch to labels only, add numbers to Never Block, or pause blocking.
+	</p>
+
+	<h2>Set it up in a minute</h2>
+	<ol>
+		<li>
+			Open the app and tap <strong>Enable Call Blocking</strong>, or go to Settings → Apps → Phone →
+			Call Blocking &amp; Identification → NoSpamCalls.
+		</li>
+		<li>
+			Turn on the scam text filter: Settings → Apps → Messages → Unknown &amp; Spam → SMS Filtering
+			→ NoSpamCalls.
+		</li>
+		<li>
+			Optional: turn on iOS Screen Unknown Callers and your carrier’s free spam filter. See our <a
+				href="/block-spam-calls/iphone"
+			>
+				iPhone spam call guide
+			</a>.
+		</li>
+	</ol>
+
+	<h2>Built for privacy</h2>
+	<p>
+		No account, no contacts access, no call forwarding, no ads and no analytics. Your blocklist and
+		settings stay on your iPhone. Read the <a href="/privacy#ios-app">app privacy policy</a> and
+		<a href="/support">app support page</a>.
+	</p>
+
+	<h2>Free tools you can use right now</h2>
+	<ul>
+		<li><a href="/">Spam number lookup</a> backed by FCC and FTC complaints</li>
+		<li><a href="/text-scam-check">Scam text &amp; link checker</a></li>
+		<li><a href="/spam-text-blocker">How to block spam texts on iPhone</a></li>
+		<li><a href="/best-spam-call-blockers">Best spam call blockers for iPhone, compared</a></li>
+	</ul>
+
+	<Faq {faqs} />
+</article>

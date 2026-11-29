@@ -28,9 +28,10 @@
 
 <h1>NoSpamCalls Pro — free early access</h1>
 <p class="notice">
-	The <a href="/support">NoSpamCalls iPhone app</a> is already a separate product. If you use that
-	app, optional Pro and Pro + Burner plans are sold only through the App Store. This page is a free
-	waitlist for a future automated service on the website; joining it never charges you.
+	Looking for the iPhone app? <a href="/iphone-app">NoSpamCalls for iPhone</a> is a separate product,
+	coming soon to the App Store, with free core blocking and optional NoSpamCalls Pro at $39.99/year (7-day
+	free trial) or $4.99/month, sold only through the App Store. This page is a free waitlist for a future
+	automated service on the website; joining it never charges you.
 </p>
 <div class="answer-box">
 	<p class="answer-label">In short</p>

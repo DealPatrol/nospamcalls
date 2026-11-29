@@ -1,4 +1,5 @@
 <script lang="ts">
+	import AppCta from "#lib/components/AppCta.svelte";
 	import AdSlot from '#lib/components/AdSlot.svelte';
 	import AlertForm from '#lib/components/AlertForm.svelte';
 	import ReportForm from '#lib/components/ReportForm.svelte';
@@ -91,6 +92,8 @@
 	<a class="btn secondary" href={`/get-paid?number=${encodeURIComponent(data.e164)}#log`}>Log for TCPA claim</a>
 	{#if blockMsg}<span class="form-success" role="status">{blockMsg} <a href="/blocklist">Download .vcf</a></span>{/if}
 </div>
+
+<AppCta heading="Stop numbers like this before your iPhone rings" body="NoSpamCalls for iPhone blocks confirmed spam automatically and labels other reported numbers “Spam Risk”, using the same FCC and FTC complaint data." source="number_page" />
 
 {#if data.gov && data.gov.total_gov_count}
 	<section>

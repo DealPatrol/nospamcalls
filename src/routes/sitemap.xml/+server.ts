@@ -31,6 +31,10 @@ const STATIC_PATHS = [
 	"/exposure-check",
 	"/family-setup",
 	"/spam-calls",
+	"/iphone-app",
+	"/spam-text-blocker",
+	"/burner-phone-number",
+	"/best-spam-call-blockers",
 	...STATE_ENTRIES.map(stateSpamPath),
 	...SEO_HUB_PATHS,
 	...allGuidePaths()
