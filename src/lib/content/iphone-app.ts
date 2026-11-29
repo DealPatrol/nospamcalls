@@ -13,9 +13,12 @@ export const APP_STATUS_LABEL = APP_STORE_URL
 export const APP_PRICING = {
 	annual: '$39.99/year',
 	annualTrial: '7-day free trial',
+	/** $39.99 / 52 weeks, rounded to the cent. */
+	annualPerWeek: '$0.77/week',
 	monthly: '$4.99/month',
+	weekly: '$2.99/week',
 	summary:
-		'Free core blocking. Optional NoSpamCalls Pro: $39.99/year with a 7-day free trial, or $4.99/month.'
+		'Free core blocking. Optional NoSpamCalls Pro: $39.99/year with a 7-day free trial (best value, about $0.77/week), $4.99/month, or $2.99/week.'
 } as const;
 
 export const CONFIRMED_SPAM_RULE =

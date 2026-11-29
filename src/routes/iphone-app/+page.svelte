@@ -30,7 +30,7 @@
 	const faqs = [
 		{
 			q: 'Is NoSpamCalls for iPhone free?',
-			a: `Yes. Confirmed-spam call blocking, “Spam Risk” labels, the scam text filter, Never Block, Pause and Check a Number are free. NoSpamCalls Pro is optional: ${APP_PRICING.annual} with a ${APP_PRICING.annualTrial} for eligible new subscribers, or ${APP_PRICING.monthly}. Cancel anytime in your iPhone’s Settings.`
+			a: `Yes. Confirmed-spam call blocking, “Spam Risk” labels, the scam text filter, Never Block, Pause and Check a Number are free. NoSpamCalls Pro is optional: ${APP_PRICING.annual} with a ${APP_PRICING.annualTrial} for eligible new subscribers (best value, about ${APP_PRICING.annualPerWeek}), ${APP_PRICING.monthly}, or ${APP_PRICING.weekly}. Only the yearly plan has a free trial. Cancel anytime in your iPhone’s Settings.`
 		},
 		{
 			q: 'Which calls does it block?',
@@ -101,8 +101,9 @@
 
 	<h2>NoSpamCalls Pro (optional)</h2>
 	<p>
-		<strong>{APP_PRICING.annual}</strong> with a {APP_PRICING.annualTrial} for eligible new subscribers,
-		or <strong>{APP_PRICING.monthly}</strong>. Billed through your Apple Account; cancel anytime in
+		<strong>{APP_PRICING.annual}</strong> with a {APP_PRICING.annualTrial} for eligible new subscribers
+		(best value, about {APP_PRICING.annualPerWeek}), <strong>{APP_PRICING.monthly}</strong>, or
+		<strong>{APP_PRICING.weekly}</strong>. Only the yearly plan has a free trial. Billed through your Apple Account; cancel anytime in
 		Settings at least 24 hours before renewal.
 	</p>
 	<ul>
