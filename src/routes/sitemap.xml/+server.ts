@@ -21,6 +21,7 @@ const STATIC_PATHS = [
 	"/business",
 	"/business/missed-customer-calls",
 	"/app",
+	"/support",
 	"/privacy",
 	"/terms",
 	"/protect",

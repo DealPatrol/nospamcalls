@@ -2,7 +2,7 @@
 	import { page } from "$app/state";
 	import { onMount } from "svelte";
 
-	const hiddenOn = ["/protect", "/app", "/business", "/privacy", "/terms", "/report"];
+	const hiddenOn = ["/protect", "/app", "/business", "/privacy", "/terms", "/support", "/report"];
 	let visible = $state(false);
 	let dismissed = $state(true);
 
