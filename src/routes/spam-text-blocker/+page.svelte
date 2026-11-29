@@ -49,7 +49,7 @@
 		},
 		{
 			q: 'Is the NoSpamCalls text filter free?',
-			a: 'Yes, the built-in scam text filter is free in the app. NoSpamCalls Pro ($39.99/year with a 7-day free trial, or $4.99/month) adds your own custom keyword and sender rules.'
+			a: 'Yes, the built-in scam text filter is free in the app. NoSpamCalls Pro ($39.99/year with a 7-day free trial, $4.99/month, or $2.99/week) adds your own custom keyword and sender rules.'
 		}
 	];
 </script>

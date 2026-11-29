@@ -14,7 +14,7 @@
 
 <article class="prose">
 	<h1>Terms of use</h1>
-	<p class="muted">Last updated: November 28, 2026</p>
+	<p class="muted">Last updated: November 29, 2026</p>
 
 	<h2>Not legal advice</h2>
 	<p>
@@ -55,7 +55,8 @@
 		<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Standard End User License
 		Agreement</a> together with these terms. Core blocking tools are free. One optional auto-renewing subscription,
 		<strong>NoSpamCalls Pro</strong>, is purchased through your Apple Account at <strong>$39.99 per year</strong> (new
-		subscribers may be eligible for a 7-day free trial) or <strong>$4.99 per month</strong>. Prices are in US dollars
+		subscribers may be eligible for a 7-day free trial), <strong>$4.99 per month</strong>, or <strong>$2.99 per week</strong>.
+		Only the yearly plan includes a free trial. Prices are in US dollars
 		and may vary by region. A free trial converts to a paid subscription at the end of the trial unless you cancel at
 		least 24 hours before it ends. Payment is charged to your Apple Account at confirmation of purchase, and the
 		subscription renews automatically unless auto-renew is turned off at least 24 hours before the end of the current
