@@ -97,7 +97,7 @@
 
 	<AppCta
 		heading="Block the spam that already found you"
-		body="NoSpamCalls for iPhone blocks confirmed spam calls, labels other reported numbers “Spam Risk”, and filters scam texts, with free core blocking."
+		body="NoSpamCalls for iPhone blocks confirmed spam calls, labels other reported numbers “Spam Risk”, and filters scam texts, with a 7-day free trial."
 		source="burner_page"
 	/>
 

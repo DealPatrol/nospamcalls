@@ -25,12 +25,12 @@
 	];
 	const title = 'Spam Call Blocker for iPhone | NoSpamCalls';
 	const description =
-		'Block known spam calls, filter scam texts and keep your data private with NoSpamCalls for iPhone. Get started with free core blocking tools.';
+		'Block known spam calls, filter scam texts and keep your data private with NoSpamCalls for iPhone. Start with a free number scan, then try Pro free for 7 days.';
 
 	const faqs = [
 		{
 			q: 'Is NoSpamCalls for iPhone free?',
-			a: `Yes. Confirmed-spam call blocking, “Spam Risk” labels, the scam text filter, Never Block, Pause and Check a Number are free. NoSpamCalls Pro is optional: ${APP_PRICING.annual} with a ${APP_PRICING.annualTrial} for eligible new subscribers (best value, about ${APP_PRICING.annualPerWeek}), ${APP_PRICING.monthly}, or ${APP_PRICING.weekly}. Only the yearly plan has a free trial. Cancel anytime in your iPhone’s Settings.`
+			a: `The number scan, Check a Number, the TCPA Rights & Case Kit and the broker opt-out steps are free. Call blocking, “Spam Risk” labels and the scam text filter are NoSpamCalls Pro, which starts with a ${APP_PRICING.annualTrial} on every plan for eligible new subscribers, then ${APP_PRICING.annual} (best value, about ${APP_PRICING.annualPerWeek}), ${APP_PRICING.monthly}, or ${APP_PRICING.weekly}. If you don’t subscribe, Pro turns off and nothing is blocked or filtered. Cancel anytime in your iPhone’s Settings.`
 		},
 		{
 			q: 'Which calls does it block?',
@@ -99,12 +99,12 @@
 		{#each APP_FREE_FEATURES as f}<li><strong>{f.label}.</strong> {f.text}</li>{/each}
 	</ul>
 
-	<h2>NoSpamCalls Pro (optional)</h2>
+	<h2>NoSpamCalls Pro (7-day free trial)</h2>
 	<p>
-		<strong>{APP_PRICING.annual}</strong> with a {APP_PRICING.annualTrial} for eligible new subscribers
+		{APP_PRICING.trialAll} Then <strong>{APP_PRICING.annual}</strong>
 		(best value, about {APP_PRICING.annualPerWeek}), <strong>{APP_PRICING.monthly}</strong>, or
-		<strong>{APP_PRICING.weekly}</strong>. Only the yearly plan has a free trial. Billed through your Apple Account; cancel anytime in
-		Settings at least 24 hours before renewal.
+		<strong>{APP_PRICING.weekly}</strong>. Billed through your Apple Account; cancel anytime in
+		Settings at least 24 hours before the trial or period ends. If Pro ends, blocking, labels and text filtering turn off.
 	</p>
 	<ul>
 		{#each APP_PRO_FEATURES as f}<li><strong>{f.label}.</strong> {f.text}</li>{/each}

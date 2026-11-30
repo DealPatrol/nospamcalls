@@ -53,10 +53,10 @@
 	<p>
 		The NoSpamCalls: Robocall Blocker iPhone app is licensed to you under Apple’s
 		<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Standard End User License
-		Agreement</a> together with these terms. Core blocking tools are free. One optional auto-renewing subscription,
-		<strong>NoSpamCalls Pro</strong>, is purchased through your Apple Account at <strong>$39.99 per year</strong> (new
-		subscribers may be eligible for a 7-day free trial), <strong>$4.99 per month</strong>, or <strong>$2.99 per week</strong>.
-		Only the yearly plan includes a free trial. Prices are in US dollars
+		Agreement</a> together with these terms. The number scan, Check a Number and the TCPA Rights &amp; Case Kit are free. One optional auto-renewing subscription,
+		<strong>NoSpamCalls Pro</strong>, which provides call blocking, “Spam Risk” labels and the scam text filter, is purchased through your Apple Account at <strong>$39.99 per year</strong>,
+		<strong>$4.99 per month</strong>, or <strong>$2.99 per week</strong>.
+		Each plan includes a 7-day free trial for eligible new subscribers (one trial per subscription group). When Pro ends, blocking, labels and text filtering turn off. The TCPA Rights &amp; Case Kit is general information, not legal advice. Prices are in US dollars
 		and may vary by region. A free trial converts to a paid subscription at the end of the trial unless you cancel at
 		least 24 hours before it ends. Payment is charged to your Apple Account at confirmation of purchase, and the
 		subscription renews automatically unless auto-renew is turned off at least 24 hours before the end of the current

@@ -13,18 +13,39 @@ export const APP_STATUS_LABEL = APP_STORE_URL
 export const APP_PRICING = {
 	annual: '$39.99/year',
 	annualTrial: '7-day free trial',
+	/** Every plan (yearly, monthly, weekly) has the same 7-day free intro offer. */
+	trialAll: 'Every plan starts with a 7-day free trial for eligible new subscribers.',
 	/** $39.99 / 52 weeks, rounded to the cent. */
 	annualPerWeek: '$0.77/week',
 	monthly: '$4.99/month',
 	weekly: '$2.99/week',
 	summary:
-		'Free core blocking. Optional NoSpamCalls Pro: $39.99/year with a 7-day free trial (best value, about $0.77/week), $4.99/month, or $2.99/week.'
+		'Free number scan and TCPA rights kit. NoSpamCalls Pro (call blocking + scam text filter) starts with a 7-day free trial, then $39.99/year (best value, about $0.77/week), $4.99/month, or $2.99/week.'
 } as const;
 
 export const CONFIRMED_SPAM_RULE =
 	'three or more separate FCC/FTC consumer complaints filed on at least two different days';
 
 export const APP_FREE_FEATURES = [
+	{
+		label: 'Free number scan',
+		text: 'Enter your number and get a spam threat level, computed on your iPhone from public FCC/FTC complaint data and spoofing near your number. Every point is explained, and the number is never uploaded.'
+	},
+	{
+		label: 'Check a Number',
+		text: 'Look up any number against the same complaint data before you answer.'
+	},
+	{
+		label: 'TCPA Rights & Case Kit',
+		text: 'A plain-English guide to your rights with every source cited, stop scripts, a do-not-call letter, a case checklist and a 5-entry evidence log with PDF/CSV export. General information, not legal advice.'
+	},
+	{
+		label: 'Data broker opt-out steps',
+		text: 'Step-by-step opt-outs and deletion letters citing state privacy laws.'
+	}
+] as const;
+
+export const APP_PRO_FEATURES = [
 	{
 		label: 'Confirmed-spam call blocking',
 		text: `Built on Apple’s Call Directory. Only confirmed spam (${CONFIRMED_SPAM_RULE}) is blocked.`
@@ -38,23 +59,13 @@ export const APP_FREE_FEATURES = [
 		text: 'Texts from unknown senders are checked on your iPhone for toll, parcel, bank and crypto lures and sent to Junk.'
 	},
 	{
-		label: 'Never Block, Pause and Check a Number',
-		text: 'Keep your doctor’s office ringing, pause blocking for an hour, and look up any number.'
+		label: 'Your blocklist and rules',
+		text: 'Block any number, keyword or sender, with Never Block and Pause.'
 	},
 	{
-		label: 'Data broker opt-out steps',
-		text: 'Step-by-step opt-outs and deletion letters citing state privacy laws.'
+		label: 'Face ID password vault and unlimited evidence log',
+		text: 'Logins stay in your iPhone’s Keychain; log every illegal call.'
 	}
-] as const;
-
-export const APP_PRO_FEATURES = [
-	{
-		label: 'Unlimited personal blocklist',
-		text: 'Block every number that slips through (free: 10).'
-	},
-	{ label: 'Custom text filter rules', text: 'Your own keywords and senders filtered to Junk.' },
-	{ label: 'Face ID password vault', text: 'Logins stored only in your iPhone’s Keychain.' },
-	{ label: 'Unlimited TCPA evidence log', text: 'Document every illegal call for a claim.' }
 ] as const;
 
 export const APP_TRUST =
