@@ -28,7 +28,9 @@ const LINKS: Record<string, [string, string]> = {
 	tcpa: [S.TCPA_STATUTE, "47 U.S.C. § 227"],
 	fccDelivery: [S.FCC_DELIVERY, "the FCC guide to package delivery scams"],
 	uspis: [S.USPIS_SMISHING, "the U.S. Postal Inspection Service smishing alert"],
-	uspsHoliday: [S.USPS_HOLIDAY_2026, "USPS holiday scam tips (Nov. 24, 2026)"]
+	uspsHoliday: [S.USPS_HOLIDAY_2026, "USPS holiday scam tips (Nov. 24, 2026)"],
+	ftcDeactivate: [S.FTC_DEACTIVATE_2026, "the FTC alert “The FTC is not calling to deactivate your phone number” (Oct. 2026)"],
+	fccSpoofing: [S.FCC_SPOOFING, "the FCC guide to caller ID spoofing"]
 };
 
 /** Replace [[key]] placeholders with official links. Content is authored here, not user input. */

@@ -11,6 +11,8 @@ import {
 	FTC_REPORT,
 	FTC_TEXTS,
 	FCC_DELIVERY,
+	FCC_SPOOFING,
+	FTC_DEACTIVATE_2026,
 	USA_GOV,
 	USPIS_SMISHING,
 	USPS_HOLIDAY_2026
@@ -26,9 +28,9 @@ export const SCAMS_D: Guide[] = [
 		slug: "debt-collector",
 		path: "/scams/debt-collector",
 		section: "scams",
-		title: "Debt collector scams versus real collectors",
+		title: "Debt Collector Scams: How to Tell If a Debt Collector Is Real",
 		description:
-			"How to tell a fake debt collector from a legitimate one, what pressure tactics are red flags, and how to report problems to the CFPB and FTC. This is not legal advice.",
+			"Fake debt collector calling? Threats of arrest, gift-card or crypto demands, and refusing to send written validation are red flags. Here’s how to verify a collector and report scams to the CFPB and FTC.",
 		headline: "Debt collector calls: spotting scams and knowing official options",
 		answer:
 			"A caller who demands immediate payment by gift card or cryptocurrency, threatens arrest, or refuses to give a company name and mailing address is a major red flag. Real collection is subject to federal rules. Use CFPB and FTC resources, and get legal advice about your own debts.",
@@ -279,6 +281,87 @@ export const SCAMS_D: Guide[] = [
 			{ href: USPS_HOLIDAY_2026, label: "USPS: Tips to avoid holiday scams (Nov. 24, 2026)" },
 			{ href: FTC_TEXTS, label: "FTC Data Spotlight: Top text scams" },
 			{ href: FTC_REPORT, label: "FTC ReportFraud.ftc.gov" }
+		]
+	},
+	{
+		slug: "ftc-phone-deactivation",
+		path: "/scams/ftc-phone-deactivation",
+		section: "scams",
+		title: "“FTC” Call Saying Your Phone Number Will Be Deactivated? It’s a Scam",
+		description:
+			"A caller claims to be from the FTC and says your number is being used for fraud overseas and will be shut off? The FTC says it is not calling to deactivate phone numbers. Hang up. Here’s what to do.",
+		headline: "Fake FTC calls threatening to deactivate your phone number",
+		answer:
+			"A call claiming the FTC will deactivate your phone number because it was used in fraud is a government impersonation scam. The FTC says it is not calling people to deactivate their numbers, and real FTC staff will never threaten to cut off your phone, demand secrecy, ask for your ID, or ask for money. Hang up, do not call back any number the caller gives you, and report it at ReportFraud.ftc.gov.",
+		schema: "HowTo",
+		howToName: "What to do if a caller says the FTC will deactivate your phone number",
+		howToSteps: [
+			{ name: "Hang up", text: "End the call. Do not confirm your name, address, date of birth, or any ID number, and do not agree to be “transferred” to police or another agency." },
+			{ name: "Do not call back numbers they give you", text: "Scammers may tell you to look up or call a police department or agency number that leads back to them. If you want to check, find the agency’s contact information on its official .gov website yourself." },
+			{ name: "Never pay or send ID", text: "No real government agency asks for a “security deposit,” gift cards, crypto, a wire transfer, or a photo of your driver’s license to keep your phone number active." },
+			{ name: "Report it", text: "Report the call at ReportFraud.ftc.gov. If the caller ID was faked, you can also file a complaint with the FCC." }
+		],
+		crumbs: scam("ftc-phone-deactivation", "Fake FTC phone deactivation calls"),
+		faqs: [
+			{
+				q: "Does the FTC call to deactivate phone numbers?",
+				a: "No. The FTC published a consumer alert in October 2026 titled “The FTC is not calling to deactivate your phone number.” Any caller who says the FTC will shut off your number is an impersonator."
+			},
+			{
+				q: "Can the FTC shut off my phone service?",
+				a: "Your phone service is between you and your carrier. If you are worried about your account, call your carrier using the number on your bill or in its official app, not a number from the caller."
+			},
+			{
+				q: "The caller transferred me to a “police officer.” Was that real?",
+				a: "The FTC warns that this scam can include a transfer to a fake police officer who takes a “report,” collects personal information, and later threatens arrest unless you pay. That transfer is part of the scam."
+			},
+			{
+				q: "I already gave them my information or money. What now?",
+				a: "Contact your bank or card issuer right away using the number on your card, report the scam at ReportFraud.ftc.gov, and if you shared ID or your Social Security number, visit IdentityTheft.gov for a recovery plan."
+			}
+		],
+		sections: [
+			{
+				heading: "How the scam works",
+				html: block(
+					paragraphs(
+						"The caller says they are with the Federal Trade Commission and that someone in another country registered a phone using your name and number to scam people. To avoid having your number deactivated, you are told to file a report, often by being transferred to someone posing as a police officer, and to keep the call secret.",
+						"According to [[ftcDeactivate]], the impostors may read off fake badge numbers, ask for personal details and a copy of your ID, and later call back claiming you will be arrested unless you pay a “security deposit.”"
+					),
+					list([
+						"A threat to deactivate, suspend, or cancel your phone number.",
+						"A claim that your number or identity was used in crimes abroad.",
+						"A transfer to “police,” a “federal agent,” or a supervisor with a badge number.",
+						"Instructions to keep the call secret, stay on the line, or act today.",
+						"A request for ID photos, your Social Security number, or payment."
+					])
+				)
+			},
+			{
+				heading: "Why caller ID cannot prove it is real",
+				html: paragraphs(
+					"Scammers can fake the name and number that show on your screen, so a call that appears to come from a government office or police department can still be fraudulent. [[fccSpoofing]] explains how spoofing works and why you should not rely on caller ID alone.",
+					'Want to check a number? Look it up in our free <a href="/blocklist">spam number lookup</a>, which shows FCC and FTC complaint counts, or read our guide to <a href="/scams/social-security">fake Social Security calls</a>, which use the same playbook.'
+				)
+			},
+			{
+				heading: "How to report it",
+				html: paragraphs(
+					"Report the call at [[ftcReport]], including the number that called, the date, and what the caller said. You can also file a complaint with the [[fccComplaints]]. Our <a href=\"/report-spam-calls\">reporting guide</a> walks through each option."
+				)
+			}
+		],
+		related: [
+			{ href: "/scams/social-security", label: "Fake Social Security calls" },
+			{ href: "/scams/irs-tax", label: "Fake IRS and tax calls" },
+			{ href: "/blocklist", label: "Free spam number lookup" },
+			{ href: "/report-spam-calls", label: "How to report spam calls and texts" }
+		],
+		sources: [
+			{ href: FTC_DEACTIVATE_2026, label: "FTC: The FTC is not calling to deactivate your phone number (Oct. 2026)" },
+			{ href: FCC_SPOOFING, label: "FCC: Caller ID spoofing" },
+			{ href: FTC_REPORT, label: "FTC ReportFraud.ftc.gov" },
+			{ href: FCC_COMPLAINTS, label: "FCC consumer complaint center" }
 		]
 	}
 ];
