@@ -216,6 +216,43 @@ export const LEARN_GUIDES: Guide[] = [
 				)
 			},
 			{
+				heading: "Do Not Call: the 31-day and two-call rules",
+				html: list([
+					'Register free at [[dnc]]. Telemarketers must use a version of the registry no more than 31 days old, so allow 31 days for sales calls to stop. Registrations are honored indefinitely (<a href="https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200" rel="noopener">47 CFR 64.1200(c)(2)</a>).',
+					"The statute lets you sue if you received more than one telephone call within any 12-month period by or on behalf of the same entity in violation of the Do-Not-Call rules — actual damages or up to $500 per violation, up to three times that if willful or knowing. A company can defend itself by showing reasonable procedures (47 U.S.C. § 227(c)(5)).",
+					'The rules cover cell phones and, since the FCC’s <a href="https://docs.fcc.gov/public/attachments/FCC-23-107A1.pdf" rel="noopener">December 2023 order</a>, marketing texts. Calls from a company you bought from in the last 18 months (or asked about in the last 3), calls you gave written permission for, and tax-exempt nonprofits are not “telephone solicitations.”',
+					"Every telemarketer must keep its own do-not-call list, honor your request within a reasonable time not to exceed 10 business days, and keep honoring it for 5 years. On the call, it must give the caller’s name, the company’s name, and a phone number or address (47 CFR 64.1200(d))."
+				])
+			},
+			{
+				heading: "Saying stop: the 2026 revocation rules",
+				html: paragraphs(
+					'You can revoke consent to robocalls and robotexts at any time. Under the FCC’s order adopted September 30, 2026 (<a href="https://docs.fcc.gov/public/attachments/FCC-26-67A1.pdf" rel="noopener">FCC 26-67</a>, effective November 25, 2026), a caller may require you to use one disclosed method — a key-press or voice opt-out on the call, replying to a text with a standard word such as “stop,” “quit,” “end,” “revoke,” “opt out,” “cancel” or “unsubscribe,” or a website or phone number it provides. A caller that doesn’t designate a method must honor any reasonable request, within 10 business days. Revoking in response to telemarketing revokes consent to all of that caller’s telemarketing.'
+				)
+			},
+			{
+				heading: "Deadlines, courts and state laws",
+				html: list([
+					'Federal courts apply the four-year limit in <a href="https://www.law.cornell.edu/uscode/text/28/1658" rel="noopener">28 U.S.C. § 1658(a)</a> to TCPA claims (<a href="https://www.govinfo.gov/app/details/USCOURTS-ca2-10-03854" rel="noopener">Giovanniello v. ALM Media, 2d Cir. 2013</a>).',
+					'State and federal courts both hear TCPA cases (<a href="https://www.law.cornell.edu/supremecourt/text/10-1195" rel="noopener">Mims v. Arrow Financial Services, 2012</a>). Small claims rules and limits vary by state; check your local court.',
+					"The federal TCPA has no provision that shifts attorney’s fees to the company. Some state laws do: Florida’s Telephone Solicitation Act (Fla. Stat. § 501.059) awards fees to the prevailing party and, for texts, requires you to reply STOP first and wait 15 days; Maryland’s Stop the Spam Calls Act (Com. Law § 14-4503) is enforced under § 13-408, which allows reasonable fees; Oklahoma’s Telephone Solicitation Act (15 O.S. § 775C.6) provides $500 or actual damages, tripled if willful.",
+					'Since <a href="https://www.supremecourt.gov/opinions/20pdf/19-511_p86b.pdf" rel="noopener">Facebook v. Duguid (2021)</a>, an “autodialer” must use a random or sequential number generator, so autodialer claims are often disputed; prerecorded-voice and Do-Not-Call claims don’t depend on that definition.'
+				])
+			},
+			{
+				heading: "Don’t invite calls",
+				html: paragraphs(
+					'Courts have rejected claims from people who set out to attract calls in order to sue. In <a href="https://www.courtlistener.com/opinion/7321259/" rel="noopener">Stoops v. Wells Fargo Bank (W.D. Pa. 2016)</a>, a plaintiff who bought at least 35 cell phones to receive calls and file TCPA suits was found to lack standing. Tell the company to stop, write down what happens next, and keep blocking. Don’t give your number to a company to provoke calls.'
+				)
+			},
+			{
+				heading: "Finding a lawyer",
+				html: paragraphs(
+					'Your state bar’s lawyer referral service can connect you with a licensed attorney, and the <a href="https://www.consumeradvocates.org/find-an-attorney" rel="noopener">National Association of Consumer Advocates</a> lists consumer-protection lawyers by state. Many TCPA lawyers work on contingency; ask how they charge and get the fee agreement in writing. NoSpamCalls does not recommend specific lawyers and receives no referral fees.',
+					'The <a href="/iphone-app">NoSpamCalls iPhone app</a> includes a free Rights &amp; Case Kit: this guide with sources, stop scripts, a do-not-call letter, an evidence log with PDF/CSV export, and a case checklist that counts facts without predicting an outcome.'
+				)
+			},
+			{
 				heading: "Practical steps that do not require a lawsuit",
 				html: paragraphs(
 					'Register at [[dnc]]. Use <a href="/block-spam-calls">blocking tools</a>. <a href="/report-spam-calls">Report scams and robocalls</a> to the FTC and FCC. Those steps are available whether or not you ever speak with a lawyer.'
@@ -239,7 +276,11 @@ export const LEARN_GUIDES: Guide[] = [
 			{ href: FCC_STOP, label: "FCC: Stop unwanted robocalls and texts" },
 			{ href: FCC_UNWANTED, label: "FCC: Unlawful communications / unwanted communications" },
 			{ href: DNC, label: "National Do Not Call Registry" },
-			{ href: FCC_COMPLAINTS, label: "FCC consumer complaints" }
+			{ href: FCC_COMPLAINTS, label: "FCC consumer complaints" },
+			{ href: "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200", label: "47 CFR § 64.1200 (FCC telemarketing and robocall rules)" },
+			{ href: "https://docs.fcc.gov/public/attachments/FCC-26-67A1.pdf", label: "FCC 26-67 (revoking consent, effective Nov. 25, 2026)" },
+			{ href: "https://www.courtlistener.com/opinion/7321259/", label: "Stoops v. Wells Fargo Bank, N.A. (W.D. Pa. 2016)" },
+			{ href: "https://www.consumeradvocates.org/find-an-attorney", label: "NACA — Find an Attorney" }
 		]
 	}
 ];

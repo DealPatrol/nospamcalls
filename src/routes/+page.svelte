@@ -26,7 +26,7 @@
 		},
 		{
 			q: "Is NoSpamCalls free?",
-			a: "Yes. The lookup, blocklist, Get Paid tools, data-broker opt-out kit, email shield, and phone setup wizard are free. Downloads and printables ask for your email once. The NoSpamCalls iPhone app (coming soon to the App Store) has free core call blocking and scam-text filtering; NoSpamCalls Pro in the app is optional at $39.99/year with a 7-day free trial, $4.99/month, or $2.99/week."
+			a: "Yes. The lookup, blocklist, Get Paid tools, data-broker opt-out kit, email shield, and phone setup wizard are free. Downloads and printables ask for your email once. The NoSpamCalls iPhone app (coming soon to the App Store) has a free number scan and TCPA rights kit; call blocking and scam-text filtering are NoSpamCalls Pro, with a 7-day free trial on every plan, then $39.99/year, $4.99/month, or $2.99/week."
 		},
 		{
 			q: "Can I get money from robocallers?",

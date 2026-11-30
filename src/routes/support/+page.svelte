@@ -57,12 +57,12 @@
 
 	<h2>Subscriptions</h2>
 	<p>
-		Core call blocking and scam-text filtering are free. <strong>NoSpamCalls Pro</strong> is an optional
-		auto-renewing subscription sold only through your Apple Account: <strong>$39.99 per year</strong>
-		(new subscribers get a 7-day free trial if eligible), <strong>$4.99 per month</strong>, or
-		<strong>$2.99 per week</strong>. Only the yearly plan has a free trial. Pro adds an
-		unlimited personal blocklist, custom text-filter rules, a Face ID password vault and an unlimited
-		TCPA evidence log. Manage or cancel any time in Settings → your name → Subscriptions at least 24
+		The number scan, Check a Number and the TCPA Rights &amp; Case Kit are free. <strong>NoSpamCalls Pro</strong> is an
+		auto-renewing subscription sold only through your Apple Account: <strong>$39.99 per year</strong>,
+		<strong>$4.99 per month</strong>, or
+		<strong>$2.99 per week</strong>, each with a 7-day free trial for eligible new subscribers. Pro provides
+		confirmed-spam call blocking, “Spam Risk” labels, the scam text filter, your own blocklist and rules, a Face ID password vault and an unlimited
+		evidence log. If the trial ends without a subscription, or the subscription lapses, the app turns blocking, labels and text filtering off on its own. Manage or cancel any time in Settings → your name → Subscriptions at least 24
 		hours before renewal, or tap Restore Purchases / Manage subscription in the app. Refunds are handled
 		by Apple.
 	</p>

@@ -29,8 +29,8 @@
 <h1>NoSpamCalls Pro — free early access</h1>
 <p class="notice">
 	Looking for the iPhone app? <a href="/iphone-app">NoSpamCalls for iPhone</a> is a separate product,
-	coming soon to the App Store, with free core blocking and optional NoSpamCalls Pro at $39.99/year (7-day
-	free trial), $4.99/month, or $2.99/week, sold only through the App Store. This page is a free waitlist for a future
+	coming soon to the App Store, with a free number scan and NoSpamCalls Pro (7-day
+	free trial on every plan, then $39.99/year, $4.99/month, or $2.99/week), sold only through the App Store. This page is a free waitlist for a future
 	automated service on the website; joining it never charges you.
 </p>
 <div class="answer-box">

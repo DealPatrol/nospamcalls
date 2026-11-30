@@ -31,7 +31,8 @@
 	const PICKS: Pick[] = [
 		{
 			name: 'NoSpamCalls (our app)',
-			price: 'Free core blocking · Pro $39.99/yr with a 7-day free trial, $4.99/mo, or $2.99/wk',
+			price:
+				'Free number scan · Pro (blocking + text filter) 7-day free trial, then $39.99/yr, $4.99/mo, or $2.99/wk',
 			calls:
 				'Blocks confirmed spam (3+ FCC/FTC complaints on 2+ days); labels other reported numbers “Spam Risk”.',
 			texts: 'Free on-device scam text filter for unknown senders.',
@@ -85,7 +86,7 @@
 	const faqs = [
 		{
 			q: 'What is the best free spam call blocker for iPhone?',
-			a: 'Start with what’s built in: iOS 26 Screen Unknown Callers and your carrier’s free spam filter. Then add a Call Directory app. NoSpamCalls blocks confirmed spam and filters scam texts with free core blocking.'
+			a: 'Start with what’s built in: iOS 26 Screen Unknown Callers and your carrier’s free spam filter. Then add a Call Directory app. NoSpamCalls blocks confirmed spam and filters scam texts, with a 7-day free trial.'
 		},
 		{
 			q: 'Do spam blocker apps see my calls?',

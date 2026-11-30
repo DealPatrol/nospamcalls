@@ -145,6 +145,6 @@
 			href="/protect"
 			label="Get my plan"
 		/>
-		<p class="fine-print">On iPhone? <a href="/iphone-app">NoSpamCalls for iPhone</a> blocks confirmed spam calls and filters scam texts, with free core blocking. Compare options in our <a href="/compare">spam blocker comparison</a>.</p>
+		<p class="fine-print">On iPhone? <a href="/iphone-app">NoSpamCalls for iPhone</a> blocks confirmed spam calls and filters scam texts, with a 7-day free trial. Compare options in our <a href="/compare">spam blocker comparison</a>.</p>
 	</div>
 </article>
