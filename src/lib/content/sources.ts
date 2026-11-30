@@ -26,3 +26,4 @@ export const TCPA_STATUTE = "https://www.law.cornell.edu/uscode/text/47/227";
 export const FCC_DELIVERY = "https://www.fcc.gov/how-identify-and-avoid-package-delivery-scams";
 export const USPIS_SMISHING = "https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams";
 export const USPS_HOLIDAY_2026 = "https://about.usps.com/newsroom/national-releases/2026/1124-postal-services-share-tips-to-avoid-holiday-scams.htm";
+export const USTELECOM_LABELS = "https://ustelecom.org/the-industry-traceback-group-itg/call-labeling-and-blocking-points-of-contact/";
