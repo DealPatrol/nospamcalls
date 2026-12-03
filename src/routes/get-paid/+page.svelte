@@ -29,9 +29,9 @@
 		{ href: "/", label: "Home" },
 		{ href: "/get-paid", label: "Get paid from spam callers" }
 	];
-	const title = "Get Paid for Spam Calls: $500–$1,500 per Illegal Robocall (TCPA)";
+	const title = "Get Paid for Spam Calls & Texts: $500–$1,500 Each Under the TCPA";
 	const description =
-		"Yes, you can get money from illegal spam calls: the TCPA sets $500 per violation, up to $1,500 if willful. Check open settlements, estimate your claim, log calls free, and print a demand letter. Not legal advice.";
+		"Can you get paid for spam calls and texts? Often, yes: the TCPA allows $500 per illegal robocall or spam text, up to $1,500 if willful. Check open settlements, estimate your claim, and log calls free. Not legal advice.";
 	const canonical = $derived(`${data.origin}/get-paid`);
 	const DISCLAIMER =
 		"NoSpamCalls is not a law firm and does not give legal advice. Statutory amounts under 47 U.S.C. § 227 are legal maximums, not guaranteed recoveries.";

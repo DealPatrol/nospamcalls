@@ -18,13 +18,13 @@
 	);
 	const title = $derived(
 		code.kind === "toll-free"
-			? `Area code ${code.npa}: toll-free numbers, time zone notes, and reports`
-			: `Area code ${code.npa} (${place}): time zone, overlays, and reported calls`
+			? `${code.npa} calls: toll-free spam or real? Area code ${code.npa} reports`
+			: `Area code ${code.npa} spam calls? ${place} location & reports`
 	);
 	const description = $derived(
 		code.kind === "toll-free"
-			? `${code.npa} is an in-service North American toll-free code, not a state area code. See official NANPA facts and recent community reports. Caller ID can be spoofed.`
-			: `Area code ${code.npa} is an in-service U.S. geographic code in ${place}, in the ${code.timeZone} zone according to NANPA. See overlay notes and recent community reports. Caller ID can be spoofed.`
+			? `Getting calls from ${code.npa}? It is a toll-free code, not a state, and caller ID can be spoofed. See recent spam reports, look up the full number, and learn how to block it.`
+			: `Getting calls from area code ${code.npa}? It is an in-service code in ${place} (${code.timeZone} time, per NANPA), but caller ID is easily spoofed. See recent spam reports and how to block them.`
 	);
 	const headline = $derived(
 		code.kind === "toll-free" ? `Area code ${code.npa} (toll-free)` : `Area code ${code.npa} — ${place}`
