@@ -24,7 +24,7 @@
 	const description = $derived(
 		code.kind === "toll-free"
 			? `Getting calls from ${code.npa}? It is a toll-free code, not a state, and caller ID can be spoofed. See recent spam reports, look up the full number, and learn how to block it.`
-			: `Getting calls from area code ${code.npa}? It is an in-service code in ${place} (${code.timeZone} time, per NANPA), but caller ID is easily spoofed. See recent spam reports and how to block them.`
+			: `Getting calls from area code ${code.npa}? It is an in-service code in ${place} (${code.timeZone}, per NANPA), but caller ID is easily spoofed. See recent spam reports and how to block them.`
 	);
 	const headline = $derived(
 		code.kind === "toll-free" ? `Area code ${code.npa} (toll-free)` : `Area code ${code.npa} — ${place}`
