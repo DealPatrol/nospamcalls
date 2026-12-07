@@ -35,3 +35,9 @@ npm run dev
 ## Notes
 
 This site is not legal advice and does not guarantee that spam calls will stop. Comments are user-generated opinions. Advertisement areas are placeholders only; no ad network is connected.
+
+## iPhone call-directory feed
+
+`/api/call-directory.json` exposes a format-2 feed. FCC/FTC consumer reports are used for exact-number **Spam Risk** labels, not automatic blocking. The `independently-verified-v1` policy marker identifies the fail-open contract; the automatic block list is empty until an independently verified source is integrated. The app’s personal blocklist is separate.
+
+Run `npm run test:call-directory` with Node 24 to exercise the feed’s policy with synthetic numbers.

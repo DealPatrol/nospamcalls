@@ -20,11 +20,11 @@ export const APP_PRICING = {
 	monthly: '$4.99/month',
 	weekly: '$2.99/week',
 	summary:
-		'Free number scan and TCPA rights kit. NoSpamCalls Pro (call blocking + scam text filter) starts with a 7-day free trial, then $39.99/year (best value, about $0.77/week), $4.99/month, or $2.99/week.'
+		'Free number scan and TCPA rights kit. NoSpamCalls Pro (Spam Risk labels, personal blocklist and scam text filter) starts with a 7-day free trial, then $39.99/year (best value, about $0.77/week), $4.99/month, or $2.99/week.'
 } as const;
 
-export const CONFIRMED_SPAM_RULE =
-	'three or more separate FCC/FTC consumer complaints filed on at least two different days';
+export const PUBLIC_REPORTS_CALL_POLICY =
+	'Numbers in public FCC or FTC consumer reports can receive a “Spam Risk” label. These reports are not independent verification, so the app does not automatically block numbers from those reports.';
 
 export const APP_FREE_FEATURES = [
 	{
@@ -47,12 +47,8 @@ export const APP_FREE_FEATURES = [
 
 export const APP_PRO_FEATURES = [
 	{
-		label: 'Confirmed-spam call blocking',
-		text: `Built on Apple’s Call Directory. Only confirmed spam (${CONFIRMED_SPAM_RULE}) is blocked.`
-	},
-	{
 		label: '“Spam Risk” labels',
-		text: 'Other reported numbers still ring, labeled “Spam Risk”, so you decide.'
+		text: 'Numbers in public consumer reports still ring, labeled “Spam Risk”, so you decide.'
 	},
 	{
 		label: 'Scam text filter',
@@ -60,7 +56,7 @@ export const APP_PRO_FEATURES = [
 	},
 	{
 		label: 'Your blocklist and rules',
-		text: 'Block any number, keyword or sender, with Never Block and Pause.'
+		text: 'Choose exact phone numbers to block and set your own text keyword and sender rules. Use Never Block or Pause to adjust call protection.'
 	},
 	{
 		label: 'Face ID password vault and unlimited evidence log',

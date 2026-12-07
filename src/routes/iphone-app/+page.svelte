@@ -11,7 +11,7 @@
 		APP_STATUS_LABEL,
 		APP_STORE_URL,
 		APP_TRUST,
-		CONFIRMED_SPAM_RULE
+		PUBLIC_REPORTS_CALL_POLICY
 	} from '#lib/content/iphone-app';
 	import { breadcrumbJsonLd, faqJsonLd, type Crumb } from '#lib/seo';
 	import type { PageProps } from './$types';
@@ -25,16 +25,16 @@
 	];
 	const title = 'Spam Call Blocker for iPhone | NoSpamCalls';
 	const description =
-		'Block known spam calls, filter scam texts and keep your data private with NoSpamCalls for iPhone. Start with a free number scan, then try Pro free for 7 days.';
+		'Label suspected spam calls, block numbers you choose and filter scam texts with NoSpamCalls for iPhone. Start with a free number scan, then try Pro free for 7 days.';
 
 	const faqs = [
 		{
 			q: 'Is NoSpamCalls for iPhone free?',
-			a: `The number scan, Check a Number, the TCPA Rights & Case Kit and the broker opt-out steps are free. Call blocking, “Spam Risk” labels and the scam text filter are NoSpamCalls Pro, which starts with a ${APP_PRICING.annualTrial} on every plan for eligible new subscribers, then ${APP_PRICING.annual} (best value, about ${APP_PRICING.annualPerWeek}), ${APP_PRICING.monthly}, or ${APP_PRICING.weekly}. If you don’t subscribe, Pro turns off and nothing is blocked or filtered. Cancel anytime in your iPhone’s Settings.`
+			a: `The number scan, Check a Number, the TCPA Rights & Case Kit and the broker opt-out steps are free. Your personal call blocklist, “Spam Risk” labels and the scam text filter are NoSpamCalls Pro, which starts with a ${APP_PRICING.annualTrial} on every plan for eligible new subscribers, then ${APP_PRICING.annual} (best value, about ${APP_PRICING.annualPerWeek}), ${APP_PRICING.monthly}, or ${APP_PRICING.weekly}. If you don’t subscribe, Pro turns off and nothing is blocked or filtered. Cancel anytime in your iPhone’s Settings.`
 		},
 		{
 			q: 'Which calls does it block?',
-			a: `Only confirmed spam: numbers with ${CONFIRMED_SPAM_RULE}. Every other reported number still rings, labeled “Spam Risk”, so a real caller is never silently dropped. It never blocks whole prefixes or number ranges.`
+			a: `NoSpamCalls blocks exact numbers you personally add to your blocklist. ${PUBLIC_REPORTS_CALL_POLICY} It never blocks whole prefixes or number ranges.`
 		},
 		{
 			q: 'Does it read my texts or contacts?',
@@ -67,7 +67,7 @@
 <article class="prose">
 	<h1>Spam call blocker for iPhone</h1>
 	<p class="lede">
-		<strong>{APP_NAME}</strong> blocks confirmed spam calls, labels other reported numbers “Spam Risk”,
+		<strong>{APP_NAME}</strong> labels numbers from public reports “Spam Risk,” blocks numbers you choose,
 		and sends scam texts from unknown senders to Junk. It works inside Apple’s own Phone and Messages
 		apps, with no account.
 	</p>
@@ -113,10 +113,9 @@
 	<h2>How the blocking works</h2>
 	<p>
 		The app uses Apple’s Call Directory extension. Every day it downloads a list built from public
-		FCC Consumer Complaints data and FTC Do Not Call reports. A number is blocked only when it is
-		confirmed spam: {CONFIRMED_SPAM_RULE}. All other reported numbers ring with the category label
-		“Spam Risk.” Labels are categories only; the app never shows a name, business or owner. You can
-		switch to labels only, add numbers to Never Block, or pause blocking.
+		FCC Consumer Complaints data and FTC Do Not Call reports. {PUBLIC_REPORTS_CALL_POLICY}
+		Labels are categories only; the app never shows a name, business or owner. You can add exact numbers
+		to your personal blocklist or Never Block list, or pause blocking.
 	</p>
 
 	<h2>Set it up in a minute</h2>

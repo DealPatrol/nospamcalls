@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { PUBLIC_REPORTS_CALL_POLICY } from '#lib/content/iphone-app';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -30,10 +31,7 @@
 		<li>Turn on <strong>NoSpamCalls</strong>.</li>
 	</ol>
 	<p>
-		<strong>Only confirmed spam is blocked.</strong> A number counts as confirmed spam when it has three
-		or more separate consumer complaints in the FCC Consumer Complaints data or the FTC Do Not Call
-		reports, filed on at least two different days. Every other reported number is not blocked: it
-		rings with the category label “Spam Risk” so you can decide. Labels are categories only; the app
+		<strong>Only numbers you choose are blocked.</strong> {PUBLIC_REPORTS_CALL_POLICY} Labels are categories only; the app
 		never shows a name, business or owner. You can switch the list to labels only, add numbers to
 		<strong>Never Block</strong> so they always ring, or <strong>Pause</strong> blocking for 1 hour
 		or 24 hours, on the Calls tab. Numbers you add to your own blocklist are blocked because you chose
@@ -61,7 +59,7 @@
 		auto-renewing subscription sold only through your Apple Account: <strong>$39.99 per year</strong>,
 		<strong>$4.99 per month</strong>, or
 		<strong>$2.99 per week</strong>, each with a 7-day free trial for eligible new subscribers. Pro provides
-		confirmed-spam call blocking, “Spam Risk” labels, the scam text filter, your own blocklist and rules, a Face ID password vault and an unlimited
+		personal call blocking, “Spam Risk” labels, the scam text filter and your own rules, a Face ID password vault and an unlimited
 		evidence log. If the trial ends without a subscription, or the subscription lapses, the app turns blocking, labels and text filtering off on its own. Manage or cancel any time in Settings → your name → Subscriptions at least 24
 		hours before renewal, or tap Restore Purchases / Manage subscription in the app. Refunds are handled
 		by Apple.
