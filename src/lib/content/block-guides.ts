@@ -85,7 +85,7 @@ export const BLOCK_GUIDES: Guide[] = [
 			{
 				heading: "Add a spam-blocking app (Call Blocking & Identification)",
 				html: paragraphs(
-					'iPhone lets approved apps hand iOS a list of numbers to block or label. Install one, then turn it on in Settings → Apps → Phone → Call Blocking &amp; Identification. <a href="/iphone-app">NoSpamCalls for iPhone</a> blocks only confirmed spam (three or more separate FCC/FTC complaints on at least two different days), labels other reported numbers “Spam Risk”, and filters scam texts from unknown senders. It starts with a free number scan and a 7-day free trial of blocking; it needs no account and collects no data.',
+					'iPhone lets approved apps hand iOS a list of numbers to block or label. Install one, then turn it on in Settings → Apps → Phone → Call Blocking &amp; Identification. <a href="/iphone-app">NoSpamCalls for iPhone</a> labels exact numbers from public reports “Spam Risk,” blocks numbers you choose, and filters scam texts from unknown senders. It starts with a free number scan and a 7-day free trial of Pro for eligible new subscribers; it needs no account and collects no data.',
 					'Compare options in our <a href="/best-spam-call-blockers">best spam call blockers for iPhone</a> guide. For texts, see <a href="/spam-text-blocker">how to block spam texts on iPhone</a>.'
 				)
 			},

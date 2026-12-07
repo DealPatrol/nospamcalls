@@ -161,7 +161,7 @@
 				<a class="btn small secondary" href="https://reportfraud.ftc.gov/" rel="noopener noreferrer">Report to the FTC</a>
 				<a class="btn small secondary" href="/blocklist">Open my blocklist</a>
 			</div>
-			<AppCta heading="Get scam texts filtered automatically" body="NoSpamCalls for iPhone checks texts from unknown senders on your device and moves likely scams to Junk. It also blocks confirmed spam calls." source="text_scam_check" />
+			<AppCta heading="Get scam texts filtered automatically" body="NoSpamCalls for iPhone checks texts from unknown senders on your device and moves likely scams to Junk. It also labels numbers from public reports and lets you block numbers you choose." source="text_scam_check" />
 		{:else}
 			<p class="muted">Your result appears here: a verdict, every red flag we found, each link’s domain age, and what to do next.</p>
 		{/if}

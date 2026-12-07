@@ -100,7 +100,7 @@
 
 <section id="iphone-app">
 	<h2>NoSpamCalls for iPhone <span class="pill">{APP_STATUS_LABEL}</span></h2>
-	<p>Blocks confirmed spam calls, labels other reported numbers “Spam Risk”, and filters scam texts from unknown senders, right inside the Phone and Messages apps. {APP_TRUST}</p>
+	<p>Labels numbers from public reports “Spam Risk,” blocks numbers you choose, and filters scam texts from unknown senders, right inside the Phone and Messages apps. {APP_TRUST}</p>
 	<div class="hero-grid">
 		<div class="tool-card">
 			<p class="answer-label">Free in the app</p>
@@ -180,7 +180,7 @@
 		<article class="card"><h3><a href="/spam-call-data">Live spam call data index</a></h3><p>Top reported numbers, area codes, and topics from federal complaints.</p></article>
 		<article class="card"><h3><a href="/compare">Best spam blockers compared</a></h3><p>Honest free vs. paid comparison with verified prices.</p></article>
 		<article class="card"><h3><a href="/report">Report a number</a></h3><p>Add a community report so the next person is warned.</p></article>
-		<article class="card"><h3><a href="/iphone-app">NoSpamCalls for iPhone</a></h3><p>Free confirmed-spam call blocking and a scam text filter. Coming soon to the App Store.</p></article>
+		<article class="card"><h3><a href="/iphone-app">NoSpamCalls for iPhone</a></h3><p>Free number scan, with Spam Risk labels, personal call blocking and scam text filtering on Pro. Coming soon to the App Store.</p></article>
 		<article class="card"><h3><a href="/best-spam-call-blockers">Best spam call blockers for iPhone</a></h3><p>Prices, privacy and limits, side by side.</p></article>
 	</div>
 </section>
