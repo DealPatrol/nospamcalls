@@ -93,7 +93,7 @@
 	{#if blockMsg}<span class="form-success" role="status">{blockMsg} <a href="/blocklist">Download .vcf</a></span>{/if}
 </div>
 
-<AppCta heading="Stop numbers like this before your iPhone rings" body="NoSpamCalls for iPhone blocks confirmed spam automatically and labels other reported numbers “Spam Risk”, using the same FCC and FTC complaint data." source="number_page" />
+<AppCta heading="See Spam Risk labels on your iPhone" body="NoSpamCalls labels numbers from public FCC and FTC consumer reports and lets you block exact numbers you choose." source="number_page" />
 
 {#if data.gov && data.gov.total_gov_count}
 	<section>

@@ -34,7 +34,7 @@
 			price:
 				'Free number scan · Pro (blocking + text filter) 7-day free trial, then $39.99/yr, $4.99/mo, or $2.99/wk',
 			calls:
-				'Blocks confirmed spam (3+ FCC/FTC complaints on 2+ days); labels other reported numbers “Spam Risk”.',
+				'Labels numbers from public FCC/FTC consumer reports “Spam Risk” and blocks numbers you add to your personal blocklist.',
 			texts: 'Free on-device scam text filter for unknown senders.',
 			privacy: 'No account; App Store label “Data Not Collected”.',
 			limits:
@@ -86,7 +86,7 @@
 	const faqs = [
 		{
 			q: 'What is the best free spam call blocker for iPhone?',
-			a: 'Start with what’s built in: iOS 26 Screen Unknown Callers and your carrier’s free spam filter. Then add a Call Directory app. NoSpamCalls blocks confirmed spam and filters scam texts, with a 7-day free trial.'
+			a: 'Start with what’s built in: iOS 26 Screen Unknown Callers and your carrier’s free spam filter. Then add a Call Directory app. NoSpamCalls labels numbers from public reports, blocks numbers you choose and filters scam texts, with a 7-day free trial.'
 		},
 		{
 			q: 'Do spam blocker apps see my calls?',
@@ -175,7 +175,7 @@
 
 	<AppCta
 		heading="Try the privacy-first option"
-		body="NoSpamCalls for iPhone needs no account and collects no data. Only confirmed spam is blocked; other reported numbers ring labeled “Spam Risk”."
+		body="NoSpamCalls for iPhone needs no account and collects no data. Calls from reported numbers can ring with the “Spam Risk” label; personal blocklist entries are blocked."
 		source="best_blockers"
 	/>
 

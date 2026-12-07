@@ -20,7 +20,7 @@
 	const faqs = [
 		{
 			q: 'Is the NoSpamCalls burner number available now?',
-			a: 'Not yet. It’s planned for a future update of NoSpamCalls for iPhone. The first version focuses on blocking confirmed spam calls and filtering scam texts. Join the waitlist and we’ll email you once when it’s ready. Joining never charges you.'
+			a: 'Not yet. It’s planned for a future update of NoSpamCalls for iPhone. The first version focuses on labeling reported numbers, blocking numbers you choose and filtering scam texts. Join the waitlist and we’ll email you once when it’s ready. Joining never charges you.'
 		},
 		{
 			q: 'How much will it cost?',
@@ -97,7 +97,7 @@
 
 	<AppCta
 		heading="Block the spam that already found you"
-		body="NoSpamCalls for iPhone blocks confirmed spam calls, labels other reported numbers “Spam Risk”, and filters scam texts, with a 7-day free trial."
+		body="NoSpamCalls for iPhone labels numbers from public reports “Spam Risk,” blocks numbers you choose, and filters scam texts, with a 7-day free trial."
 		source="burner_page"
 	/>
 

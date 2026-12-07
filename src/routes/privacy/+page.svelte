@@ -141,9 +141,9 @@
 			not use them to identify you, link them to you, or build profiles.
 		</li>
 		<li>
-			<strong>What gets blocked:</strong> only confirmed spam, meaning numbers with three or more separate FCC or FTC
-			consumer complaints filed on at least two different days. Other reported numbers ring with the category label
-			“Spam Risk.” The list holds phone numbers only, never names, owners or addresses.
+			<strong>What gets blocked:</strong> numbers you add to your personal blocklist. Numbers in public FCC
+			or FTC consumer reports can receive the “Spam Risk” label, but these reports do not trigger automatic
+			blocking. The list holds phone numbers only, never names, owners or addresses.
 		</li>
 		<li>
 			<strong>Call blocking:</strong> iOS gives the app’s Call Directory extension a list of numbers to block or label.

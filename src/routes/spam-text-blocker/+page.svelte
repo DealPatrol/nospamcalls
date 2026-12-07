@@ -93,7 +93,7 @@
 
 	<AppCta
 		heading="Filter scam texts automatically"
-		body="NoSpamCalls for iPhone checks texts from unknown senders on your device for toll, parcel, bank and crypto lures and moves likely scams to Junk. It also blocks confirmed spam calls."
+		body="NoSpamCalls for iPhone checks texts from unknown senders on your device for toll, parcel, bank and crypto lures and moves likely scams to Junk. It also labels numbers from public reports and lets you block numbers you choose."
 		source="spam_text_blocker"
 	/>
 

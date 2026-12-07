@@ -3,7 +3,7 @@
 
 	let {
 		heading = 'Block spam calls automatically on your iPhone',
-		body = 'NoSpamCalls for iPhone blocks confirmed spam calls, labels other reported numbers “Spam Risk”, and filters scam texts from unknown senders, all on your device.',
+		body = 'NoSpamCalls for iPhone labels numbers from public reports “Spam Risk,” blocks numbers you choose, and filters scam texts from unknown senders, all on your device.',
 		source = 'site'
 	}: { heading?: string; body?: string; source?: string } = $props();
 	const href = $derived(

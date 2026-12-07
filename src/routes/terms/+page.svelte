@@ -61,8 +61,8 @@
 		least 24 hours before it ends. Payment is charged to your Apple Account at confirmation of purchase, and the
 		subscription renews automatically unless auto-renew is turned off at least 24 hours before the end of the current
 		period. You can manage or cancel it any time in Settings &gt; your name &gt; Subscriptions. Refunds are handled by
-		Apple under its policies. Call blocking is limited to confirmed spam (three or more separate FCC/FTC complaints on
-		at least two different days); other reported numbers are only labeled “Spam Risk.” Call and text filtering depend
+		Apple under its policies. Call blocking applies to numbers you add to your personal blocklist.
+		Numbers in public FCC or FTC consumer reports can be labeled “Spam Risk” without automatic blocking. Call and text filtering depend
 		on iOS features and public complaint data, and we cannot guarantee that every unwanted call or text is blocked or
 		that no wanted call or text is filtered.
 	</p>
