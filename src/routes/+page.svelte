@@ -47,13 +47,29 @@
 	jsonLd={[websiteJsonLd(data.origin), organizationJsonLd(data.origin), faqJsonLd(faqs)]}
 />
 
-<section class="hero">
-	<h1>Stop Spam Calls &amp; Claim Cash From Illegal Robocalls — Free</h1>
+<section class="hero premium-hero">
+	<p class="eyebrow">PHONE PRIVACY · FREE WEB TOOLS</p>
+	<h1>Take back control of your phone.</h1>
 	<p class="lede">
 		Look up any number against {data.gov.numbers ? nf(data.gov.numbers) : "thousands of"} numbers from FTC and FCC complaints, block
 		the worst offenders in one tap, and see which verified TCPA settlements you can claim.
 	</p>
+	<div class="launch-actions">
+		<a class="btn" href={APP_STORE_URL ?? "/iphone-app?ref=home_hero"}>{APP_STORE_URL ? "Get the iPhone app" : "Explore the iPhone app"}</a>
+		<a class="btn secondary" href="#lookup">Check a number for free</a>
+	</div>
+	<p class="launch-note">{APP_STATUS_LABEL} · Free web tools available now</p>
 	<div class="hero-grid">
+		<div class="tool-card" id="lookup">
+			<h2>Who called me? Free lookup</h2>
+			<SearchForm />
+			{#if data.gov.numbers}
+				<p class="muted">
+					{nf(data.gov.numbers)} numbers from {nf(data.gov.complaints)} FTC and FCC complaints, refreshed daily.
+					<a href="/spam-call-data">See the live data index</a>.
+				</p>
+			{/if}
+		</div>
 		<EmailCaptureBar
 			headline="Get the free Top-100 Active Spammers blocklist"
 			sub="Get the free Top-100 Active Spammers blocklist (.vcf), weekly scam alerts, and instant alerts when new $500–$1,500 TCPA settlements open."
@@ -66,17 +82,24 @@
 				<a class="btn secondary" href="/blocklist">How to import &amp; block it</a>
 			</div>
 		</EmailCaptureBar>
-		<div class="tool-card" id="lookup">
-			<h2>Who called me? Free lookup</h2>
-			<SearchForm />
-			{#if data.gov.numbers}
-				<p class="muted">
-					{nf(data.gov.numbers)} numbers from {nf(data.gov.complaints)} FTC and FCC complaints, refreshed daily.
-					<a href="/spam-call-data">See the live data index</a>.
-				</p>
-			{/if}
+	</div>
+</section>
+
+<section id="iphone-app">
+	<h2>NoSpamCalls for iPhone <span class="pill">{APP_STATUS_LABEL}</span></h2>
+	<p>Labels numbers from public reports “Spam Risk,” blocks numbers you choose, and filters scam texts from unknown senders, right inside the Phone and Messages apps. {APP_TRUST}</p>
+	<div class="hero-grid">
+		<div class="tool-card">
+			<p class="answer-label">Free in the app</p>
+			<ul>{#each APP_FREE_FEATURES as f}<li><strong>{f.label}</strong> — {f.text}</li>{/each}</ul>
+		</div>
+		<div class="tool-card">
+			<p class="answer-label">NoSpamCalls Pro · {APP_PRICING.annual} ({APP_PRICING.annualTrial}), {APP_PRICING.monthly} or {APP_PRICING.weekly}</p>
+			<ul>{#each APP_PRO_FEATURES as f}<li><strong>{f.label}</strong> — {f.text}</li>{/each}</ul>
+			<p class="muted small">Optional, billed through your Apple Account. Cancel anytime in Settings.</p>
 		</div>
 	</div>
+	<p><a class="btn" href={APP_STORE_URL ?? "/iphone-app?ref=home"}>{APP_STORE_URL ? APP_STATUS_LABEL : "See the iPhone app"}</a></p>
 </section>
 
 <section id="paid-app-features">
@@ -98,22 +121,7 @@
 
 <AppCta source="home_quickblock" />
 
-<section id="iphone-app">
-	<h2>NoSpamCalls for iPhone <span class="pill">{APP_STATUS_LABEL}</span></h2>
-	<p>Labels numbers from public reports “Spam Risk,” blocks numbers you choose, and filters scam texts from unknown senders, right inside the Phone and Messages apps. {APP_TRUST}</p>
-	<div class="hero-grid">
-		<div class="tool-card">
-			<p class="answer-label">Free in the app</p>
-			<ul>{#each APP_FREE_FEATURES as f}<li><strong>{f.label}</strong> — {f.text}</li>{/each}</ul>
-		</div>
-		<div class="tool-card">
-			<p class="answer-label">NoSpamCalls Pro · {APP_PRICING.annual} ({APP_PRICING.annualTrial}), {APP_PRICING.monthly} or {APP_PRICING.weekly}</p>
-			<ul>{#each APP_PRO_FEATURES as f}<li><strong>{f.label}</strong> — {f.text}</li>{/each}</ul>
-			<p class="muted small">Optional, billed through your Apple Account. Cancel anytime in Settings.</p>
-		</div>
-	</div>
-	<p><a class="btn" href={APP_STORE_URL ?? "/iphone-app?ref=home"}>{APP_STORE_URL ? APP_STATUS_LABEL : "See the iPhone app"}</a></p>
-</section>
+
 
 <section id="free-tools">
 	<h2>Free on the website today</h2>
@@ -184,3 +192,18 @@
 		<article class="card"><h3><a href="/best-spam-call-blockers">Best spam call blockers for iPhone</a></h3><p>Prices, privacy and limits, side by side.</p></article>
 	</div>
 </section>
+
+<style>
+	.premium-hero { background: radial-gradient(ellipse at top right, #173b70, transparent 65%), #080f1e; color: #f8fafc; border-radius: 24px; padding: clamp(1.25rem, 4vw, 3rem); margin-block: 1rem 2rem; }
+	.premium-hero h1 { color: #fff; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.08; letter-spacing: -0.04em; max-width: 16ch; }
+	.premium-hero .lede { color: #cbd5e1; max-width: 65ch; }
+	.eyebrow { color: #93c5fd; font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
+	.launch-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.25rem .5rem; }
+	.launch-actions .btn { background: #2563eb; color: white; border: 1px solid #60a5fa; }
+	.launch-actions .secondary { background: transparent; color: white; }
+	.launch-note { color: #cbd5e1; font-size: .875rem; }
+	.premium-hero .hero-grid { margin-top: 1.5rem; }
+	.premium-hero .tool-card { background: #fff; color: #0f172a; border-radius: 16px; padding: 1.25rem; }
+	.premium-hero .tool-card h2 { color: #0f172a; }
+	.premium-hero .tool-card .muted { color: #475569; }
+</style>
