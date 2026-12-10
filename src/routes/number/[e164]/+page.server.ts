@@ -25,6 +25,18 @@ export const load: PageServerLoad = async ({ params, url }) => {
 	const national = formatNational(e164);
 	const international = formatInternational(e164);
 	const path = `/number/${canonical}`;
+	// Searchers type numbers as 866-555-0100, so lead the title with that form for US/Canada numbers.
+	const digits = e164.replace(/\D/g, '');
+	const dashed = /^1\d{10}$/.test(digits)
+		? `${digits.slice(1, 4)}-${digits.slice(4, 7)}-${digits.slice(7)}`
+		: national;
+	const govCount = Number(gov?.total_gov_count ?? 0);
+	const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+	const title = govCount
+		? `${dashed}: Spam? ${plural(govCount, 'FTC/FCC complaint')}`
+		: summary.total
+			? `${dashed}: Spam? ${plural(Number(summary.total), 'caller report')}`
+			: `Who called from ${dashed}? Caller reports`;
 
 	return {
 		e164,
@@ -35,9 +47,10 @@ export const load: PageServerLoad = async ({ params, url }) => {
 		gov,
 		reported: url.searchParams.get('reported') === '1',
 		canonical: absoluteUrl(path),
-		title: `${national} caller reports — NoSpamCalls`,
+		dashed,
+		title: `${title} — NoSpamCalls`,
 		description: gov && gov.total_gov_count
-			? `${national} appears in ${gov.total_gov_count} FTC/FCC unwanted-call complaint${gov.total_gov_count === 1 ? '' : 's'}${gov.top_subject ? ` (latest topic: ${gov.top_subject})` : ''}${summary.total ? ` and ${summary.total} community report${summary.total === 1 ? '' : 's'}` : ''}. Block it free or log it for a TCPA claim.`
+			? `Who called from ${national}? It appears in ${gov.total_gov_count} FTC/FCC unwanted-call complaint${gov.total_gov_count === 1 ? '' : 's'}${gov.top_subject ? ` (latest topic: ${gov.top_subject})` : ''}${summary.total ? ` and ${summary.total} community report${summary.total === 1 ? '' : 's'}` : ''}. Block it free or log it for a TCPA claim.`
 			: summary.total
 				? `${national} has ${summary.total} community report${summary.total === 1 ? '' : 's'} on NoSpamCalls. See categories and recent comments, or add your own.`
 				: `${national} does not have community reports yet. Look up the number and add the first report if the call was unwanted.`

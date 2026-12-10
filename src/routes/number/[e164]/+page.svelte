@@ -83,7 +83,7 @@
 	</p>
 </div>
 <p class="lede">
-	{data.international}. Community reports are user-submitted opinions. NoSpamCalls does not verify the caller’s identity
+	Also written {data.dashed}, {data.international}, or {data.slug}. Community reports are user-submitted opinions. NoSpamCalls does not verify the caller’s identity
 	and cannot promise the calls will stop.
 </p>
 
