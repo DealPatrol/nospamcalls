@@ -30,7 +30,11 @@ const LINKS: Record<string, [string, string]> = {
 	uspis: [S.USPIS_SMISHING, "the U.S. Postal Inspection Service smishing alert"],
 	uspsHoliday: [S.USPS_HOLIDAY_2026, "USPS holiday scam tips (Nov. 24, 2026)"],
 	ftcDeactivate: [S.FTC_DEACTIVATE_2026, "the FTC alert “The FTC is not calling to deactivate your phone number” (Oct. 2026)"],
-	fccSpoofing: [S.FCC_SPOOFING, "the FCC guide to caller ID spoofing"]
+	fccSpoofing: [S.FCC_SPOOFING, "the FCC guide to caller ID spoofing"],
+	ftcLoanCalls: [S.FTC_LOAN_CALLS, "the FTC alert “Ignore unexpected calls about loans you didn’t apply for”"],
+	ftcLoanTexts: [S.NH_FTC_LOAN_TEXTS, "the FTC’s fake loan text alert (republished by the New Hampshire Banking Department)"],
+	tsrAdvanceFee: [S.TSR_ADVANCE_FEE, "the Telemarketing Sales Rule, 16 CFR 310.4(a)(4)"],
+	identityTheft: [S.IDENTITY_THEFT, "IdentityTheft.gov"]
 };
 
 /** Replace [[key]] placeholders with official links. Content is authored here, not user input. */

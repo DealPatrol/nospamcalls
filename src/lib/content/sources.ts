@@ -28,3 +28,7 @@ export const USPIS_SMISHING = "https://www.uspis.gov/news/scam-article/smishing-
 export const USPS_HOLIDAY_2026 = "https://about.usps.com/newsroom/national-releases/2026/1124-postal-services-share-tips-to-avoid-holiday-scams.htm";
 export const FTC_DEACTIVATE_2026 = "https://consumer.ftc.gov/consumer-alerts/2026/10/ftc-not-calling-deactivate-your-phone-number";
 export const FCC_SPOOFING = "https://www.fcc.gov/spoofing";
+export const FTC_LOAN_CALLS = "https://consumer.ftc.gov/consumer-alerts/2025/09/ignore-unexpected-calls-about-loans-you-didnt-apply";
+export const NH_FTC_LOAN_TEXTS = "https://www.banking.nh.gov/news-and-media/ftc-issues-consumer-alert-regarding-fake-loan-text-scams";
+export const TSR_ADVANCE_FEE = "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-310/section-310.4";
+export const IDENTITY_THEFT = "https://www.identitytheft.gov/";

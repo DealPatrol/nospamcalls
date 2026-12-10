@@ -13,6 +13,10 @@ import {
 	FCC_DELIVERY,
 	FCC_SPOOFING,
 	FTC_DEACTIVATE_2026,
+	FTC_LOAN_CALLS,
+	IDENTITY_THEFT,
+	NH_FTC_LOAN_TEXTS,
+	TSR_ADVANCE_FEE,
 	USA_GOV,
 	USPIS_SMISHING,
 	USPS_HOLIDAY_2026
@@ -362,6 +366,102 @@ export const SCAMS_D: Guide[] = [
 			{ href: FCC_SPOOFING, label: "FCC: Caller ID spoofing" },
 			{ href: FTC_REPORT, label: "FTC ReportFraud.ftc.gov" },
 			{ href: FCC_COMPLAINTS, label: "FCC consumer complaint center" }
+		]
+	},
+	{
+		slug: "loan-you-didnt-apply-for",
+		path: "/scams/loan-you-didnt-apply-for",
+		section: "scams",
+		title: "Call About a Loan You Didn’t Apply For? It’s a Scam",
+		description:
+			"Voicemail says you’re “prequalified” or “approved” for a loan you never applied for? The FTC says ignore it: don’t call back, don’t share your SSN or bank details, and never pay an upfront fee.",
+		headline: "Calls and voicemails about a loan you never applied for",
+		answer:
+			"An unexpected call or voicemail saying you are “prequalified” or “approved” for a loan you never applied for is a scam pattern the FTC warns about. The caller wants your Social Security number, bank account number, or birth date, or an upfront fee. Do not call back, not even to “opt out.” Block the number, and report it at ReportFraud.ftc.gov with the caller ID number and any callback number you were given.",
+		schema: "HowTo",
+		howToName: "What to do about calls for a loan you didn’t apply for",
+		howToSteps: [
+			{ name: "Don’t call back or press a key", text: "Calling back, or pressing a key to “opt out,” confirms a real person answers and can lead to more scam calls. Let unknown numbers go to voicemail." },
+			{ name: "Never share personal or bank details", text: "Do not give your Social Security number, bank account or card number, date of birth, or a one-time passcode to an unexpected loan caller." },
+			{ name: "Never pay a fee to get a loan", text: "A telemarketer who promises you a loan, or says you will very likely get one, cannot legally collect a fee before you receive it. An upfront “processing,” “insurance,” or “first payment” fee is a red flag." },
+			{ name: "Block the number and turn on filtering", text: "Block the number, then turn on your carrier’s free spam filter or your phone’s unknown-caller screening, since these callers rotate through many numbers." },
+			{ name: "Report it", text: "Report the call at ReportFraud.ftc.gov, including the caller ID number and any callback number. Forward loan scam texts to 7726 (SPAM)." }
+		],
+		crumbs: scam("loan-you-didnt-apply-for", "Calls about a loan you didn’t apply for"),
+		faqs: [
+			{
+				q: "Why am I getting calls about a loan I never applied for?",
+				a: "The FTC describes these as scam calls that start by saying you are “prequalified” for a loan. The goal is to get your Social Security number, bank account number, or birth date, or to get you to pay a fee. Getting the call does not mean anyone opened a loan in your name."
+			},
+			{
+				q: "Should I call back to get off their list?",
+				a: "No. The FTC says not to respond, even to opt out. A voicemail offering to remove you from the list if you call back is a pressure tactic, and calling back can lead to more scam calls."
+			},
+			{
+				q: "Is it legal for a loan company to charge a fee before I get the loan?",
+				a: "Not in a telemarketing call that promises a loan or says you are likely to get one. The FTC’s Telemarketing Sales Rule (16 CFR 310.4(a)(4)) bans asking for or taking payment in advance in that situation."
+			},
+			{
+				q: "I got a text about a loan application I didn’t start. Should I reply NO?",
+				a: "No. The FTC says not to reply or click links in a text about a loan you didn’t apply for. Delete it, report it with your phone’s “report junk” option or forward it to 7726, and report it at ReportFraud.ftc.gov."
+			},
+			{
+				q: "I already gave the caller my information. What now?",
+				a: "Go to IdentityTheft.gov for steps based on what you shared. If you gave a bank or card number or paid a fee, call your bank or card issuer right away using the number on your card or statement and ask about stopping or reversing the payment."
+			}
+		],
+		sections: [
+			{
+				heading: "What these calls sound like",
+				html: block(
+					paragraphs(
+						"According to [[ftcLoanCalls]], a typical example is a voicemail from an unknown number about a $52,000 loan you never asked for. The caller says you are “prequalified,” says the application is “almost finished,” and asks for a few more details over the phone."
+					),
+					list([
+						"You’re told you are prequalified, preapproved, or already approved, but you never applied.",
+						"The caller asks for your Social Security number, bank account number, or date of birth to “finish” the application.",
+						"Soft pressure lines such as “I hope you don’t miss out” or “no pressure.”",
+						"An offer to take you off the call list if you call back.",
+						"Repeated calls in the same day from different numbers.",
+						"A request for an upfront fee, insurance payment, or “first payment” before any money arrives."
+					])
+				)
+			},
+			{
+				heading: "Why blocking one number doesn’t stop them",
+				html: paragraphs(
+					"The FTC notes these callers often call several times a day from different numbers, and caller ID can be faked so the call looks local or looks like a real lender. [[fccSpoofing]] explains how that works. Blocking each number helps a little; turning on your carrier’s spam filter and your phone’s unknown-caller screening helps more. Our guides cover <a href=\"/block-spam-calls/iphone\">iPhone</a>, <a href=\"/block-spam-calls/verizon\">Verizon</a>, and <a href=\"/block-spam-calls/t-mobile\">T-Mobile</a> settings.",
+					"Want to see whether other people have reported the number? Search it in our free <a href=\"/blocklist\">spam number lookup</a>, which shows FTC and FCC complaint counts. If a sales caller keeps calling after you register at [[dnc]], you can <a href=\"/get-paid\">log the calls for a possible TCPA claim</a>."
+				)
+			},
+			{
+				heading: "The upfront-fee rule",
+				html: paragraphs(
+					"Under [[tsrAdvanceFee]], a telemarketer who guarantees a loan, or says you are highly likely to get one, may not ask for or take a fee before you actually receive it. If a caller says you need to pay first, by gift card, wire, payment app, or crypto, hang up.",
+					"If you did apply for a loan recently and aren’t sure whether a call is real, look up the lender’s number on its own website or your paperwork and call that number yourself."
+				)
+			},
+			{
+				heading: "Loan scam texts",
+				html: paragraphs(
+					"The same scam also comes by text: a message following up on a “loan application” you never started, asking you to reply YES to claim it or NO to cancel. As described in [[ftcLoanTexts]], don’t reply or click links. Delete the text, report it as junk or forward it to 7726, and report it at [[ftcReport]]. Not sure about a message? Paste it into our free <a href=\"/text-scam-check\">scam text checker</a>."
+				)
+			}
+		],
+		related: [
+			{ href: "/scams/debt-collector", label: "Debt collector scams versus real collectors" },
+			{ href: "/scams/bank-fraud-alert", label: "Fake bank fraud alert calls and texts" },
+			{ href: "/blocklist", label: "Free spam number lookup" },
+			{ href: "/report-spam-calls", label: "How to report spam calls and texts" }
+		],
+		sources: [
+			{ href: FTC_LOAN_CALLS, label: "FTC: Ignore unexpected calls about loans you didn’t apply for (Sept. 2025)" },
+			{ href: NH_FTC_LOAN_TEXTS, label: "FTC fake loan text alert, republished by the New Hampshire Banking Department (Jan. 2026)" },
+			{ href: TSR_ADVANCE_FEE, label: "eCFR: Telemarketing Sales Rule, 16 CFR 310.4" },
+			{ href: FCC_SPOOFING, label: "FCC: Caller ID spoofing" },
+			{ href: IDENTITY_THEFT, label: "IdentityTheft.gov" },
+			{ href: FTC_REPORT, label: "FTC ReportFraud.ftc.gov" },
+			{ href: DNC, label: "National Do Not Call Registry" }
 		]
 	}
 ];
