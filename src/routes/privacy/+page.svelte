@@ -125,8 +125,7 @@
 
 	<h2 id="ios-app">NoSpamCalls iPhone app</h2>
 	<p>
-		The NoSpamCalls: Robocall Blocker iPhone app works without an account and <strong>does not collect personal
-		data</strong>. Its App Store privacy label is “Data Not Collected.” Nothing you enter in the app is sent to us.
+		The NoSpamCalls: Robocall Blocker iPhone app does not require an account. The app stores the personal settings and evidence listed below on your device. Spam-list requests use the hosting infrastructure described below.
 	</p>
 	<ul>
 		<li>
@@ -136,9 +135,7 @@
 		</li>
 		<li>
 			<strong>Spam-number updates:</strong> the app downloads the public list at <code>/api/call-directory.json</code>.
-			The request carries no personal information, no account and no device identifier. Like any web request it reaches
-			our host with an IP address and user-agent; our host may keep short-lived operational logs for security, and we do
-			not use them to identify you, link them to you, or build profiles.
+			The app does not send your number, call history, messages or contact list with this request. Public-list downloads send standard network metadata such as an IP address and user-agent to our hosting provider, which may retain it in operational logs for diagnostics and security. We do not use those requests for ads or cross-app tracking. See <a href="https://vercel.com/legal/privacy-notice" rel="noopener noreferrer">Vercel’s privacy notice</a>.
 		</li>
 		<li>
 			<strong>What gets blocked:</strong> numbers you add to your personal blocklist. Numbers in public FCC

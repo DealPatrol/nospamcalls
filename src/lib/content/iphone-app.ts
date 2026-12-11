@@ -65,4 +65,4 @@ export const APP_PRO_FEATURES = [
 ] as const;
 
 export const APP_TRUST =
-	'No account. No contacts access. No call forwarding. App Store privacy label: Data Not Collected.';
+	'No account required. No contacts access or call forwarding. Your personal protection settings stay on your iPhone.';

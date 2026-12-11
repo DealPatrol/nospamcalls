@@ -177,4 +177,4 @@
 <ProCallout feature="Automatic live call screening" text="Pro will answer unknown callers and block numbers on your list automatically — no .vcf re-imports." />
 
 <Faq {faqs} />
-<p>Related: <a href="/report-spam-calls">report a number to the FTC and FCC</a> · <a href="/block-spam-calls">carrier and phone blocking guides</a> · <a href="/get-paid">get paid from illegal robocalls</a></p>
+<p>Related: <a href="/report-spam-calls">report a number to the FTC and FCC</a> · <a href="/block-spam-calls">carrier and phone blocking guides</a> · <a href="/get-paid">TCPA settlement and evidence tools</a></p>

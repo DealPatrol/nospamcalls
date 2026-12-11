@@ -6,7 +6,7 @@
 		{ href: "/blocklist", label: "Block a Number" },
 		{ href: "/text-scam-check", label: "Scam Text Check" },
 		{ href: "/neighbor-spoof", label: "Neighbor Spoof" },
-		{ href: "/get-paid", label: "Get Paid" },
+		{ href: "/get-paid", label: "TCPA Tools" },
 		{ href: "/email-shield", label: "Email Shield" },
 		{ href: "/opt-out", label: "Opt-Out" },
 		{ href: "/setup", label: "Phone Setup" },

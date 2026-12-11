@@ -28,7 +28,7 @@
 		We do not guarantee that reporting a number, registering on a do-not-call list, opting out of
 		data-broker listings, or following any guide on this site will stop calls, identify a caller, remove
 		a “Scam Likely” label, or lead to a successful complaint or lawsuit. Many illegal calls use spoofed
-		or rotating numbers.
+		or rotating numbers. Filing a complaint with the FTC or FCC does not file a private claim, settle a dispute, or entitle you to compensation.
 	</p>
 
 	<h2>User-generated content</h2>
