@@ -231,13 +231,12 @@
 		</p>
 	{/if}
 
-	<h2>Can you get paid for robocalls in {st.name}?</h2>
+	<h2>What are your options after an unwanted call in {st.name}?</h2>
 	<p>
-		Sometimes. The federal Telephone Consumer Protection Act allows statutory damages of $500 per
-		illegal call, up to $1,500 if willful. Those are legal maximums, not guaranteed recoveries. See <a
+		An FTC or FCC complaint is not a claim for payment. Some private TCPA claims allow statutory damages for proven violations, and settlements have separate eligibility and deadlines. See <a
 			href="/get-paid"
 		>
-			open settlements and the free evidence kit
+			settlement resources and the free evidence kit
 		</a>.
 	</p>
 

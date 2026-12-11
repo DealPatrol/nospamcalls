@@ -41,8 +41,8 @@
 			a: 'No. iOS only shows the filter texts from unknown senders, and the check runs on your iPhone. It never sees iMessages or texts from your contacts, and the app never asks for your contacts.'
 		},
 		{
-			q: 'Does it collect my data?',
-			a: 'No. There is no account, no analytics and no ads. The App Store privacy label is “Data Not Collected.” The app only downloads the public spam list.'
+			q: 'What does the app send when it updates the spam list?',
+			a: 'The public-list request does not send your phone number, contacts, call history or texts. Our hosting provider receives standard network metadata, such as IP address and user-agent, and may retain operational logs for diagnostics and security. See the app privacy policy below.'
 		},
 		{
 			q: 'Will it show how many calls it blocked?',

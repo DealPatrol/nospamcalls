@@ -2,7 +2,7 @@
 export const FREE_TODAY = [
 	{ href: '/#lookup', label: 'Spam number lookup', text: 'Live FTC + FCC complaint counts and community reports for any U.S. number.' },
 	{ href: '/blocklist', label: 'Personal blocklist + Top-100 .vcf', text: 'Report a number that slipped through and download one blockable contact.' },
-	{ href: '/get-paid', label: 'TCPA settlements & demand letter', text: 'Verified open class-action settlements, damages estimator, evidence packet, demand letter.' },
+	{ href: '/get-paid', label: 'TCPA settlements & demand letter', text: 'Settlement links, statutory examples, evidence packet and demand-letter template.' },
 	{ href: '/opt-out', label: 'Data-broker opt-out kit', text: '14 official opt-out links, California DROP, and a state-law deletion email generator.' },
 	{ href: '/email-shield', label: 'Email header analyzer + Gmail filters', text: 'SPF/DKIM/DMARC and network-owner lookup, abuse report, downloadable Gmail filter file.' },
 	{ href: '/setup', label: 'Phone & carrier setup wizard', text: 'iOS 26 Ask Reason for Calling, Android Call Screen, carrier filters, forwarding codes.' },
@@ -26,8 +26,8 @@ export const PRO_FEATURES = [
 	},
 	{
 		id: 'tcpa_recovery',
-		label: 'Automated TCPA cash recovery',
-		text: 'Calls logged automatically, the company behind them identified, and matched against open settlements.'
+		label: 'TCPA evidence organization',
+		text: 'A future idea for organizing evidence and finding relevant public settlement notices. No eligibility decisions or filing.'
 	},
 	{
 		id: 'family_protection',

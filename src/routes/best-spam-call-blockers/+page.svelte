@@ -36,7 +36,7 @@
 			calls:
 				'Labels numbers from public FCC/FTC consumer reports “Spam Risk” and blocks numbers you add to your personal blocklist.',
 			texts: 'Free on-device scam text filter for unknown senders.',
-			privacy: 'No account; App Store label “Data Not Collected”.',
+			privacy: 'No account required; personal settings stay on your iPhone.',
 			limits:
 				'Coming soon to the App Store. No AI call screening or reverse lookup; uses public complaint data.',
 			url: '/iphone-app',
@@ -175,7 +175,7 @@
 
 	<AppCta
 		heading="Try the privacy-first option"
-		body="NoSpamCalls for iPhone needs no account and collects no data. Calls from reported numbers can ring with the “Spam Risk” label; personal blocklist entries are blocked."
+		body="NoSpamCalls for iPhone needs no account and keeps your personal protection settings on your iPhone. Calls from reported numbers can ring with the “Spam Risk” label; personal blocklist entries are blocked."
 		source="best_blockers"
 	/>
 

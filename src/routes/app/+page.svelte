@@ -14,7 +14,7 @@
 	];
 	const title = "NoSpamCalls Pro early access — automated spam call screening (free waitlist)";
 	const description =
-		"Join the free NoSpamCalls Pro early-access list and vote for automatic live call screening, done-for-you data-broker removal, automated TCPA cash recovery, and family scam protection. Not launched; nothing to pay.";
+		"Join the free NoSpamCalls Pro early-access list and vote for automatic live call screening, done-for-you data-broker removal, TCPA evidence organization, and family scam protection. Not launched; nothing to pay.";
 	const canonical = $derived(`${data.origin}/app`);
 	const faqs = [
 		{ q: "Is NoSpamCalls Pro available now?", a: "No. Pro is in development. It has no price yet and joining the early-access list never charges you. Everything on the website today is free." },

@@ -224,4 +224,4 @@
 {/if}
 
 <Faq faqs={faqs} />
-<p>Related: <a href="/blocklist">block these numbers</a> · <a href="/get-paid">get paid from illegal robocalls</a> · <a href="/compare">best spam blockers compared</a> · <a href="/area-code">area-code directory</a> · <a href="/report-spam-calls">report spam to the FTC and FCC</a></p>
+<p>Related: <a href="/blocklist">block these numbers</a> · <a href="/get-paid">TCPA settlement and evidence tools</a> · <a href="/compare">best spam blockers compared</a> · <a href="/area-code">area-code directory</a> · <a href="/report-spam-calls">report spam to the FTC and FCC</a></p>

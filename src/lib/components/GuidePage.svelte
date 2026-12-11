@@ -25,7 +25,7 @@
 			: guide.section === "block"
 				? "Get the free Top-100 Active Spammers blocklist (.vcf) + weekly scam alerts"
 				: guide.path === "/tcpa-rights"
-					? "Get alerted when new $500–$1,500 TCPA settlements open — free"
+					? "Get free updates about listed TCPA settlements"
 					: "Get our free Top-100 spammer blocklist (.vcf) and weekly scam alerts"
 	);
 	const jsonLd = $derived(

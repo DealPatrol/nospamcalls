@@ -27,14 +27,14 @@
 	let { data }: PageProps = $props();
 	const crumbs: Crumb[] = [
 		{ href: "/", label: "Home" },
-		{ href: "/get-paid", label: "Get paid from spam callers" }
+		{ href: "/get-paid", label: "TCPA settlements and resources" }
 	];
-	const title = "Get Paid for Spam Calls & Texts: $500–$1,500 Each Under the TCPA";
+	const title = "TCPA Settlements, Evidence Log & Complaint Guide | NoSpamCalls";
 	const description =
-		"Can you get paid for spam calls and texts? Often, yes: the TCPA allows $500 per illegal robocall or spam text, up to $1,500 if willful. Check open settlements, estimate your claim, and log calls free. Not legal advice.";
+		"Learn the difference between reporting spam to the FTC or FCC, checking class-action settlement eligibility, and pursuing a private TCPA claim. Free evidence log and letter template.";
 	const canonical = $derived(`${data.origin}/get-paid`);
 	const DISCLAIMER =
-		"NoSpamCalls is not a law firm and does not give legal advice. Statutory amounts under 47 U.S.C. § 227 are legal maximums, not guaranteed recoveries.";
+		"NoSpamCalls is not a law firm and does not give legal advice. The statutory examples are not estimates of what you will collect. The facts, applicable law and any settlement terms control.";
 
 	function fmtDeadline(d: string) {
 		return new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -186,7 +186,7 @@ I am writing about ${letterCount || "[number]"} unsolicited ${letterCount === 1 
 These communications appear to violate:
 • 47 U.S.C. § 227(b)(1)(A)(iii), which prohibits calls to a cellular telephone using an automatic telephone dialing system or an artificial or prerecorded voice without prior express consent${letterHasDnc ? ";\n• 47 U.S.C. § 227(c)(5) and 47 C.F.R. § 64.1200(c)(2), which prohibit more than one telephone solicitation within 12 months to a number listed on the National Do Not Call Registry for at least 31 days" : ""}${letterWillful ? ";\n• and they continued after I told you to stop, which I believe makes them willful or knowing under 47 U.S.C. § 227(b)(3) and (c)(5)" : ""}.
 
-The statute provides for statutory damages of $500 per violation, and up to $1,500 per violation if the violation was willful or knowing. Based on the ${letterCount || "[number]"} violations listed, I calculate statutory damages of up to ${letterCount ? usd(letterAmount) : "[amount]"}.
+The statute provides for statutory damages of $500 per violation, and up to $1,500 per violation if the violation was willful or knowing. If the ${letterCount || "[number]"} events listed meet the statutory requirements, the illustrative amount may be up to ${letterCount ? usd(letterAmount) : "[amount]"}. This is not a finding that a violation occurred.
 
 I request that you:
 1. Immediately place my number on your internal do-not-call list and stop all calls and texts to it (47 C.F.R. § 64.1200(d));
@@ -211,17 +211,17 @@ ${yourName || "[Your full name]"}`
 	}
 
 	const steps = [
-		{ name: "Check open settlements", text: "See if a court-approved TCPA class-action settlement covers the company that called you and file a claim before the deadline." },
-		{ name: "Log every illegal call", text: "Record the date, time, calling number, company name, whether it was prerecorded or autodialed, and whether your number was on the Do Not Call list." },
-		{ name: "Estimate statutory damages", text: "The TCPA allows $500 per violation and up to $1,500 if willful or knowing. These are maximums, not guaranteed recoveries." },
+		{ name: "Check open settlements", text: "Check the official settlement site for the defined class, eligible dates, the deadline and how to file, if it applies to you." },
+		{ name: "Document suspected violations", text: "Record the date, time, calling number, company name, whether it was prerecorded or autodialed, and whether your number was on the Do Not Call list." },
+		{ name: "Review statutory examples", text: "Some private TCPA claims allow statutory damages of $500 per proven violation, and a court may increase an award up to threefold for a knowing or willful violation. Payment is not guaranteed." },
 		{ name: "Send a demand or get a lawyer", text: "Print your evidence packet, send a self-help demand letter, file in small claims court, or contact a consumer attorney who works on contingency." }
 	];
 	const faqs = $derived([
-		{ q: "How much can I get for a robocall?", a: "The TCPA (47 U.S.C. § 227) sets statutory damages at $500 per violation, and a court may award up to $1,500 per violation if it was willful or knowing. These are legal maximums; you must prove the violation and collect the judgment, and many cases settle for less." },
+		{ q: "Does filing an FTC or FCC complaint get me paid?", a: "No. A consumer report helps regulators track complaints and does not file a lawsuit or a settlement claim for you. Private claims and class-action settlements are separate and have different eligibility requirements." },
 		{ q: "What counts as an illegal robocall?", a: "Generally, calls to a cell phone using a prerecorded or artificial voice or an autodialer without your prior express consent, and more than one telemarketing call in 12 months to a number on the National Do Not Call Registry for 31+ days. Exceptions exist, such as emergency calls and some calls with consent." },
-		{ q: "How do I find out who is really behind a spoofed robocall?", a: "Stay on the line long enough to hear the product, company name, website, or callback number, and write it down. Never give your Social Security number, bank or card details. The company name and a working callback number are what make a claim possible." },
-		{ q: "Do I need a lawyer?", a: "No for small claims court in most states, but a consumer protection attorney can tell you if you have a case. Many TCPA lawyers work on contingency, so there is no upfront fee. NoSpamCalls takes no fee or referral payment." },
-		{ q: "Are the class-action settlements on this page real?", a: `Yes. Each one was checked on its official, court-authorized settlement website on ${data.checked}, and expired ones are hidden automatically. Always file only through the official site.` }
+		{ q: "How do I find out who is really behind a spoofed robocall?", a: "Do not stay on a suspicious call or give out personal information. Note what you already know, save any relevant voicemail or text, and verify the company independently. Caller ID can be spoofed and does not prove who called." },
+		{ q: "Do I need a lawyer?", a: "Court rules and representation options vary. A consumer attorney can explain claim eligibility, filing options and any fees. NoSpamCalls takes no fee or referral payment." },
+		{ q: "Where should I confirm a settlement and its deadline?", a: `Use the official settlement administrator’s site to confirm deadlines, coverage and filing instructions before submitting. The dates shown here may change.` }
 	]);
 </script>
 
@@ -232,19 +232,22 @@ ${yourName || "[Your full name]"}`
 	jsonLd={[
 		breadcrumbJsonLd(data.origin, crumbs),
 		webAppJsonLd({ origin: data.origin, path: "/get-paid", name: "NoSpamCalls TCPA evidence log & demand letter tool", description, category: "UtilitiesApplication" }),
-		howToJsonLd({ name: "How to get money from illegal robocalls under the TCPA", description, steps }),
+		howToJsonLd({ name: "How to document unwanted calls and review TCPA options", description, steps }),
 		faqJsonLd(faqs)
 	]}
 />
 <Breadcrumbs {crumbs} />
 
-<h1>Get paid for spam calls: how to get money from illegal robocalls</h1>
+<h1>TCPA settlements and evidence tools for unwanted calls</h1>
 <div class="answer-box">
 	<p class="answer-label">In short</p>
 	<p>
-		Under the Telephone Consumer Protection Act, illegal robocalls and repeat calls to numbers on the Do Not Call list carry
-		statutory damages of $500 per violation, up to $1,500 if willful. You can claim from open class-action settlements, log
-		calls and send a demand letter yourself, or hand your evidence to a consumer lawyer who works on contingency.
+		An <a href="https://consumer.ftc.gov/articles/national-do-not-call-registry-faqs" rel="noopener noreferrer">FTC</a>
+		or <a href="https://consumercomplaints.fcc.gov/hc/en-us/articles/115002234203-Unwanted-Calls-Texts-Phone" rel="noopener noreferrer">FCC</a>
+		report helps regulators track unwanted calls; it does not start a private claim or a payout.
+		A class-action settlement has its own eligibility and claim deadline. Separately, some claims under
+		<a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title47-section227&amp;num=0&amp;edition=prelim" rel="noopener noreferrer">47 U.S.C. § 227</a>
+		allow $500 in statutory damages per proven violation, and a court may increase an award up to threefold for a knowing or willful violation.
 	</p>
 </div>
 <p class="legal-note"><strong>Educational self-help tool.</strong> {DISCLAIMER} Nothing here is sent on your behalf — you review and send everything yourself.</p>
@@ -252,7 +255,7 @@ ${yourName || "[Your full name]"}`
 <section id="settlements">
 	<h2>1. Open TCPA class-action settlements</h2>
 	{#if data.settlements.length}
-		<p class="muted">Checked on each official settlement website on {data.checked}. Only file through the official site.</p>
+		<p class="muted">Directory last checked {data.checked}. Confirm the deadline and eligibility on the official settlement site before filing.</p>
 		<div class="tool-grid">
 			{#each data.settlements as s}
 				<article class="tool-card">
@@ -266,14 +269,14 @@ ${yourName || "[Your full name]"}`
 			{/each}
 		</div>
 	{:else}
-		<p>No TCPA settlements are verified open right now. Get an email when we verify a new one.</p>
+		<p>No settlements with a future deadline are listed here right now.</p>
 	{/if}
 	<EmailCaptureBar
-		headline="Get an email the day a new $500–$1,500-type TCPA settlement opens"
-		sub="We check official, court-approved settlement sites and only email verified claims you can file yourself. Free."
+		headline="Get free TCPA settlement updates"
+		sub="We may email you about publicly listed settlements. Check the official site to see whether you qualify."
 		leadMagnet="settlement_alert"
 		button="Alert me free"
-		unlockedText="We’ll email you when we verify a new TCPA settlement."
+		unlockedText="You’re subscribed to settlement updates."
 		alwaysAsk
 	/>
 	<div>
@@ -282,10 +285,10 @@ ${yourName || "[Your full name]"}`
 </section>
 
 <section id="estimate">
-	<h2>2. Statutory claim estimator</h2>
+	<h2>2. Hypothetical statutory damages examples</h2>
 	<div class="hero-grid">
 		<form class="tool-form tool-card" onsubmit={(e) => e.preventDefault()}>
-			<label><span>How many illegal calls or texts?</span><input type="number" min="0" max="10000" bind:value={calls} /></label>
+			<label><span>How many suspected calls or texts?</span><input type="number" min="0" max="10000" bind:value={calls} /></label>
 			<label class="inline"><input type="checkbox" bind:checked={robocall} /> Prerecorded/robot voice or autodialed, to a cell phone, without my consent</label>
 			<label class="inline"><input type="checkbox" bind:checked={dnc} /> My number was on the National Do Not Call list for 31+ days (telemarketing)</label>
 			<label class="inline"><input type="checkbox" bind:checked={toldStop} /> I told them to stop (revoked consent) and they kept calling</label>
@@ -302,7 +305,7 @@ ${yourName || "[Your full name]"}`
 			</label>
 		</form>
 		<div class="tool-card">
-			<p class="answer-label">Possible statutory range</p>
+			<p class="answer-label">Illustrative amounts, not a payout estimate</p>
 			<p class="price">{usd(toldStop ? high : low)}{#if !toldStop && high > low}<small> – {usd(high)} if willful</small>{/if}</p>
 			<ul>
 				{#if robocall}<li>§ 227(b) robocall/autodialer: {n} × {usd(500)}{toldStop ? ` (up to ${usd(1500)} each if willful)` : ""} = {usd(bClaim)}{toldStop ? ` – ${usd(bWillful)}` : ""}</li>{/if}
@@ -370,7 +373,7 @@ ${yourName || "[Your full name]"}`
 		<pre class="letter">{packet}</pre>
 		<UnlockGate
 			headline="Unlock your printable evidence packet — free"
-			sub="Enter your email once to copy or print the packet and demand letter. We’ll also alert you when new TCPA settlements open."
+			sub="Enter your email once to copy or print the packet and demand letter. We may also email you about listed TCPA settlements."
 			leadMagnet="tcpa_packet"
 			contextValue="packet"
 			button="Unlock packet"
@@ -418,13 +421,12 @@ ${yourName || "[Your full name]"}`
 	<p class="muted">Tip: look up a company’s registered agent on your Secretary of State’s business search. Send by certified mail and keep a copy.</p>
 </section>
 
-<ProCallout feature="Automated TCPA cash recovery" text="Pro will log calls automatically, identify the company behind them, and match you to open settlements." />
+<ProCallout feature="TCPA evidence organization" text="A future, unlaunched concept for organizing evidence and finding relevant public settlement notices. It will not decide eligibility or file claims." />
 
 <section id="lawyer">
-	<h2>5. Work with a consumer protection lawyer ($0 upfront)</h2>
+	<h2>5. Speak with a consumer protection lawyer</h2>
 	<p>
-		Many TCPA and FDCPA attorneys take strong cases on contingency — they are paid only if you recover, and the law lets courts
-		award attorney’s fees in FDCPA cases. Bring your evidence packet. NoSpamCalls takes no fee, referral payment, or fee split.
+		Ask a consumer attorney about eligibility, deadlines and fee terms before deciding how to proceed. NoSpamCalls takes no fee, referral payment or fee split.
 	</p>
 	<ul>
 		<li><a href="https://www.consumeradvocates.org/findanattorney/" rel="noopener noreferrer">NACA — Find a consumer attorney</a></li>

@@ -42,8 +42,8 @@
 		{ name: "RoboKiller", price: "Free tier (spam ID, block/safe lists) · paid subscription after a 7-day trial; App Store lists memberships from $9.99 to $89.99", what: "Paid plans add spam-text filtering and call screening; Answer Bots (incl. “Number Disconnected”) need Premium+.", best: "Automatic spam-text filtering", url: "https://support.robokiller.com/hc/en-us/articles/17475620993300-What-is-Freemium", source: "RoboKiller help center + App Store", free: [F.text, F.vm] },
 		{ name: "YouMail", price: "Free tier · paid plans (App Store lists YouMail Plus at $9.99 or $79.99)", what: "Visual voicemail and spam blocking; Ghosting plays “out of service” to blocked callers. Paid adds auto-ghosting of known spammers, number-range blocking, and call screening.", best: "Voicemail-centric spam blocking", url: "https://www.youmail.com/features/ghosting/", source: "youmail.com + YouMail help center", free: [F.vm, F.prefix] },
 		{ name: "Aura", price: "Individual $12/mo · Family $32/mo (aura.com pricing page)", what: "Identity-theft suite; data removal on all plans; AI spam call & message protection on Family (or add-on). Spam-text filtering is iOS only.", best: "Families wanting identity + scam protection", url: "https://www.aura.com/pricing", source: "aura.com/pricing", free: [F.family, F.text, F.exposure] },
-		{ name: "NoSpamCalls (free hub)", price: "$0 · Pro: free early-access list, not launched, no price", what: "FTC/FCC spam lookup, Top-100 .vcf blocklist, TCPA settlements and demand-letter kit, opt-out kit, email shield.", best: "Free blocklist + getting money back", url: "/", source: "This site" },
-		{ name: "NoSpamCalls for iPhone (our app)", price: "Free number scan + TCPA rights kit · Pro (Spam Risk labels + personal blocklist + text filter) 7-day free trial, then $39.99/yr, $4.99/mo, or $2.99/wk · coming soon to the App Store", what: "Labels exact numbers from public reports “Spam Risk,” blocks numbers you choose and filters scam texts on-device. No account; Data Not Collected.", best: "Privacy-first iPhone blocking", url: "/iphone-app", source: "This site (we make it)" }
+		{ name: "NoSpamCalls (free hub)", price: "$0 · Pro: free early-access list, not launched, no price", what: "FTC/FCC spam lookup, Top-100 .vcf blocklist, TCPA settlements and demand-letter kit, opt-out kit, email shield.", best: "Free blocklist + TCPA education", url: "/", source: "This site" },
+		{ name: "NoSpamCalls for iPhone (our app)", price: "Free number scan + TCPA rights kit · Pro (Spam Risk labels + personal blocklist + text filter) 7-day free trial, then $39.99/yr, $4.99/mo, or $2.99/wk · coming soon to the App Store", what: "Labels exact numbers from public reports “Spam Risk,” blocks numbers you choose and filters scam texts on-device. No account required; personal settings stay on your iPhone.", best: "Privacy-first iPhone blocking", url: "/iphone-app", source: "This site (we make it)" }
 	];
 	const BROKERS: Row[] = [
 		{ name: "NoSpamCalls opt-out kit (DIY)", price: "$0", what: "14 verified official opt-out links, tracker, state-law deletion email generator, California DROP.", best: "Doing it yourself for free", url: "/opt-out", source: "This site" },
@@ -63,7 +63,7 @@
 	const faqs = [
 		{ q: "What is the best free spam call blocker?", a: "The ones already on your phone: Screen Unknown Callers → Ask Reason for Calling on iOS 26, Call Screen on Android, and your carrier’s free spam filter (Verizon Call Filter, AT&T ActiveArmor, or T-Mobile Scam Shield). Add the free NoSpamCalls Top-100 blocklist to block the most-reported numbers in FTC and FCC complaints." },
 		{ q: "Is a paid spam call app worth it?", a: "Only if free tools still let spam through. Paid apps mainly add AI call screening, voicemail transcription, and bigger spam databases. Nomorobo Max ($59.99/yr) and Hiya Premium ($3.99/mo) are the lower-cost options in this comparison; Cloaked ($119.99/yr) bundles screening with aliases and data-broker removal." },
-		{ q: "Can any of these get me money back from robocallers?", a: "The blockers in this comparison focus on stopping calls. To pursue money, use verified TCPA class-action settlements and the free evidence log and demand-letter template on NoSpamCalls Get Paid. Statutory amounts under 47 U.S.C. § 227 are legal maximums, not guaranteed recoveries." },
+		{ q: "Can any of these get me money back from robocallers?", a: "Call blockers and FTC/FCC complaints do not file a claim for compensation. A private TCPA claim or a class-action settlement are separate options with their own requirements. NoSpamCalls offers educational evidence and letter tools." },
 		{ q: "Do I need a paid data-broker removal service?", a: "No — you can opt out yourself for free using each broker’s official page, and California residents can use the state’s free DROP platform. Paid services (EasyOptOuts $19.99/yr, Incogni $95.88/yr, DeleteMe $129/yr) save time and re-check for re-listings." },
 		{ q: "How were prices checked?", a: `Each price was read on the vendor’s own pricing page, help center, or App Store listing on ${CHECKED}. Prices change; confirm on the vendor’s site before buying. NoSpamCalls earns no affiliate commissions from these companies.` }
 	];
@@ -98,7 +98,7 @@
 
 <div class="verdict-grid">
 	<div class="tool-card"><p class="answer-label">Best if you want $0 protection today</p><p><strong>Built-in screening + carrier filter + NoSpamCalls blocklist.</strong> iOS 26 Ask Reason for Calling or Android Call Screen, your carrier’s free tier, and the free <a href="/blocklist">Top-100 .vcf blocklist</a>. <a href="/setup">Setup wizard</a>.</p></div>
-	<div class="tool-card"><p class="answer-label">Best if you want money back from illegal robocalls</p><p><strong><a href="/get-paid">NoSpamCalls Get Paid</a> ($0).</strong> Verified open TCPA settlements, a damages estimator, evidence log, and demand-letter template. Not a law firm.</p></div>
+	<div class="tool-card"><p class="answer-label">Useful if you want to document unwanted calls</p><p><strong><a href="/get-paid">NoSpamCalls TCPA toolkit</a> ($0).</strong> Settlement links, statutory examples, evidence log and a demand-letter template. Not a law firm.</p></div>
 	<div class="tool-card"><p class="answer-label">Best paid standalone call blocker</p><p><strong>Nomorobo Max — $59.99/yr.</strong> Call screening, voicemail transcription, and block/allow lists. Prefer monthly? Hiya Premium at $3.99/mo.</p></div>
 	<div class="tool-card"><p class="answer-label">Best paid data-broker remover</p><p><strong>EasyOptOuts — $19.99/yr</strong> on a budget; <strong>Incogni — $95.88/yr</strong> for broader automated coverage (420+ sites per its pricing page).</p></div>
 </div>
@@ -152,7 +152,7 @@
 
 <aside class="pro-callout">
 	<p><span class="pill">Pro · coming soon</span> <strong>NoSpamCalls Pro</strong></p>
-	<p>Automatic live call screening, done-for-you data-broker removal, automated TCPA cash recovery, and family scam protection — in development, no price yet. <a href="/app#pro">Join the free early-access list and vote</a>.</p>
+	<p>Automatic live call screening, done-for-you data-broker removal, TCPA evidence organization, and family scam protection — in development, no price yet. <a href="/app#pro">Join the free early-access list and vote</a>.</p>
 </aside>
 
 <Faq {faqs} />

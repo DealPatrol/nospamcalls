@@ -13,7 +13,7 @@
 				<a href="/voicemail-shield">“Disconnected” voicemail tone</a>
 				<a href="/exposure-check">People-search exposure check</a>
 				<a href="/family-setup">Family anti-scam kit</a>
-				<a href="/get-paid">Get paid from spam callers</a>
+				<a href="/get-paid">TCPA settlements &amp; evidence tools</a>
 				<a href="/opt-out">Data-broker opt-out center</a>
 				<a href="/email-shield">Email spam shield</a>
 				<a href="/setup">Phone &amp; carrier setup</a>

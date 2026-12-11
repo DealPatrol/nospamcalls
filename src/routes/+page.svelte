@@ -13,9 +13,9 @@
 	import type { PageProps } from "./$types";
 
 	let { data }: PageProps = $props();
-	const title = "NoSpamCalls: Stop Spam Calls & Claim Cash From Illegal Robocalls — Free";
+	const title = "NoSpamCalls | Free Spam Call Lookup, Blocking Guides & TCPA Tools";
 	const description =
-		"Free spam number lookup backed by FTC and FCC complaints, a Top-100 spammer blocklist (.vcf), verified open TCPA settlements, a demand-letter kit, data-broker opt-outs, and Gmail spam filters.";
+		"Free spam number lookup backed by FTC and FCC complaints, a Top-100 spammer blocklist (.vcf), TCPA evidence and settlement resources, a demand-letter template, data-broker opt-outs, and Gmail spam filters.";
 	const canonical = $derived(`${data.origin}/`);
 	const nf = (n: number) => n.toLocaleString("en-US");
 
@@ -26,11 +26,11 @@
 		},
 		{
 			q: "Is NoSpamCalls free?",
-			a: "Yes. The lookup, blocklist, Get Paid tools, data-broker opt-out kit, email shield, and phone setup wizard are free. Downloads and printables ask for your email once. The NoSpamCalls iPhone app (coming soon to the App Store) has a free number scan and TCPA rights kit; call blocking and scam-text filtering are NoSpamCalls Pro, with a 7-day free trial on every plan, then $39.99/year, $4.99/month, or $2.99/week."
+			a: "Yes. The lookup, blocklist, TCPA self-help tools, data-broker opt-out kit, email shield, and phone setup wizard are free. Downloads and printables ask for your email once. The NoSpamCalls iPhone app (coming soon to the App Store) has a free number scan and TCPA rights kit; call blocking and scam-text filtering are NoSpamCalls Pro, with a 7-day free trial on every plan, then $39.99/year, $4.99/month, or $2.99/week."
 		},
 		{
 			q: "Can I get money from robocallers?",
-			a: "Sometimes. Under the Telephone Consumer Protection Act (47 U.S.C. § 227), illegal robocalls and repeated calls to numbers on the Do Not Call list can carry statutory damages of $500 per violation, up to $1,500 if willful. Those are legal maximums, not guaranteed recoveries. NoSpamCalls lists verified open class-action settlements and gives you a free evidence log and demand-letter template. It is not a law firm."
+			a: "Reporting an unwanted call to the FTC or FCC is not a claim for payment. A separate private TCPA claim may involve statutory damages for a proven violation. A settlement has its own eligibility, deadline and payment rules. NoSpamCalls provides educational tools, not legal advice or a payment guarantee."
 		},
 		{
 			q: "Where does the spam number data come from?",
@@ -48,15 +48,15 @@
 />
 
 <section class="hero">
-	<h1>Stop Spam Calls &amp; Claim Cash From Illegal Robocalls — Free</h1>
+	<h1>Look up spam calls and protect your phone</h1>
 	<p class="lede">
 		Look up any number against {data.gov.numbers ? nf(data.gov.numbers) : "thousands of"} numbers from FTC and FCC complaints, block
-		the worst offenders in one tap, and see which verified TCPA settlements you can claim.
+		numbers you choose, and find tools to document unwanted calls and check settlement eligibility.
 	</p>
 	<div class="hero-grid">
 		<EmailCaptureBar
 			headline="Get the free Top-100 Active Spammers blocklist"
-			sub="Get the free Top-100 Active Spammers blocklist (.vcf), weekly scam alerts, and instant alerts when new $500–$1,500 TCPA settlements open."
+			sub="Get the free Top-100 Active Spammers blocklist (.vcf), weekly scam alerts, and alerts about listed TCPA settlement opportunities."
 			leadMagnet="home_blocklist"
 			button="Send my free blocklist"
 			unlockedText="Your blocklist is ready."
@@ -125,15 +125,15 @@
 </section>
 
 <section>
-	<h2>Get paid from spam companies</h2>
-	<p>Illegal robocalls and repeat Do Not Call violations can be worth real money. There are four legal ways to go after it:</p>
+	<h2>Document unwanted calls and explore TCPA options</h2>
+	<p>An FTC or FCC report can help enforcement, but it does not file a private claim or start a payout. If you believe a caller violated the law, use these resources to learn about separate options:</p>
 	<div class="tool-grid">
-		<div class="tool-card"><h3>Open class-action claims</h3><p>Court-approved TCPA settlements you can claim from today, each verified on its official site.</p></div>
-		<div class="tool-card"><h3>$500–$1,500 evidence kit</h3><p>Log each illegal call, then print a TCPA evidence packet and a self-help demand letter.</p></div>
-		<div class="tool-card"><h3>Debt-collector violations</h3><p>The FDCPA allows up to $1,000 in statutory damages per lawsuit against abusive collectors.</p></div>
-		<div class="tool-card"><h3>$0-upfront lawyers</h3><p>Consumer attorneys often take strong TCPA cases on contingency. We take no fee or referral cut.</p></div>
+		<div class="tool-card"><h3>Open class-action claims</h3><p>Review listed class-action settlements, then check eligibility and deadlines on the official settlement site.</p></div>
+		<div class="tool-card"><h3>Free TCPA evidence kit</h3><p>Record details of suspected violations, then print an evidence packet and draft letter for your own review.</p></div>
+		<div class="tool-card"><h3>Debt-collector violations</h3><p>The FDCPA is a separate law with different requirements; talk to a consumer attorney about abusive collection calls.</p></div>
+		<div class="tool-card"><h3>Find a consumer attorney</h3><p>Ask an attorney about your options and fee terms. We take no fee or referral cut.</p></div>
 	</div>
-	<p><a class="btn" href="/get-paid">See open settlements &amp; the free kit</a></p>
+	<p><a class="btn" href="/get-paid">See settlement resources &amp; the free kit</a></p>
 	<p class="muted">Educational self-help only. NoSpamCalls is not a law firm and does not give legal advice.</p>
 </section>
 

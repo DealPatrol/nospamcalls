@@ -67,7 +67,7 @@
 
 	<h2>Erase your data</h2>
 	<p>
-		The app does not use an account and does not collect personal data. Settings →
+		The app does not require an account. Settings →
 		<strong>Erase all data</strong> deletes what the app stored on your iPhone and clears the Call
 		Directory lists. It does not cancel a subscription. Privacy policy:
 		<a href="/privacy#ios-app">nospamcalls.org/privacy#ios-app</a>. Terms:
