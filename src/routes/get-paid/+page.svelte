@@ -246,7 +246,7 @@ ${yourName || "[Your full name]"}`
 		or <a href="https://consumercomplaints.fcc.gov/hc/en-us/articles/115002234203-Unwanted-Calls-Texts-Phone" rel="noopener noreferrer">FCC</a>
 		report helps regulators track unwanted calls; it does not start a private claim or a payout.
 		A class-action settlement has its own eligibility and claim deadline. Separately, some claims under
-		<a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title47-section227&amp;num=0&amp;edition=prelim" rel="noopener noreferrer">47 U.S.C. § 227</a>
+		<a href="https://uscode.house.gov/us/usc/119-134/t47/s227/" rel="noopener noreferrer">47 U.S.C. § 227</a>
 		allow $500 in statutory damages per proven violation, and a court may increase an award up to threefold for a knowing or willful violation.
 	</p>
 </div>
