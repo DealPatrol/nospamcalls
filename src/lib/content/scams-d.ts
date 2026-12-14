@@ -80,6 +80,7 @@ export const SCAMS_D: Guide[] = [
 			}
 		],
 		related: [
+			{ href: "/scams/loan-you-didnt-apply-for", label: "Calls about a loan you didn’t apply for" },
 			{ href: "/tcpa-rights", label: "Your rights under the TCPA" },
 			{ href: "/report-spam-calls", label: "How to report spam calls" },
 			{ href: "/scams/irs-tax", label: "IRS and tax scams" }

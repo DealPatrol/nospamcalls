@@ -17,7 +17,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		console.error("area-code report query failed", err);
 	}
 
-	let gov: Awaited<ReturnType<typeof govNumbersByAreaCode>> = { numbers: [], total: 0, complaints: 0 };
+	let gov: Awaited<ReturnType<typeof govNumbersByAreaCode>> = { numbers: [], total: 0, complaints: 0, latest: null, subjects: [] };
 	try {
 		gov = await govNumbersByAreaCode(code.npa, 10);
 	} catch (err) {

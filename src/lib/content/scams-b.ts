@@ -174,6 +174,7 @@ export const SCAMS_B: Guide[] = [
 			}
 		],
 		related: [
+			{ href: "/scams/loan-you-didnt-apply-for", label: "Calls about a loan you didn’t apply for" },
 			{ href: "/scams/amazon-apple", label: "Fake Apple and Amazon support calls" },
 			{ href: "/scams/toll-road-text", label: "Fake unpaid-toll texts" },
 			{ href: "/scams/wrong-number-text", label: "Wrong-number text scams" },

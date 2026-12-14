@@ -172,7 +172,7 @@
 		<article class="card"><h3><a href="/protect">Free spam-protection checkup</a></h3><p>Six questions, a printable plan.</p></article>
 		<article class="card"><h3><a href="/stop-spam-calls">How to stop spam calls</a></h3><p>Do Not Call, state lists, carrier tools, and data brokers.</p></article>
 		<article class="card"><h3><a href="/block-spam-calls">Block spam calls</a></h3><p>iPhone, Android, AT&amp;T, Verizon, and T-Mobile guides.</p></article>
-		<article class="card"><h3><a href="/scams">Phone and text scam guides</a></h3><p>IRS, Social Security, car warranty, toll texts, one-ring calls, and more.</p></article>
+		<article class="card"><h3><a href="/scams">Phone and text scam guides</a></h3><p>IRS, Social Security, <a href="/scams/medicare">Medicare</a>, <a href="/scams/loan-you-didnt-apply-for">loans you didn’t apply for</a>, car warranty, toll texts, one-ring calls, and more.</p></article>
 		<article class="card"><h3><a href="/report-spam-calls">Report spam to the FTC and FCC</a></h3><p>Where and how to file official complaints.</p></article>
 		<article class="card"><h3><a href="/tcpa-rights">Your TCPA rights</a></h3><p>What the Telephone Consumer Protection Act covers.</p></article>
 		<article class="card"><h3><a href="/scam-likely">What “Scam Likely” means</a></h3><p>Carrier warning labels explained, plus a <a href="/business">free business check</a>.</p></article>

@@ -10,6 +10,8 @@ import {
 	GOOGLE_SCREEN,
 	GOOGLE_SPAM,
 	TMO,
+	TMO_SCAM_SHIELD,
+	TMO_SHORT_CODES,
 	VERIZON
 } from "./sources";
 
@@ -337,41 +339,61 @@ export const BLOCK_GUIDES: Guide[] = [
 		slug: "t-mobile",
 		path: "/block-spam-calls/t-mobile",
 		section: "block",
-		title: "How to block spam calls on T-Mobile (Scam Shield)",
+		title: "Block Spam Calls on T-Mobile: Scam Shield & #662# (Scam Likely)",
 		description:
-			"T-Mobile Scam Shield can identify and block many scam calls. Use official T-Mobile steps, including Scam Block and the T-Life app, and pair them with iPhone or Android settings.",
+			"Seeing “Scam Likely” on T-Mobile? Dial #662# to turn on free Scam Block, #787# to check it, and manage Scam Shield in T-Life. Official T-Mobile steps plus iPhone and Android settings.",
 		headline: "How to block spam calls on T-Mobile with Scam Shield",
 		answer:
-			"T-Mobile wireless customers can use Scam Shield, including Scam ID and Scam Block, to flag and automatically block many suspected scam calls. Manage it in the official T-Life or Scam Shield tools T-Mobile documents, and still use your phone’s unknown-caller settings.",
+			"“Scam Likely” is T-Mobile’s free Scam ID label for calls its network flags as likely scams. To block those calls before your phone rings, dial #662# from your T-Mobile phone to turn on Scam Block (free), or toggle it in the T-Life app. Dial #787# to check that Scam Block is on and #632# to turn it off. Then add your phone’s unknown-caller screening for calls that slip through.",
 		schema: "HowTo",
-		howToName: "How to turn on T-Mobile Scam Shield",
+		howToName: "How to turn on T-Mobile Scam Block",
 		howToSteps: [
 			{
-				name: "Read T-Mobile’s official Scam Shield page",
-				text: "Open T-Mobile’s Scam Shield support article for the current way to manage Scam ID, Scam Block, and related features on your line."
+				name: "Dial #662#",
+				text: "From your T-Mobile phone, dial #662# (#ONB#) and press call to turn on Scam Block, which blocks calls labeled Scam Likely before they reach you. It works on postpaid and prepaid lines."
 			},
 			{
-				name: "Turn on Scam Block",
-				text: "Enable Scam Block so many calls T-Mobile identifies as scams are blocked before your phone rings, following T-Mobile’s instructions. Some plans include this automatically."
+				name: "Confirm it with #787#",
+				text: "Dial #787# to see Scam Block status. Dial #632# (#OFB#) if you ever need to turn it off, for example when expecting a call that keeps getting blocked."
 			},
 			{
-				name: "Review the T-Life or Scam Shield controls",
-				text: "Use T-Mobile’s official app controls to adjust settings and check whether a blocked caller should be allowed."
+				name: "Manage Scam Shield in T-Life",
+				text: "Postpaid customers can open the free T-Life app, choose Scam Shield under their line, and toggle Scam Block, review recent blocked activity, report callers, and add numbers to an Allow list."
+			},
+			{
+				name: "Report wrong or missed labels",
+				text: "Report a scam, spam, or wrongly labeled call in T-Life, or through T-Mobile’s call reporting web form."
 			},
 			{
 				name: "Add device-level controls",
-				text: "Use iPhone unknown-caller settings or Android spam protection and Call Screen too."
+				text: "Turn on iPhone Silence Unknown Callers or Call Screening, or Android spam protection and Call Screen, to catch calls the network doesn’t label."
 			}
 		],
 		crumbs: block("t-mobile", "T-Mobile"),
 		faqs: [
 			{
-				q: "What is the difference between Scam ID and Scam Block?",
-				a: "T-Mobile describes Scam ID as a way to label suspected scam calls, and Scam Block as a way to block many of those calls automatically. See T-Mobile’s Scam Shield article for the current definitions and how to change them on your line."
+				q: "What does “Scam Likely” mean on T-Mobile?",
+				a: "It is the label T-Mobile’s free Scam ID feature shows when its network identifies an incoming call as a likely scam. T-Mobile says Scam ID looks at call behavior, not just the number, so it can catch spoofed calls. It is a warning, not proof: a legitimate call is occasionally mislabeled."
 			},
 			{
-				q: "Can I dial a code to control Scam Block?",
-				a: "T-Mobile has published short-code or dialer-code controls for Scam Shield features, including codes people associate with turning Scam Block on or off. Those codes can change, so confirm the current code on T-Mobile’s official Scam Shield page before you use one."
+				q: "How do I block Scam Likely calls on T-Mobile?",
+				a: "Turn on Scam Block: dial #662# from your T-Mobile phone, toggle it in the T-Life app, or turn it on when signed in at T-Mobile.com. Scam Block blocks Scam Likely calls before your phone rings. It is free."
+			},
+			{
+				q: "What is the difference between Scam ID and Scam Block?",
+				a: "Scam ID labels suspected scam calls as “Scam Likely” and is on by default. Scam Block goes further and automatically blocks those calls so they never ring. You turn Scam Block on yourself with #662# or in T-Life."
+			},
+			{
+				q: "What are the T-Mobile Scam Shield short codes?",
+				a: "Per T-Mobile’s short-code page: #664# turns on Scam ID, #634# turns it off, #662# turns on Scam Block, #632# turns off Scam Block, and #787# shows Scam Block status. Codes can change, so confirm on T-Mobile’s site if one doesn’t work."
+			},
+			{
+				q: "What is “Potential Spam” versus “Scam Likely”?",
+				a: "T-Mobile says Potential Spam calls are unwanted solicitation calls not specifically meant for you, while Scam Likely calls are usually fraudulent and meant to harm you. You may also see labels like Telemarketing or Political."
+			},
+			{
+				q: "Is Scam Shield free?",
+				a: "T-Mobile lists Scam ID, Scam Block, Scam Likely labels, Potential Spam identification, and personal number blocking among free Scam Shield features. Extras like category blocking, reverse number lookup, and voicemail-to-text are part of a paid premium tier."
 			},
 			{
 				q: "I still get scam calls on T-Mobile. What else can I do?",
@@ -380,10 +402,24 @@ export const BLOCK_GUIDES: Guide[] = [
 		],
 		sections: [
 			{
-				heading: "Use official T-Mobile Scam Shield controls",
+				heading: "What “Scam Likely” means on T-Mobile",
 				html: paragraphs(
-					"T-Mobile documents the feature set at [[tmo]]. That page is the right place to confirm how to enable Scam ID, Scam Block, and any related tools in the T-Life app, and to confirm any dialer codes that still work on your line.",
-					"Some T-Mobile plans include scam blocking by default. You should still look at the actual setting on your account so a change or a new line has not left it off."
+					"According to [[tmo]], Scam ID automatically shows “Scam Likely” and the calling number on suspected scam calls. T-Mobile says it reviews more than the incoming number and tracks actual call behavior, so it can catch spoofed calls, and it has added network protection against neighbor spoofing, where scammers match your area code and prefix.",
+					'You may also see network labels like Telemarketing, Political, or Potential Spam. [[tmoShield]] describes Potential Spam as unwanted solicitation calls, and Scam Likely calls as usually fraudulent. Read our full guide to <a href="/scam-likely">what “Scam Likely” means</a> for other carriers.'
+				)
+			},
+			{
+				heading: "Turn on Scam Block: #662#",
+				html: paragraphs(
+					"Scam ID only labels calls. Scam Block blocks every call labeled Scam Likely before it reaches your phone. T-Mobile lists several ways to turn it on: dial #662# from your T-Mobile phone, toggle it in the T-Life app, or turn it on when signed in at T-Mobile.com. Prepaid lines can also use #662#.",
+					"[[tmoCodes]] lists the current codes: #664# (Scam ID on), #634# (Scam ID off), #662# (Scam Block on), #632# (Scam Block off), and #787# (Scam Block status). T-Mobile notes that Scam Block may occasionally block a call you want; you can turn it off at any time or add trusted numbers to your Allow list in T-Life."
+				)
+			},
+			{
+				heading: "Report, allow, and block specific numbers",
+				html: paragraphs(
+					"In T-Life, open Scam Shield for your line and use Recent activity to report a caller as scam, spam, spoofed, or safe. T-Mobile also takes reports through its call reporting web form and says verified corrections are made within 48 hours. That matters if your own business number is being labeled Scam Likely.",
+					'To block a single number, use your phone’s built-in blocking. Want to check who called first? Search it in our free <a href="/blocklist">spam number lookup</a>, which shows FTC and FCC complaint counts.'
 				)
 			},
 			{
@@ -394,13 +430,16 @@ export const BLOCK_GUIDES: Guide[] = [
 			}
 		],
 		related: [
+			{ href: "/scam-likely", label: "What “Scam Likely” means" },
 			{ href: "/block-spam-calls/att", label: "AT&T ActiveArmor" },
 			{ href: "/block-spam-calls/verizon", label: "Verizon Call Filter" },
 			{ href: "/block-spam-calls/iphone", label: "iPhone guide" },
-			{ href: "/scam-likely", label: "What “Scam Likely” means" }
+			{ href: "/blocklist", label: "Free spam number lookup" }
 		],
 		sources: [
-			{ href: TMO, label: "T-Mobile: Scam Shield" },
+			{ href: TMO, label: "T-Mobile: Help with scams & spam (Scam ID, Scam Block, T-Life)" },
+			{ href: TMO_SHORT_CODES, label: "T-Mobile: Self-service & short codes" },
+			{ href: TMO_SCAM_SHIELD, label: "T-Mobile: Scam Shield features and FAQ" },
 			{ href: FCC_BLOCKING, label: "FCC call-blocking tools and resources" },
 			{ href: DNC, label: "National Do Not Call Registry" }
 		]

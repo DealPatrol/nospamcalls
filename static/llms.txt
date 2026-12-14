@@ -31,9 +31,11 @@
 - [Package “stuck in customs” or tariff-fee text scams](https://nospamcalls.org/scams/package-delivery-tariff-text)
 - [Fake FTC calls threatening to deactivate your phone number](https://nospamcalls.org/scams/ftc-phone-deactivation)
 - [Calls or texts about a loan you didn’t apply for](https://nospamcalls.org/scams/loan-you-didnt-apply-for)
+- [Medicare scam calls](https://nospamcalls.org/scams/medicare): fake new/chip card, “free” brace and genetic-test calls, and plan-switch pitches; when Medicare really calls (Medicare.gov), HHS-OIG brace and genetic-testing alerts, 2026 enrollment dates (Oct 15–Dec 7; Medicare Advantage OEP Jan 1–Mar 31), and reporting to 1-800-MEDICARE and 1-800-HHS-TIPS.
 - [What "Scam Likely" means](https://nospamcalls.org/scam-likely)
+- [T-Mobile Scam Shield and “Scam Likely”](https://nospamcalls.org/block-spam-calls/t-mobile): #662# turns on free Scam Block, #787# checks status, #632# turns it off, #664#/#634# Scam ID on/off (per T-Mobile’s short-code page), T-Life controls, and reporting mislabeled calls.
 - [TCPA rights](https://nospamcalls.org/tcpa-rights)
-- [U.S. area-code directory](https://nospamcalls.org/area-code) — each area-code page lists the most-reported numbers with that area code in federal complaints.
+- [U.S. area-code directory](https://nospamcalls.org/area-code) — each area-code page (for example [760](https://nospamcalls.org/area-code/760) or [636](https://nospamcalls.org/area-code/636)) gives NANPA facts, the most-reported numbers with that area code in federal complaints, the most common complaint topics, and steps for when that area code keeps calling.
 - [Spam calls by state](https://nospamcalls.org/spam-calls) — one page per state (for example [Alabama](https://nospamcalls.org/spam-calls/alabama)) with the most-reported numbers in FTC/FCC complaints from that state (by the consumer's state on the latest complaint), the state's NANPA area codes, and free blocking and reporting steps. Alabama adds the Attorney General complaint form and hotline, the Alabama Telemarketing Act licensing rule, and the PSC note that Alabama merged its Do Not Call register with the national registry (checked Nov 28, 2026).
 - [Free spam-protection checkup](https://nospamcalls.org/protect)
 - [Report a number](https://nospamcalls.org/report)

@@ -351,18 +351,48 @@ export async function govStats(): Promise<{ numbers: number; complaints: number;
 }
 
 /** Most-reported numbers whose caller ID starts with a given US area code (all time in our data). */
-export async function govNumbersByAreaCode(npa: string, limit = 10): Promise<{ numbers: GovNumber[]; total: number; complaints: number }> {
-	if (!/^\d{3}$/.test(npa)) return { numbers: [], total: 0, complaints: 0 };
+export type AreaCodeGov = {
+	numbers: GovNumber[];
+	total: number;
+	complaints: number;
+	latest: string | null;
+	subjects: { label: string; numbers: number; complaints: number }[];
+};
+
+export async function govNumbersByAreaCode(npa: string, limit = 10): Promise<AreaCodeGov> {
+	const empty: AreaCodeGov = { numbers: [], total: 0, complaints: 0, latest: null, subjects: [] };
+	if (!/^\d{3}$/.test(npa)) return empty;
 	await ensureSchema();
 	const sql = sqlClient();
 	const prefix = `+1${npa}%`;
-	const [rows, agg] = await Promise.all([
+	const [rows, agg, subjects] = await Promise.all([
 		sql`SELECT * FROM gov_spam_numbers WHERE e164 LIKE ${prefix}
 			ORDER BY total_gov_count DESC, last_reported_at DESC NULLS LAST LIMIT ${limit}`,
-		sql`SELECT count(*)::int AS total, coalesce(sum(total_gov_count),0)::int AS complaints FROM gov_spam_numbers WHERE e164 LIKE ${prefix}`
+		sql`SELECT count(*)::int AS total, coalesce(sum(total_gov_count),0)::int AS complaints, max(last_reported_at) AS latest
+			FROM gov_spam_numbers WHERE e164 LIKE ${prefix}`,
+		Promise.resolve(
+			sql`SELECT top_subject AS label, count(*)::int AS numbers, sum(total_gov_count)::int AS complaints
+				FROM gov_spam_numbers WHERE e164 LIKE ${prefix} AND top_subject IS NOT NULL AND top_subject <> ''
+				GROUP BY 1 ORDER BY complaints DESC, numbers DESC LIMIT 5`
+		).catch((err: unknown) => {
+			console.error("area-code subject query failed", err);
+			return [] as unknown[];
+		})
 	]);
-	const a = agg[0] as { total: number; complaints: number };
-	return { numbers: (rows as Record<string, unknown>[]).map(normalizeRow), total: Number(a.total), complaints: Number(a.complaints) };
+	const a = agg[0] as { total: number; complaints: number; latest: unknown };
+	const latestDate = a.latest ? new Date(a.latest as string) : null;
+	const latest = latestDate && !Number.isNaN(latestDate.getTime()) ? latestDate.toISOString() : null;
+	return {
+		numbers: (rows as Record<string, unknown>[]).map(normalizeRow),
+		total: Number(a.total),
+		complaints: Number(a.complaints),
+		latest,
+		subjects: (subjects as { label: string; numbers: unknown; complaints: unknown }[]).map((r) => ({
+			label: String(r.label),
+			numbers: Number(r.numbers),
+			complaints: Number(r.complaints)
+		}))
+	};
 }
 
 export type StateSummary = {

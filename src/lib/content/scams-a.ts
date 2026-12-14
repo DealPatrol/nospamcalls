@@ -1,6 +1,20 @@
 import type { Guide } from "./types";
 import { block, list, paragraphs } from "./html";
-import { FCC_COMPLAINTS, FTC_REPORT, FTC_SSA, IRS_PHISH, IRS_SCAMS, MEDICARE, SSA_SCAM } from "./sources";
+import {
+	FCC_COMPLAINTS,
+	FCC_HEALTH_OE_2026,
+	FTC_REPORT,
+	FTC_SSA,
+	IRS_PHISH,
+	IRS_SCAMS,
+	MEDICARE,
+	MEDICARE_CARD,
+	MEDICARE_FRAUD_PDF,
+	OIG_BRACE,
+	OIG_GENETIC,
+	OIG_TIPS,
+	SSA_SCAM
+} from "./sources";
 
 const scam = (slug: string, label: string) => [
 	{ href: "/scams", label: "Scam call guides" },
@@ -159,62 +173,109 @@ export const SCAMS_A: Guide[] = [
 		slug: "medicare",
 		path: "/scams/medicare",
 		section: "scams",
-		title: "Medicare call and card scams",
+		title: "Medicare Scam Calls: How to Spot Them and What to Do (2026)",
 		description:
-			"How to recognize fake Medicare calls about new cards, genetic tests, or “free” equipment, and how to report Medicare fraud to 1-800-MEDICARE.",
-		headline: "Medicare scams: fake cards, tests, and “free” equipment",
+			"Got a call about a new Medicare card, a free brace, or a genetic test? Medicare won’t call uninvited to ask for your number. Spot Medicare scam calls, what to do, and where to report them.",
+		headline: "Medicare scam calls: fake cards, “free” braces and tests, and plan-switch pitches",
 		answer:
-			"Treat unexpected calls about your Medicare number, a new or “updated” card, genetic testing, or free medical equipment as suspicious. Hang up, and call 1-800-MEDICARE (1-800-633-4227) or use Medicare.gov — not a number from the call.",
+			"Medicare says it will never call you uninvited to ask for personal information, sell you anything, or threaten to cancel your benefits. If an unexpected caller asks for your Medicare number, offers a new card, a free brace or genetic test, or pushes you to switch plans, hang up and call 1-800-MEDICARE (1-800-633-4227) yourself. Report fraud to 1-800-MEDICARE or the HHS-OIG hotline at 1-800-HHS-TIPS.",
 		schema: "Article",
 		crumbs: scam("medicare", "Medicare scams"),
 		faqs: [
 			{
 				q: "Will Medicare call me and ask for my Medicare number?",
-				a: "Do not give your Medicare number or bank information to someone who called you out of the blue. If you need to check whether a contact is real, call 1-800-MEDICARE or sign in at Medicare.gov using a method you already trust."
+				a: "Not uninvited. Medicare.gov says Medicare will never call you uninvited to ask for personal or private information. Medicare or someone representing it calls only in limited cases: your own plan or the agent who enrolled you, a 1-800-MEDICARE representative returning a call you made, or a follow-up on a fraud report you filed."
 			},
 			{
-				q: "How do I report Medicare fraud?",
-				a: "Call 1-800-MEDICARE (1-800-633-4227) and follow the official instructions on Medicare.gov for reporting fraud and abuse. You can also report related scams to the FTC at ReportFraud.ftc.gov."
+				q: "Is there a new Medicare card I need to activate?",
+				a: "A call saying you must activate, renew, or upgrade your Medicare card (including a “plastic” or “chip” card) by reading off your Medicare number is a scam pattern. Medicare says it won’t call you uninvited to ask for personal information. If your card is lost or damaged, request a replacement yourself through Medicare.gov or 1-800-MEDICARE."
 			},
 			{
-				q: "Are “free” genetic tests or braces a red flag?",
-				a: "Unsolicited offers of free tests, braces, or medical equipment in exchange for your Medicare number are a common fraud pattern. Check with 1-800-MEDICARE or your own doctor before sharing information or agreeing to anything."
+				q: "Are “free” genetic tests or back braces a scam?",
+				a: "Unsolicited offers are a known fraud pattern. HHS-OIG warns that scammers offer free genetic tests and braces to get your Medicare number, then bill Medicare. If Medicare denies a genetic test claim, you could owe the full cost, and unneeded braces billed to you could get a brace you need later denied. Only accept tests or equipment your own doctor ordered."
+			},
+			{
+				q: "Open enrollment ended. Can a caller still switch my plan?",
+				a: "Medicare Open Enrollment ran October 15 to December 7, 2026. The Medicare Advantage Open Enrollment Period runs January 1 to March 31. Scammers use both windows. Don’t join or switch a plan over the phone unless you called first; compare plans on Medicare.gov or with your State Health Insurance Assistance Program (SHIP)."
+			},
+			{
+				q: "How do I report a Medicare scam call?",
+				a: "Call 1-800-MEDICARE (1-800-633-4227, TTY 1-877-486-2048) or the HHS-OIG hotline at 1-800-HHS-TIPS (1-800-447-8477), or file online at tips.hhs.gov. Report the phone number and what the caller said at ReportFraud.ftc.gov too."
+			},
+			{
+				q: "I gave a caller my Medicare number. What now?",
+				a: "Call 1-800-MEDICARE and tell them. Check your Medicare Summary Notices or your Medicare.gov account for services, equipment, or tests you didn’t get. If you also shared your Social Security or bank details, go to IdentityTheft.gov and call your bank."
 			}
 		],
 		sections: [
 			{
-				heading: "How Medicare impersonation usually works",
-				html: paragraphs(
-					"Callers may pose as Medicare, a health plan, or a medical supplier. They may claim your card is being replaced, that you qualify for a free genetic test or back brace, or that your benefits will stop unless you verify your Medicare number on the spot.",
-					"Real benefit questions belong on [[medicare]] or with a plan or doctor you already know — not with an unexpected caller."
+				heading: "What Medicare scam calls sound like",
+				html: block(
+					paragraphs(
+						"Callers pose as Medicare, a “Medicare benefits” office, a health plan, or a medical supplier. Caller ID may show a local number, a Washington, D.C. number, or a name like “Medicare,” and all of these can be spoofed. The FCC says health insurance scams are among the most common robocall complaints it receives, and that they spike during open enrollment. See [[fccHealth]]."
+					),
+					list([
+						"<strong>New card scam:</strong> you need a new, plastic, or chip Medicare card, or your card must be “activated” or “verified,” so read off your Medicare number.",
+						"<strong>Free brace or equipment:</strong> you qualify for a free knee or back brace, a diabetic supply kit, or other equipment “at no cost to you.”",
+						"<strong>Free genetic or cancer screening:</strong> a cheek-swab kit is mailed to you if you confirm your Medicare details.",
+						"<strong>Plan-switch pitch:</strong> a “better,” cheaper plan, extra benefits, or a grocery or gift card if you switch today.",
+						"<strong>Threat or refund:</strong> your benefits will be canceled, or you are owed a refund, unless you verify your information."
+					])
 				)
 			},
 			{
-				heading: "Warning signs",
-				html: list([
-					"An unsolicited call, text, or door visit asks for your Medicare number, bank account, or Social Security number.",
-					"You are offered free equipment, tests, or rides if you share your Medicare details.",
-					"The caller pressures you to enroll, switch plans, or pay a fee immediately.",
-					"You are told not to talk to your doctor, pharmacist, or family first."
-				])
+				heading: "What real Medicare calls look like",
+				html: paragraphs(
+					"According to [[medicareCard]] and [[medicarePdf]], Medicare will never call you uninvited to ask for personal information, and will not call to sell you anything or visit your home. Medicare, or someone representing it, will only call and ask for personal information if you are already a member of a Medicare plan (or the agent who helped you join is calling), if a 1-800-MEDICARE representative is returning your call, or if you reported fraud and someone is following up.",
+					"Medicare also says to protect your Medicare number like a credit card and give it only to your doctors, insurers acting on your behalf, or people you trust who work with Medicare, such as your State Health Insurance Assistance Program (SHIP)."
+				)
 			},
 			{
-				heading: "What to do",
+				heading: "Why “free” tests and braces cost you",
 				html: paragraphs(
-					'Hang up. Call <a href="tel:+18006334227">1-800-MEDICARE</a> (1-800-633-4227) or use [[medicare]] to report suspected fraud and to check your claims or card status.',
-					'If you already shared a number or made a payment, tell 1-800-MEDICARE and your financial institution, and file a report at [[ftcReport]]. You can also <a href="/report">log the calling number here</a>.'
+					"HHS-OIG warns that fraudsters offer “free” genetic tests by phone, at health fairs, and door to door to collect Medicare numbers and bill Medicare. If Medicare denies the claim, you could be responsible for the full cost, which can be thousands of dollars. See [[oigGenetic]].",
+					"In the brace scheme described in [[oigBrace]], a caller offers a free brace; once you confirm your Medicare information, braces arrive whether you need them or not, and Medicare is billed for each one. That billing can lead Medicare to deny a brace you actually need later. If a kit or equipment you didn’t order shows up, refuse it or return it to the sender and note the sender’s name and date."
+				)
+			},
+			{
+				heading: "What to do if you get a Medicare scam call",
+				html: block(
+					list([
+						"Hang up. Don’t confirm your name, Medicare number, Social Security number, or bank details, and don’t press a key to “speak to an agent.”",
+						'Call <a href="tel:+18006334227">1-800-MEDICARE</a> (1-800-633-4227, TTY 1-877-486-2048) yourself if you’re unsure whether a call was real.',
+						"Report it to 1-800-MEDICARE or [[oigTips]], and report the calling number at [[ftcReport]].",
+						"Check your Medicare Summary Notices or your Medicare.gov account for tests, equipment, or visits you didn’t get.",
+						"If you shared personal or bank details, use [[identityTheft]] and call your bank."
+					]),
+					paragraphs(
+						'Health-plan robocalls often keep coming from new numbers. Turn on your carrier’s free scam blocking (<a href="/block-spam-calls/att">AT&amp;T</a>, <a href="/block-spam-calls/verizon">Verizon</a>, <a href="/block-spam-calls/t-mobile">T-Mobile</a>), and look up a number in our free <a href="/blocklist">spam number lookup</a>. Setting up a parent’s phone? Our <a href="/family-setup">family setup kit</a> walks through it.'
+					)
+				)
+			},
+			{
+				heading: "Enrollment season: dates scammers use",
+				html: paragraphs(
+					"Medicare Open Enrollment ran from October 15 to December 7, 2026. The Medicare Advantage Open Enrollment Period runs from January 1 to March 31, when people in a Medicare Advantage plan can switch plans or return to Original Medicare. Expect plan-switch calls in both windows.",
+					"Medicare.gov says not to join a Medicare health or drug plan over the phone unless you called and asked for help. To compare plans, use [[medicare]] or your local SHIP, which offers free counseling."
 				)
 			}
 		],
 		related: [
 			{ href: "/scams/social-security", label: "Social Security scams" },
 			{ href: "/scams/irs-tax", label: "IRS and tax scams" },
+			{ href: "/family-setup", label: "Set up a parent’s phone against scam calls" },
+			{ href: "/blocklist", label: "Free spam number lookup" },
 			{ href: "/report-spam-calls", label: "How to report spam calls" }
 		],
 		sources: [
+			{ href: MEDICARE_CARD, label: "Medicare.gov: Your Medicare card (Say no to scams)" },
 			{ href: MEDICARE, label: "Medicare.gov: Reporting Medicare fraud and abuse" },
-			{ href: FTC_REPORT, label: "FTC ReportFraud.ftc.gov" },
-			{ href: SSA_SCAM, label: "SSA.gov/scam (related government impersonation)" }
+			{ href: MEDICARE_FRAUD_PDF, label: "Medicare: Protecting Yourself From Fraud (CMS Product No. 10111)" },
+			{ href: OIG_GENETIC, label: "HHS-OIG: Fraud alert, genetic testing scam" },
+			{ href: OIG_BRACE, label: "HHS-OIG: Fraud alert, nationwide brace scam" },
+			{ href: OIG_TIPS, label: "HHS-OIG hotline: tips.hhs.gov" },
+			{ href: FCC_HEALTH_OE_2026, label: "FCC: Beware of health care and open enrollment scams (Nov. 2026)" },
+			{ href: FTC_REPORT, label: "FTC ReportFraud.ftc.gov" }
 		]
 	}
 ];
