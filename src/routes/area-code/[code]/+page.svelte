@@ -24,7 +24,7 @@
 	const description = $derived(
 		code.kind === "toll-free"
 			? `Getting calls from ${code.npa}? It is a toll-free code, not a state, and caller ID can be spoofed. See recent spam reports, look up the full number, and learn how to block it.`
-			: `Area code ${code.npa} keeps calling you? It is a real ${place} code, but caller ID is easily spoofed.${data.gov.total ? ` ${data.gov.total.toLocaleString("en-US")} ${code.npa} numbers appear in FTC/FCC complaints.` : ""} See the top reported numbers and how to stop the calls.`
+			: `Area code ${code.npa} keeps calling? It’s a real ${place} code, but caller ID can be spoofed. ${data.gov.total ? `See ${data.gov.total.toLocaleString("en-US")} reported ${code.npa} numbers in FTC/FCC complaints and how to stop them.` : "See reported numbers and how to stop the calls."}`
 	);
 	const headline = $derived(
 		code.kind === "toll-free" ? `Area code ${code.npa} (toll-free)` : `Area code ${code.npa} — ${place}`
@@ -143,8 +143,7 @@
 			<p>
 				In FTC and FCC unwanted-call complaints, {data.gov.total.toLocaleString("en-US")} reported caller
 				number{data.gov.total === 1 ? "" : "s"} start with {code.npa}, across {data.gov.complaints.toLocaleString("en-US")}
-				complaint{data.gov.complaints === 1 ? "" : "s"}{#if topSubject}. The most common complaint topic is
-				“{topSubject}”{/if}.
+				complaint{data.gov.complaints === 1 ? "" : "s"}.{topSubject ? ` The most common complaint topic is “${topSubject}.”` : ""}
 			</p>
 		{/if}
 		<p>
@@ -234,8 +233,7 @@
 	{#if data.gov.subjects?.length}
 		<h2>What {code.npa} callers are reported for</h2>
 		<p>
-			Most common topics on federal complaints about caller numbers that start with {code.npa}{#if latestLabel}
-				(latest complaint in our data: {latestLabel}){/if}:
+			{`Most common topics on federal complaints about caller numbers that start with ${code.npa}${latestLabel ? ` (latest complaint in our data: ${latestLabel})` : ""}:`}
 		</p>
 		<ul>
 			{#each data.gov.subjects as s}
