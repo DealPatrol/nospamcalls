@@ -29,9 +29,9 @@
 		{ href: "/", label: "Home" },
 		{ href: "/get-paid", label: "TCPA settlements and resources" }
 	];
-	const title = "TCPA Settlements, Evidence Log & Complaint Guide | NoSpamCalls";
+	const title = "Can You Get Paid for Spam Calls & Texts? TCPA Settlements & Log";
 	const description =
-		"Learn the difference between reporting spam to the FTC or FCC, checking class-action settlement eligibility, and pursuing a private TCPA claim. Free evidence log and letter template.";
+		"How people claim money from illegal robocalls and texts: open TCPA class-action settlements, FTC/FCC reporting, and a free call evidence log. No legal advice.";
 	const canonical = $derived(`${data.origin}/get-paid`);
 	const DISCLAIMER =
 		"NoSpamCalls is not a law firm and does not give legal advice. The statutory examples are not estimates of what you will collect. The facts, applicable law and any settlement terms control.";
@@ -217,6 +217,7 @@ ${yourName || "[Your full name]"}`
 		{ name: "Send a demand or get a lawyer", text: "Print your evidence packet, send a self-help demand letter, file in small claims court, or contact a consumer attorney who works on contingency." }
 	];
 	const faqs = $derived([
+		{ q: "Can you actually get paid for spam calls and texts?", a: "Sometimes, in two specific ways: by filing a valid claim in an open TCPA class-action settlement if you qualify (payouts vary and are often modest), or by pursuing a private claim under the Telephone Consumer Protection Act (47 U.S.C. § 227) when you can identify the caller and prove a violation. Filing an FTC or FCC complaint alone does not pay you." },
 		{ q: "Does filing an FTC or FCC complaint get me paid?", a: "No. A consumer report helps regulators track complaints and does not file a lawsuit or a settlement claim for you. Private claims and class-action settlements are separate and have different eligibility requirements." },
 		{ q: "What counts as an illegal robocall?", a: "Generally, calls to a cell phone using a prerecorded or artificial voice or an autodialer without your prior express consent, and more than one telemarketing call in 12 months to a number on the National Do Not Call Registry for 31+ days. Exceptions exist, such as emergency calls and some calls with consent." },
 		{ q: "How do I find out who is really behind a spoofed robocall?", a: "Do not stay on a suspicious call or give out personal information. Note what you already know, save any relevant voicemail or text, and verify the company independently. Caller ID can be spoofed and does not prove who called." },
@@ -238,7 +239,7 @@ ${yourName || "[Your full name]"}`
 />
 <Breadcrumbs {crumbs} />
 
-<h1>TCPA settlements and evidence tools for unwanted calls</h1>
+<h1>Can you get paid for spam calls and texts? TCPA settlements &amp; log</h1>
 <div class="answer-box">
 	<p class="answer-label">In short</p>
 	<p>

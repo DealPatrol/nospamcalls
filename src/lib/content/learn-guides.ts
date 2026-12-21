@@ -231,6 +231,12 @@ export const LEARN_GUIDES: Guide[] = [
 				)
 			},
 			{
+				heading: "December 2026 FCC proposed call-blocking rules",
+				html: paragraphs(
+					'On December 17, 2026, the FCC voted to propose stronger robocall-blocking rules (<a href="https://www.fcc.gov/document/fcc-proposes-stronger-robocall-blocking-rules-protect-consumers" rel="noopener">FCC news release, Dec. 17, 2026</a>). If adopted, the rules would require providers across the call path—not just your own carrier—to block calls highly likely to be illegal based on reasonable analytics, and require terminating providers to factor in an upstream provider’s history of facilitating illegal calls. Because these are proposed rules seeking public comment, they do not change your phone’s settings today; keep your carrier’s free spam block and phone screening turned on.'
+				)
+			},
+			{
 				heading: "Deadlines, courts and state laws",
 				html: list([
 					'Federal courts apply the four-year limit in <a href="https://www.law.cornell.edu/uscode/text/28/1658" rel="noopener">28 U.S.C. § 1658(a)</a> to TCPA claims (<a href="https://www.govinfo.gov/app/details/USCOURTS-ca2-10-03854" rel="noopener">Giovanniello v. ALM Media, 2d Cir. 2013</a>).',
@@ -266,6 +272,7 @@ export const LEARN_GUIDES: Guide[] = [
 			}
 		],
 		related: [
+			{ href: "/get-paid", label: "Open TCPA settlements and evidence log" },
 			{ href: "/report-spam-calls", label: "How to report spam calls" },
 			{ href: "/stop-spam-calls", label: "How to stop spam calls" },
 			{ href: "/scams/political-robocalls", label: "Political robocalls" },
@@ -279,6 +286,7 @@ export const LEARN_GUIDES: Guide[] = [
 			{ href: FCC_COMPLAINTS, label: "FCC consumer complaints" },
 			{ href: "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200", label: "47 CFR § 64.1200 (FCC telemarketing and robocall rules)" },
 			{ href: "https://docs.fcc.gov/public/attachments/FCC-26-67A1.pdf", label: "FCC 26-67 (revoking consent, effective Nov. 25, 2026)" },
+			{ href: "https://www.fcc.gov/document/fcc-proposes-stronger-robocall-blocking-rules-protect-consumers", label: "FCC (Dec. 17, 2026): Proposed stronger robocall-blocking rules" },
 			{ href: "https://www.courtlistener.com/opinion/7321259/", label: "Stoops v. Wells Fargo Bank, N.A. (W.D. Pa. 2016)" },
 			{ href: "https://www.consumeradvocates.org/find-an-attorney", label: "NACA — Find an Attorney" }
 		]

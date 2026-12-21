@@ -17,16 +17,20 @@
 	const nf = (n: number) => n.toLocaleString("en-US");
 	const day = (iso: string | null) =>
 		iso ? new Date(iso).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "America/Chicago" }) : "—";
-	const title = "Scammer Phone Number List 2026: Live US Spam Call Data";
+	const title = "List of Scammer Phone Numbers 2026 (Free US FCC & FTC Data)";
 	const description = $derived(
 		idx
-			? `${nf(idx.numbers)} phone numbers from ${nf(idx.complaints)} FCC and FTC unwanted-call complaints: the most-reported spam numbers, caller area codes, complainant states, and complaint topics. Updated daily.`
-			: "Live index of the most-reported U.S. spam and robocall numbers from FCC and FTC complaint data, updated daily."
+			? `Free 2026 list of ${nf(idx.numbers)} US scammer & spam phone numbers from ${nf(idx.complaints)} FCC and FTC complaints. Browse top numbers, area codes, and download CSV.`
+			: "Free 2026 list of the most-reported US scammer and robocall phone numbers from public FCC Consumer Complaints and FTC Do Not Call data. Updated daily."
 	);
 	const canonical = $derived(`${data.origin}/spam-call-data`);
 	const pct = (a: number, b: number) => (b ? `${((a / b) * 100).toFixed(1)}%` : "—");
 
 	const faqs = $derived([
+		{
+			q: "Where can I get a free list of scammer phone numbers in the US?",
+			a: "You can browse the Top 25 most-reported U.S. spam and scam numbers right on this page, look up any number free on NoSpamCalls, or unlock the free Top-500 CSV and Top-100 .vcf phone blocklist with one email. All counts come from public FCC Consumer Complaints and FTC Do Not Call Reported Calls data. Because scammers frequently spoof caller ID, treat any number list as a warning signal rather than proof of who placed a call."
+		},
 		{
 			q: "What number gets the most spam call complaints right now?",
 			a: idx && idx.top[0]
@@ -47,42 +51,58 @@
 		}
 	]);
 
-	const datasetLd = $derived(
-		idx
-			? {
-					"@context": "https://schema.org",
-					"@type": "Dataset",
-					name: "NoSpamCalls US Spam Call & Robocall Data Index",
-					description,
-					url: canonical,
-					keywords: ["spam calls", "robocalls", "FCC complaints", "FTC Do Not Call", "phone scams"],
-					creator: { "@type": "Organization", name: "NoSpamCalls", url: data.origin },
-					isAccessibleForFree: true,
-					dateModified: idx.lastIngest ?? undefined,
-					temporalCoverage: idx.firstComplaint && idx.latestComplaint ? `${idx.firstComplaint.slice(0, 10)}/${idx.latestComplaint.slice(0, 10)}` : undefined,
-					spatialCoverage: { "@type": "Place", name: "United States" },
-					isBasedOn: [
-						"https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
-						"https://catalog.data.gov/dataset/do-not-call-dnc-reported-calls-data-api"
-					],
-					variableMeasured: ["Federal complaint count per phone number", "FCC complaints", "FTC Do Not Call reports", "Complaint topic", "Call type"]
-				}
-			: null
-	);
+	const datasetLd = $derived({
+		"@context": "https://schema.org",
+		"@type": "Dataset",
+		name: "NoSpamCalls US Scammer & Spam Phone Number List (2026)",
+		description,
+		url: canonical,
+		keywords: [
+			"list of scammer phone numbers 2026",
+			"scammer phone numbers",
+			"US spam call list",
+			"robocalls",
+			"FCC complaints",
+			"FTC Do Not Call",
+			"phone scams"
+		],
+		creator: { "@type": "Organization", name: "NoSpamCalls", url: data.origin },
+		isAccessibleForFree: true,
+		...(idx?.lastIngest ? { dateModified: idx.lastIngest } : {}),
+		...(idx?.firstComplaint && idx?.latestComplaint
+			? { temporalCoverage: `${idx.firstComplaint.slice(0, 10)}/${idx.latestComplaint.slice(0, 10)}` }
+			: {}),
+		spatialCoverage: { "@type": "Place", name: "United States" },
+		isBasedOn: [
+			"https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj",
+			"https://catalog.data.gov/dataset/do-not-call-dnc-reported-calls-data-api"
+		],
+		variableMeasured: ["Federal complaint count per phone number", "FCC complaints", "FTC Do Not Call reports", "Complaint topic", "Call type"]
+	});
 </script>
 
 <SeoHead
 	{title}
 	{description}
 	{canonical}
-	jsonLd={[breadcrumbJsonLd(data.origin, crumbs), ...(datasetLd ? [datasetLd] : []), faqJsonLd(faqs)]}
+	jsonLd={[breadcrumbJsonLd(data.origin, crumbs), datasetLd, faqJsonLd(faqs)]}
 />
 <Breadcrumbs {crumbs} />
 
-<h1>Live US Spam Call &amp; Robocall Data Index (2026)</h1>
+<h1>List of Scammer Phone Numbers (2026): Live US Spam Call Data</h1>
 
 {#if !idx}
-	<p>The data index is temporarily unavailable. Please try again in a few minutes.</p>
+	<div class="answer-box">
+		<p class="answer-label">In short</p>
+		<p>
+			NoSpamCalls compiles a free U.S. list of reported spam and scammer phone numbers from two public federal datasets:
+			<a href="https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj" rel="noopener noreferrer">FCC Consumer Complaints Data</a>
+			and the <a href="https://catalog.data.gov/dataset/do-not-call-dnc-reported-calls-data-api" rel="noopener noreferrer">FTC Do Not Call Reported Calls Data API</a>.
+			The live table is temporarily refreshing—meanwhile you can <a href="/#lookup">look up a phone number</a>,
+			<a href="/blocklist">build a free blocklist</a>, browse the <a href="/area-code">area-code directory</a>,
+			or check our <a href="/scams">phone scam guides</a>.
+		</p>
+	</div>
 {:else}
 	<div class="answer-box">
 		<p class="answer-label">In short</p>
