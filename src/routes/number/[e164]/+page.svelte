@@ -75,10 +75,13 @@
 		{#if data.gov && data.gov.total_gov_count}
 			{data.national} appears in <strong>{data.gov.total_gov_count}</strong> federal unwanted-call complaint{data.gov.total_gov_count === 1 ? '' : 's'}
 			(FTC: {data.gov.ftc_count}, FCC: {data.gov.fcc_count}){#if data.gov.last_reported_at}, most recently on {formatDay(data.gov.last_reported_at)}{/if}{#if data.gov.top_subject}, about “{data.gov.top_subject}”{/if}.
+		{:else if data.dataUnavailable}
+			Complaint and report counts for {data.national} are temporarily unavailable. You can still block it below, and you can search the
+			<a href="https://www.ftc.gov/policy-notices/open-government/data-sets/do-not-call-data" rel="noopener">FTC Do Not Call complaint data</a> directly.
 		{:else}
 			{data.national} has no FTC or FCC complaints in our data yet.
 		{/if}
-		It has {data.summary.total} community report{data.summary.total === 1 ? '' : 's'} on NoSpamCalls. Caller ID can be spoofed, so the
+		{#if !data.dataUnavailable}It has {data.summary.total} community report{data.summary.total === 1 ? '' : 's'} on NoSpamCalls.{/if} Caller ID can be spoofed, so the
 		number may not belong to the company that called.
 	</p>
 </div>

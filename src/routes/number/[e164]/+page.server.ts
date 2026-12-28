@@ -15,8 +15,15 @@ export const load: PageServerLoad = async ({ params, url }) => {
 		redirect(301, `/number/${canonical}${url.search}`);
 	}
 
+	// If the database is unreachable (for example a paused or over-quota Neon project), still render a
+	// useful 200 page instead of a 500 so search engines keep the URL and visitors can still block the number.
+	let dataUnavailable = false as boolean;
 	const [summary, gov] = await Promise.all([
-		getNumberSummary(e164),
+		getNumberSummary(e164).catch((err) => {
+			console.error('number summary failed', err);
+			dataUnavailable = true;
+			return { total: 0, byCategory: {} as Record<string, number>, recent: [] as Awaited<ReturnType<typeof getNumberSummary>>['recent'] };
+		}),
 		getGovNumber(e164).catch((err): GovNumber | null => {
 			console.error('gov lookup failed', err);
 			return null;
@@ -32,7 +39,9 @@ export const load: PageServerLoad = async ({ params, url }) => {
 		: national;
 	const govCount = Number(gov?.total_gov_count ?? 0);
 	const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
-	const title = govCount
+	const title = dataUnavailable && !govCount
+		? `Who called from ${dashed}? Look it up & block it free`
+		: govCount
 		? `${dashed}: Spam? ${plural(govCount, 'FTC/FCC complaint')}`
 		: summary.total
 			? `${dashed}: Spam? ${plural(Number(summary.total), 'caller report')}`
@@ -49,7 +58,10 @@ export const load: PageServerLoad = async ({ params, url }) => {
 		canonical: absoluteUrl(path),
 		dashed,
 		title: `${title} — NoSpamCalls`,
-		description: gov && gov.total_gov_count
+		dataUnavailable,
+		description: dataUnavailable && !(gov && gov.total_gov_count)
+			? `Who called from ${national}? Check it against FTC and FCC complaint data, block it free on iPhone or Android, and log it for a possible TCPA claim.`
+			: gov && gov.total_gov_count
 			? `Who called from ${national}? It appears in ${gov.total_gov_count} FTC/FCC unwanted-call complaint${gov.total_gov_count === 1 ? '' : 's'}${gov.top_subject ? ` (latest topic: ${gov.top_subject})` : ''}${summary.total ? ` and ${summary.total} community report${summary.total === 1 ? '' : 's'}` : ''}. Block it free or log it for a TCPA claim.`
 			: summary.total
 				? `${national} has ${summary.total} community report${summary.total === 1 ? '' : 's'} on NoSpamCalls. See categories and recent comments, or add your own.`
