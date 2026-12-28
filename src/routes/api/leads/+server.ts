@@ -3,6 +3,7 @@ import { incrementSiteEvent } from '#lib/db';
 import { allowAction } from '#lib/server/db';
 import { insertLead, LEAD_MAGNETS, type LeadMagnet } from '#lib/server/leads';
 import { sendWelcomeEmail, syncResendContact, markLeadEmailResult } from '#lib/server/email';
+import { saveLeadFallback } from '#lib/server/lead-fallback';
 import { PRO_FEATURE_IDS } from '#lib/content/pro';
 import { hashIp, normalizeEmail } from '#lib/security';
 
@@ -68,13 +69,24 @@ export const POST: RequestHandler = async (event) => {
 		console.error('lead rate limit failed', err);
 	}
 
-	const result = await insertLead({
-		email,
-		sourcePath,
-		leadMagnet,
-		contextValue,
-		proInterests: proInterests.length ? proInterests : null
-	});
+	let result: Awaited<ReturnType<typeof insertLead>>;
+	try {
+		result = await insertLead({
+			email,
+			sourcePath,
+			leadMagnet,
+			contextValue,
+			proInterests: proInterests.length ? proInterests : null
+		});
+	} catch (err) {
+		// Database down or over quota: keep the signup through the Resend backup instead of losing it.
+		console.error('insertLead failed; using backup', err);
+		const saved = await saveLeadFallback({ email, sourcePath, leadMagnet, contextValue, proInterests });
+		if (!saved) {
+			return json({ error: 'Sign-ups are briefly unavailable. Please try again in a little while.' }, { status: 503 });
+		}
+		return json({ ok: true, already: false });
+	}
 	await Promise.all([
 		incrementSiteEvent(`lead:${leadMagnet}`, sourcePath),
 		incrementSiteEvent('lead:all', '/'),
