@@ -40,3 +40,4 @@ export const OIG_GENETIC = "https://oig.hhs.gov/fraud/consumer-alerts/fraud-aler
 export const OIG_BRACE = "https://oig.hhs.gov/fraud/consumer-alerts/fraud-alert-nationwide-brace-scam/";
 export const OIG_TIPS = "https://tips.hhs.gov/";
 export const FCC_HEALTH_OE_2026 = "https://www.fcc.gov/scam-alert/beware-health-care-scams-open-enrollment-scams";
+export const USTELECOM_LABELS = "https://ustelecom.org/the-industry-traceback-group-itg/call-labeling-and-blocking-points-of-contact/";

@@ -11,7 +11,8 @@ import {
 	MEDICARE,
 	SSA_SCAM,
 	TCPA_STATUTE,
-	USA_GOV
+	USA_GOV,
+	USTELECOM_LABELS
 } from "./sources";
 
 export const LEARN_GUIDES: Guide[] = [
@@ -19,15 +20,35 @@ export const LEARN_GUIDES: Guide[] = [
 		slug: "scam-likely",
 		path: "/scam-likely",
 		section: "learn",
-		title: "What does “Scam Likely” mean on a phone call?",
+		title: "Scam Likely Calls: What It Means and Who’s Calling",
 		description:
-			"“Scam Likely” is a label your carrier or a call-blocking service places on a call it thinks is a scam. It is not a legal finding, and legitimate businesses are sometimes mislabeled.",
+			"Scam Likely is T-Mobile’s warning on a risky call. Verizon says Potential Spam and AT&T says Spam Risk. What each label means and what to do.",
 		headline: "What does “Scam Likely” mean?",
 		answer:
-			"“Scam Likely” (and similar labels such as “Spam Likely” or “Fraud”) is a warning from your phone carrier or a call-blocking service, not a court or government verdict. It means the call looks suspicious based on the carrier’s data. The label can be wrong in both directions: some scams still ring through, and some legitimate callers get flagged.",
+			"“Scam Likely” is not a person or a company. It is the warning T-Mobile (and Metro by T-Mobile) shows in place of the caller’s name when its network scores the calling number as a likely scam. Other carriers use other words: Verizon shows “Potential Spam” and AT&T shows “Spam Risk” or “Fraud Risk.” The label is an automated guess from call patterns and reports, not a court or government verdict, so it can be wrong in both directions: some scams still ring through, and some legitimate callers get flagged.",
 		schema: "Article",
 		crumbs: [{ href: "/scam-likely", label: "What “Scam Likely” means" }],
 		faqs: [
+			{
+				q: "Who is “Scam Likely” and why do they keep calling me?",
+				a: "Nobody named Scam Likely is calling. Your carrier replaced the caller’s name with a warning because the number looks like scam traffic. Many different numbers can show the same label, often spoofed to look local. Several a day usually means your number is on robocall lists, not that one caller is targeting you."
+			},
+			{
+				q: "Scam Likely, Spam Likely, Potential Spam, Spam Risk: which carrier shows which?",
+				a: "T-Mobile and Metro show “Scam Likely” for likely fraud (and “Potential Spam” for some unwanted sales calls). Verizon’s Call Filter shows “Potential Spam.” AT&T’s ActiveArmor shows “Spam Risk” or “Fraud Risk.” Android’s Phone by Google app can add its own “Suspected spam caller” warning. They all mean the same thing: the network thinks the call is unwanted or risky."
+			},
+			{
+				q: "Should I call a Scam Likely number back?",
+				a: "No. Calling back confirms your number is active and can lead to more calls or premium-rate charges. If it might be a real business (a pharmacy, clinic, or delivery service), look up that company’s official number yourself and call it instead. You can also look the number up on NoSpamCalls first."
+			},
+			{
+				q: "How do I stop Scam Likely calls from ringing?",
+				a: "Labels are on by default, but blocking usually is not. T-Mobile customers can turn on Scam Block in the T-Life app so Scam Likely calls never ring. Verizon (Call Filter) and AT&T (ActiveArmor) have free spam blocking in their apps. On iPhone you can also turn on Silence Unknown Callers. Our free spam-blocker checkup walks through each step."
+			},
+			{
+				q: "¿Qué significa “Scam Likely”?",
+				a: "“Scam Likely” significa “probable estafa.” Es una advertencia automática de T-Mobile cuando cree que la llamada es fraudulenta. No es el nombre de quien llama. Si no esperaba la llamada, deje que vaya al buzón de voz y no devuelva la llamada."
+			},
 			{
 				q: "Who puts “Scam Likely” on the call?",
 				a: "Usually your wireless carrier or a connected call-filtering app. The FCC requires carriers to implement caller-ID authentication (often discussed as STIR/SHAKEN) and allows call blocking and labeling tools. The exact words on your screen come from the carrier or app, not from NoSpamCalls."
@@ -54,6 +75,15 @@ export const LEARN_GUIDES: Guide[] = [
 				)
 			},
 			{
+				heading: "Scam Likely vs. Potential Spam vs. Spam Risk",
+				html: list([
+					"<strong>T-Mobile and Metro:</strong> “Scam Likely” (likely fraud). Some unwanted sales calls show “Potential Spam.” Turn on Scam Block in the T-Life app to stop Scam Likely calls from ringing.",
+					"<strong>Verizon:</strong> “Potential Spam” in Call Filter. High-risk spam can be sent straight to voicemail.",
+					"<strong>AT&amp;T:</strong> “Spam Risk” or “Fraud Risk” in ActiveArmor. Fraud Risk calls are blocked automatically.",
+					"<strong>Android (Phone by Google):</strong> “Suspected spam caller,” on top of any carrier label."
+				])
+			},
+			{
 				heading: "What you should do as a consumer",
 				html: paragraphs(
 					'Let unexpected flagged calls go to voicemail. Use <a href="/block-spam-calls">spam-blocking tools</a> on your phone and carrier. Look up the number on NoSpamCalls and <a href="/report">report</a> scam or robocall activity. Report serious scams at [[ftcReport]] and illegal robocalls with the [[fccComplaints]].'
@@ -62,18 +92,20 @@ export const LEARN_GUIDES: Guide[] = [
 			{
 				heading: "What you should know as a business",
 				html: paragraphs(
-					'If customers say your outbound calls show Scam Likely, that is a reputation and caller-ID authentication problem, not a NoSpamCalls label. Talk to the carrier that originates your calls about STIR/SHAKEN signing, registration, and any traceback or dispute process they offer. You can also <a href="/business">join the business waitlist</a> if you want to hear about a number-reputation service when it is ready.'
+					'If customers say your outbound calls show Scam Likely, that is a reputation and caller-ID authentication problem, not a NoSpamCalls label. Talk to the carrier that originates your calls about STIR/SHAKEN signing, registration, and any traceback or dispute process they offer. Each carrier’s analytics partner has its own correction form: T-Mobile uses First Orion (callreporting.t-mobile.com), AT&amp;T uses Hiya (att.com/reviewmycalllabel), and Verizon uses TNS (voicespamfeedback.com). USTelecom keeps the current list of these contacts. You can also <a href="/business">join the business waitlist</a> if you want to hear about a number-reputation service when it is ready.'
 				)
 			}
 		],
 		related: [
 			{ href: "/block-spam-calls", label: "How to block spam calls" },
+			{ href: "/protect", label: "Free spam call blocker checkup" },
 			{ href: "/business", label: "Business waitlist for Scam Likely flags" },
 			{ href: "/report-spam-calls", label: "How to report spam calls" },
 			{ href: "/area-code", label: "U.S. area-code directory" }
 		],
 		sources: [
 			{ href: FCC_BLOCKING, label: "FCC: Call blocking tools and resources" },
+			{ href: USTELECOM_LABELS, label: "USTelecom: Call labeling and blocking points of contact" },
 			{ href: FCC_STOP, label: "FCC: Stop unwanted robocalls and texts" },
 			{ href: FTC_REPORT, label: "FTC ReportFraud.ftc.gov" }
 		]
