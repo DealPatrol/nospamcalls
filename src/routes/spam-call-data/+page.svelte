@@ -17,11 +17,15 @@
 	const nf = (n: number) => n.toLocaleString("en-US");
 	const day = (iso: string | null) =>
 		iso ? new Date(iso).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "America/Chicago" }) : "—";
-	const title = "List of Scammer Phone Numbers 2026 (Free US FCC & FTC Data)";
+	const year = $derived(data.year);
+	const fallback = $derived(data.fallback);
+	const title = $derived(`List of Scammer Phone Numbers ${year} (Free US FCC & FTC Data)`);
 	const description = $derived(
 		idx
-			? `Free 2026 list of ${nf(idx.numbers)} US scammer & spam phone numbers from ${nf(idx.complaints)} FCC and FTC complaints. Browse top numbers, area codes, and download CSV.`
-			: "Free 2026 list of the most-reported US scammer and robocall phone numbers from public FCC Consumer Complaints and FTC Do Not Call data. Updated daily."
+			? `Free ${year} list of ${nf(idx.numbers)} US scammer & spam phone numbers from ${nf(idx.complaints)} FCC and FTC complaints. Browse top numbers, area codes, and download CSV.`
+			: fallback
+				? `Free ${year} list of spam and scammer phone numbers reported to the FCC in the last 30 days. See complaint counts and check or block any number.`
+				: `Free ${year} list of the most-reported US scammer and robocall phone numbers from public FCC Consumer Complaints and FTC Do Not Call data. Updated daily.`
 	);
 	const canonical = $derived(`${data.origin}/spam-call-data`);
 	const pct = (a: number, b: number) => (b ? `${((a / b) * 100).toFixed(1)}%` : "—");
@@ -29,13 +33,19 @@
 	const faqs = $derived([
 		{
 			q: "Where can I get a free list of scammer phone numbers in the US?",
-			a: "You can browse the Top 25 most-reported U.S. spam and scam numbers right on this page, look up any number free on NoSpamCalls, or unlock the free Top-500 CSV and Top-100 .vcf phone blocklist with one email. All counts come from public FCC Consumer Complaints and FTC Do Not Call Reported Calls data. Because scammers frequently spoof caller ID, treat any number list as a warning signal rather than proof of who placed a call."
+			a: !idx && fallback
+				? "This page is temporarily showing the most-reported caller ID numbers from public FCC Consumer Complaints data for the last 30 days. NoSpamCalls normally combines that data with FTC Do Not Call Reported Calls. Because scammers frequently spoof caller ID, treat any number list as a warning signal rather than proof of who placed a call."
+				: !idx
+				? "You can look up a phone number free on NoSpamCalls or check the public FCC Consumer Complaints and FTC Do Not Call Reported Calls datasets directly. The combined list on this page is temporarily unavailable. Because scammers frequently spoof caller ID, treat any number list as a warning signal rather than proof of who placed a call."
+				: "You can browse the Top 25 most-reported U.S. spam and scam numbers right on this page, look up any number free on NoSpamCalls, or unlock the free Top-500 CSV and Top-100 .vcf phone blocklist with one email. All counts come from public FCC Consumer Complaints and FTC Do Not Call Reported Calls data. Because scammers frequently spoof caller ID, treat any number list as a warning signal rather than proof of who placed a call."
 		},
 		{
 			q: "What number gets the most spam call complaints right now?",
-			a: idx && idx.top[0]
+			a: !idx && fallback?.numbers[0]
+				? `In FCC Consumer Complaints data covering caller IDs over the last 30 days, ${formatNational(fallback.numbers[0].e164)} is the most-reported number, with ${nf(fallback.numbers[0].count)} complaints. This temporary view excludes FTC data. Caller ID can be spoofed, so the number may not belong to the company that called.`
+				: idx && idx.top[0]
 				? `In our current data, ${formatNational(idx.top[0].e164)} has the most federal complaints: ${nf(idx.top[0].total_gov_count)}${idx.top[0].top_subject ? `, mostly about “${idx.top[0].top_subject}”` : ""}. Caller ID can be spoofed, so the number may not belong to the company that called.`
-				: "See the table on this page; it is computed live from FCC and FTC complaint data."
+				: "The combined FCC and FTC list is temporarily unavailable. You can check the public FCC Consumer Complaints dataset linked on this page."
 		},
 		{
 			q: "Where does this spam call data come from?",
@@ -54,11 +64,11 @@
 	const datasetLd = $derived({
 		"@context": "https://schema.org",
 		"@type": "Dataset",
-		name: "NoSpamCalls US Scammer & Spam Phone Number List (2026)",
+		name: `NoSpamCalls US Scammer & Spam Phone Number List (${year})`,
 		description,
 		url: canonical,
 		keywords: [
-			"list of scammer phone numbers 2026",
+			`list of scammer phone numbers ${year}`,
 			"scammer phone numbers",
 			"US spam call list",
 			"robocalls",
@@ -89,7 +99,7 @@
 />
 <Breadcrumbs {crumbs} />
 
-<h1>List of Scammer Phone Numbers (2026): Live US Spam Call Data</h1>
+<h1>List of Scammer Phone Numbers ({year}): Live US Spam Call Data</h1>
 
 {#if !idx}
 	<div class="answer-box">
@@ -98,11 +108,49 @@
 			NoSpamCalls compiles a free U.S. list of reported spam and scammer phone numbers from two public federal datasets:
 			<a href="https://opendata.fcc.gov/Consumer/CGB-Consumer-Complaints-Data/3xyp-aqkj" rel="noopener noreferrer">FCC Consumer Complaints Data</a>
 			and the <a href="https://catalog.data.gov/dataset/do-not-call-dnc-reported-calls-data-api" rel="noopener noreferrer">FTC Do Not Call Reported Calls Data API</a>.
-			The live table is temporarily refreshing—meanwhile you can <a href="/#lookup">look up a phone number</a>,
+			{#if fallback}
+				Our combined index is temporarily unavailable, so the table below is taken directly from the FCC’s public data.
+			{:else}
+				The live table is temporarily unavailable.
+			{/if}
+			You can also <a href="/#lookup">look up a phone number</a>,
 			<a href="/blocklist">build a free blocklist</a>, browse the <a href="/area-code">area-code directory</a>,
 			or check our <a href="/scams">phone scam guides</a>.
 		</p>
 	</div>
+	{#if fallback}
+		<section>
+			<h2>Top {fallback.numbers.length} caller IDs reported to the FCC in the last 30 days</h2>
+			<p class="muted">
+				FCC unwanted-call complaints since {day(fallback.since)}, counting only the caller ID field. These counts do not include FTC reports or advertiser phone numbers.
+			</p>
+			<div class="table-wrap">
+				<table class="data-table">
+					<thead><tr><th>#</th><th>Number</th><th>FCC complaints</th><th>Latest FCC complaint</th></tr></thead>
+					<tbody>
+						{#each fallback.numbers as n, i (n.e164)}
+							<tr>
+								<td>{i + 1}</td>
+								<td><a href="/number/{e164ToSlug(n.e164)}">{formatNational(n.e164)}</a></td>
+								<td>{nf(n.count)}</td>
+								<td>{day(n.lastReported)}</td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+			<p class="muted">Complaints are unverified consumer reports. Caller ID is frequently spoofed, so a number here may not belong to the person or company that called.</p>
+		</section>
+	{/if}
+	<EmailCaptureBar
+		headline="Get the weekly spam call report — free"
+		sub="New top spam numbers, scam topics on the rise, and new TCPA settlements, in one short weekly email."
+		leadMagnet="data_index"
+		contextValue="weekly_report"
+		button="Send me the report"
+		unlockedText="You’ll get the weekly spam call report."
+		alwaysAsk
+	/>
 {:else}
 	<div class="answer-box">
 		<p class="answer-label">In short</p>
@@ -242,6 +290,28 @@
 		<pre class="code">NoSpamCalls. “Live US Spam Call &amp; Robocall Data Index.” {data.origin}/spam-call-data (accessed {day(new Date().toISOString())}). Built from FCC Consumer Complaints and FTC Do Not Call Reported Calls data.</pre>
 	</section>
 {/if}
+
+<section class="prose">
+	<h2>What to do if you got a call from a listed number</h2>
+	<ol>
+		<li>If you don’t recognize the caller, let the call go to voicemail. Don’t share personal or financial information with an unexpected caller.</li>
+		<li>If the caller says they represent your bank, a company, or a government agency, contact that organization yourself using a phone number or website you already know.</li>
+		<li>
+			Block the number and turn on scam filtering. See the guides for
+			<a href="/block-spam-calls/iphone">iPhone</a> and <a href="/block-spam-calls/android">Android</a>.
+		</li>
+		<li>
+			If the call offered to settle debts or lower your credit card interest rate, read about
+			<a href="/scams/debt-relief-robocalls">debt relief calls and scams</a>.
+		</li>
+		<li><a href="/report-spam-calls">Report unwanted calls to the FTC or FCC</a>.</li>
+	</ol>
+	<p>
+		<strong>Not seeing the number that called you?</strong> That doesn’t make it safe. Scammers change and fake caller IDs, and only some unwanted calls are reported to federal agencies. Use the
+		<a href="/#lookup">free number lookup</a> for a specific number, or browse by
+		<a href="/area-code">area code</a>.
+	</p>
+</section>
 
 <Faq faqs={faqs} />
 <p>Related: <a href="/blocklist">block these numbers</a> · <a href="/get-paid">TCPA settlement and evidence tools</a> · <a href="/compare">best spam blockers compared</a> · <a href="/area-code">area-code directory</a> · <a href="/report-spam-calls">report spam to the FTC and FCC</a></p>

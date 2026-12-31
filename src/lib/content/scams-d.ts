@@ -80,6 +80,7 @@ export const SCAMS_D: Guide[] = [
 			}
 		],
 		related: [
+			{ href: "/scams/debt-relief-robocalls", label: "Debt relief robocalls and lower interest rate scam calls" },
 			{ href: "/scams/loan-you-didnt-apply-for", label: "Calls about a loan you didn’t apply for" },
 			{ href: "/tcpa-rights", label: "Your rights under the TCPA" },
 			{ href: "/report-spam-calls", label: "How to report spam calls" },
@@ -450,6 +451,7 @@ export const SCAMS_D: Guide[] = [
 			}
 		],
 		related: [
+			{ href: "/scams/debt-relief-robocalls", label: "Debt relief robocalls and lower interest rate scam calls" },
 			{ href: "/scams/debt-collector", label: "Debt collector scams versus real collectors" },
 			{ href: "/scams/bank-fraud-alert", label: "Fake bank fraud alert calls and texts" },
 			{ href: "/blocklist", label: "Free spam number lookup" },

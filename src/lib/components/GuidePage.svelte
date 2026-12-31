@@ -41,7 +41,8 @@
 						origin,
 						path: guide.path,
 						headline: guide.headline,
-						description: guide.description
+						description: guide.description,
+						dateModified: guide.updated
 					}),
 			faqJsonLd(guide.faqs)
 		].filter(Boolean)

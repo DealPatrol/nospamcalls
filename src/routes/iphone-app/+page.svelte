@@ -23,9 +23,12 @@
 		{ href: '/', label: 'Home' },
 		{ href: path, label: 'Spam call blocker for iPhone' }
 	];
-	const title = 'Spam Call Blocker for iPhone | NoSpamCalls';
-	const description =
-		'Label suspected spam calls, block numbers you choose and filter scam texts with NoSpamCalls for iPhone. Start with a free number scan, then try Pro free for 7 days.';
+	const title = APP_STORE_URL
+		? 'Spam Call Blocker for iPhone | NoSpamCalls'
+		: 'iPhone Spam Call Blocker: Free Settings & App | NoSpamCalls';
+	const description = APP_STORE_URL
+		? 'Label suspected spam calls, block numbers you choose and filter scam texts with NoSpamCalls for iPhone. Start with a free number scan, then try Pro free for 7 days.'
+		: 'Block spam calls on iPhone for free today with built-in settings and carrier filters. Our call-labeling and blocking app is coming soon to the App Store.';
 
 	const faqs = [
 		{
@@ -92,6 +95,17 @@
 			leadMagnet="iphone_app_launch"
 			button="Notify me"
 		/>
+	{/if}
+
+	{#if !APP_STORE_URL}
+		<h2>How to block spam calls on iPhone before the app launches</h2>
+		<p>
+			You don’t have to wait for our app to reduce unwanted calls. Block specific numbers from your
+			recent calls, turn on Apple’s built-in screening for unknown callers, and enable your carrier’s
+			free spam filter. Our <a href="/block-spam-calls/iphone">step-by-step iPhone guide</a> shows where
+			to find these settings, and the <a href="/block-spam-calls">carrier blocking guides</a> cover
+			AT&amp;T, Verizon and T-Mobile.
+		</p>
 	{/if}
 
 	<h2>What you get free</h2>

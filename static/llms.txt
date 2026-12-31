@@ -30,6 +30,7 @@
 - [Phone and text scam guides](https://nospamcalls.org/scams)
 - [Package “stuck in customs” or tariff-fee text scams](https://nospamcalls.org/scams/package-delivery-tariff-text)
 - [Fake FTC calls threatening to deactivate your phone number](https://nospamcalls.org/scams/ftc-phone-deactivation)
+- [Debt relief robocalls and lower interest rate scam calls](https://nospamcalls.org/scams/debt-relief-robocalls): FTC warning signs, when telemarketed debt relief companies may charge fees under 16 CFR 310.4(a)(5), legitimate ways to get help with debt, and what to do after paying or sharing information.
 - [Calls or texts about a loan you didn’t apply for](https://nospamcalls.org/scams/loan-you-didnt-apply-for)
 - [Medicare scam calls](https://nospamcalls.org/scams/medicare): fake new/chip card, “free” brace and genetic-test calls, and plan-switch pitches; when Medicare really calls (Medicare.gov), HHS-OIG brace and genetic-testing alerts, 2026 enrollment dates (Oct 15–Dec 7; Medicare Advantage OEP Jan 1–Mar 31), and reporting to 1-800-MEDICARE and 1-800-HHS-TIPS.
 - [What "Scam Likely" means](https://nospamcalls.org/scam-likely)

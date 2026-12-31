@@ -5,6 +5,7 @@
 	import EmailCaptureBar from "#lib/components/EmailCaptureBar.svelte";
 	import AppCta from "#lib/components/AppCta.svelte";
 	import Faq from "#lib/components/Faq.svelte";
+	import ProCallout from "#lib/components/ProCallout.svelte";
 	import { FREE_TODAY } from "#lib/content/pro";
 	import { APP_FREE_FEATURES, APP_PRICING, APP_PRO_FEATURES, APP_STATUS_LABEL, APP_STORE_URL, APP_TRUST } from "#lib/content/iphone-app";
 	import { PAID_FEATURES, PAID_CHECKED } from "#lib/content/paid-features";
@@ -13,9 +14,9 @@
 	import type { PageProps } from "./$types";
 
 	let { data }: PageProps = $props();
-	const title = "NoSpamCalls | Free Spam Call Lookup, Blocking Guides & TCPA Tools";
+	const title = "Is This Number Spam? Free Spam Call Lookup | NoSpamCalls";
 	const description =
-		"Free spam number lookup backed by FTC and FCC complaints, a Top-100 spammer blocklist (.vcf), TCPA evidence and settlement resources, a demand-letter template, data-broker opt-outs, and Gmail spam filters.";
+		"Check who called you and whether a phone number was reported as spam to the FTC or FCC. Free lookup, plus tools to block unwanted calls on iPhone and Android.";
 	const canonical = $derived(`${data.origin}/`);
 	const nf = (n: number) => n.toLocaleString("en-US");
 
@@ -35,8 +36,12 @@
 		{
 			q: "Where does the spam number data come from?",
 			a: "From the FCC Consumer Complaints open dataset (unwanted calls) and the FTC Do Not Call Reported Calls Data API, refreshed daily, plus community reports on this site. Caller ID can be spoofed, so a listed number may not belong to the company that called."
-		}
-	];
+		},
+		{
+		q: "How can I tell if an unknown phone number is spam?",
+		a: "Enter the number in the free lookup to see whether it appears in FTC or FCC unwanted-call complaints or in community reports. No results does not prove a call is safe: caller ID can be spoofed, and not every unwanted call is reported. If a caller claims to be from a bank or government agency, contact that organization independently before sharing information."
+	},
+];
 </script>
 
 <SeoHead
@@ -69,6 +74,9 @@
 		<div class="tool-card" id="lookup">
 			<h2>Who called me? Free lookup</h2>
 			<SearchForm />
+			{#if !data.gov.numbers}
+				<p class="muted"><a href="/spam-call-data">See the list of most-reported spam phone numbers</a>.</p>
+			{/if}
 			{#if data.gov.numbers}
 				<p class="muted">
 					{nf(data.gov.numbers)} numbers from {nf(data.gov.complaints)} FTC and FCC complaints, refreshed daily.
@@ -164,6 +172,22 @@
 	</section>
 {/if}
 
+{#if data.fallback.length}
+	<section>
+		<h2>Caller IDs most reported to the FCC in the last 30 days</h2>
+		<p class="muted">Our combined index is temporarily unavailable. The counts below come directly from public FCC Consumer Complaints data and cover caller ID numbers only. Caller ID can be spoofed.</p>
+		<ul class="guide-index">
+			{#each data.fallback as n (n.e164)}
+				<li>
+					<a href="/number/{e164ToSlug(n.e164)}">{formatNational(n.e164)}</a>
+					— {n.count} FCC complaints
+				</li>
+			{/each}
+		</ul>
+		<p><a href="/spam-call-data">See the full live index →</a></p>
+	</section>
+{/if}
+
 <Faq {faqs} />
 
 <section>
@@ -172,7 +196,7 @@
 		<article class="card"><h3><a href="/protect">Free spam-protection checkup</a></h3><p>Six questions, a printable plan.</p></article>
 		<article class="card"><h3><a href="/stop-spam-calls">How to stop spam calls</a></h3><p>Do Not Call, state lists, carrier tools, and data brokers.</p></article>
 		<article class="card"><h3><a href="/block-spam-calls">Block spam calls</a></h3><p>iPhone, Android, AT&amp;T, Verizon, and T-Mobile guides.</p></article>
-		<article class="card"><h3><a href="/scams">Phone and text scam guides</a></h3><p>IRS, Social Security, <a href="/scams/medicare">Medicare</a>, <a href="/scams/loan-you-didnt-apply-for">loans you didn’t apply for</a>, car warranty, toll texts, one-ring calls, and more.</p></article>
+		<article class="card"><h3><a href="/scams">Phone and text scam guides</a></h3><p>IRS, Social Security, <a href="/scams/debt-relief-robocalls">debt relief robocalls</a>, <a href="/scams/medicare">Medicare</a>, <a href="/scams/loan-you-didnt-apply-for">loans you didn’t apply for</a>, car warranty, toll texts, one-ring calls, and more.</p></article>
 		<article class="card"><h3><a href="/report-spam-calls">Report spam to the FTC and FCC</a></h3><p>Where and how to file official complaints.</p></article>
 		<article class="card"><h3><a href="/tcpa-rights">Your TCPA rights</a></h3><p>What the Telephone Consumer Protection Act covers.</p></article>
 		<article class="card"><h3><a href="/scam-likely">What “Scam Likely” means</a></h3><p>Carrier warning labels explained, plus a <a href="/business">free business check</a>.</p></article>
@@ -184,3 +208,8 @@
 		<article class="card"><h3><a href="/best-spam-call-blockers">Best spam call blockers for iPhone</a></h3><p>Prices, privacy and limits, side by side.</p></article>
 	</div>
 </section>
+
+<ProCallout
+	feature="Automatic live call screening"
+	text="We are planning an optional feature that screens unknown calls automatically."
+/>

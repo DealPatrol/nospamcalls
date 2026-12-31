@@ -4,6 +4,7 @@ import { SCAMS_A } from "./scams-a";
 import { SCAMS_B } from "./scams-b";
 import { SCAMS_C } from "./scams-c";
 import { SCAMS_D } from "./scams-d";
+import { SCAMS_E } from "./scams-e";
 import type { Guide } from "./types";
 
 export type { Guide, GuideSection, RelatedLink } from "./types";
@@ -13,6 +14,7 @@ export const GUIDES: Guide[] = [
 	...SCAMS_B,
 	...SCAMS_C,
 	...SCAMS_D,
+	...SCAMS_E,
 	...BLOCK_GUIDES,
 	...LEARN_GUIDES
 ];

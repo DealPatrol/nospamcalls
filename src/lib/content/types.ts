@@ -12,6 +12,7 @@ export type Guide = {
 	headline: string;
 	answer: string;
 	schema: "Article" | "HowTo";
+	updated?: string;
 	howToName?: string;
 	howToSteps?: { name: string; text: string }[];
 	faqs: { q: string; a: string }[];

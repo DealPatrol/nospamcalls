@@ -2,6 +2,7 @@ import { allGuidePaths, SEO_HUB_PATHS } from "#lib/content/guides";
 import { AREA_CODES } from "#lib/data/area-codes";
 import { STATE_ENTRIES, stateSpamPath } from "#lib/content/state-spam";
 import { recentReportedSlugs } from "#lib/db";
+import { fccFallback } from "#lib/server/fcc-fallback";
 import { sitemapGovNumbers } from "#lib/server/gov";
 import { e164ToSlug } from "#lib/phone";
 import { absoluteUrl } from "#lib/site";
@@ -54,6 +55,11 @@ export const GET: RequestHandler = async () => {
 		numbers = [...new Set([...numbers, ...gov])];
 	} catch (err) {
 		console.error("sitemap gov number query failed", err);
+		// Keep reported-number pages discoverable while the database is unavailable.
+		const fallback = await fccFallback();
+		if (fallback) {
+			numbers = [...new Set([...numbers, ...fallback.numbers.map((n) => n.e164)])];
+		}
 	}
 
 	const urls = [

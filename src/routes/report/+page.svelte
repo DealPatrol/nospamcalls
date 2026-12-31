@@ -11,6 +11,7 @@
 		name="description"
 		content="Report a robocall, scam, telemarketer, or other unwanted caller. Reports are public user opinions, not verified facts."
 	/>
+	<link rel="canonical" href={data.origin + '/report'} />
 </svelte:head>
 
 <h1>Report a number</h1>
