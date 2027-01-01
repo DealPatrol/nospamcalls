@@ -13,6 +13,11 @@ export const GET: RequestHandler = async ({ request }) => {
 	}
 	try {
 		const result = await ingestGovComplaints({ days: 3, fccLimit: 5000, ftcPages: 4 });
+		const failed = [result.fcc.error ? 'fcc' : '', result.ftc.error ? 'ftc' : ''].filter(Boolean);
+		if (failed.length) {
+			console.error('Complaint import incomplete', { failed });
+			return json({ ok: false, failed, newComplaints: result.newComplaints }, { status: 502 });
+		}
 		return json({ ok: true, ...result });
 	} catch (err) {
 		console.error('gov ingest failed', err);

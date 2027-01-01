@@ -96,20 +96,24 @@ async function fetchJson(url: string, timeoutMs = 20000): Promise<unknown> {
 }
 
 /** FCC Consumer Complaints Data (Socrata dataset 3xyp-aqkj), issue = "Unwanted Calls". */
-export async function fetchFccComplaints(sinceIso: string, limit = 5000): Promise<Complaint[]> {
-	const where = `issue='Unwanted Calls' AND ticket_created > '${sinceIso.slice(0, 19)}'`;
+export async function fetchFccComplaints(sinceIso: string, limit = 5000, before?: string, offset = 0, onPage?: (size: number) => void): Promise<Complaint[]> {
+	const where = `issue='Unwanted Calls' AND ticket_created >= '${sinceIso.slice(0, 19)}'` +
+		(before ? ` AND ticket_created < '${before.slice(0, 19)}'` : '');
 	const url =
 		'https://opendata.fcc.gov/resource/3xyp-aqkj.json?' +
 		new URLSearchParams({
 			$select:
 				'id,ticket_created,issue_date,caller_id_number,advertiser_business_phone_number,type_of_call_or_messge,type_of_property_goods_or_services,city,state',
 			$where: where,
-			$order: 'ticket_created DESC',
+			$order: 'ticket_created DESC, id DESC',
+			$offset: String(offset),
 			$limit: String(limit)
 		}).toString();
 	const rows = (await fetchJson(url, 30000)) as Record<string, unknown>[];
 	const out: Complaint[] = [];
-	for (const row of Array.isArray(rows) ? rows : []) {
+	if (!Array.isArray(rows)) throw new Error('Unexpected FCC response');
+	onPage?.(rows.length);
+	for (const row of rows) {
 		const id = typeof row.id === 'string' ? row.id : null;
 		const at = validDate(row.ticket_created) ?? validDate(row.issue_date);
 		if (!id || !at) continue;
@@ -135,7 +139,7 @@ export async function fetchFccComplaints(sinceIso: string, limit = 5000): Promis
 }
 
 /** FTC Do Not Call Reported Calls Data API (api.ftc.gov/v0/dnc-complaints). */
-export async function fetchFtcComplaints(sinceIso: string, maxPages = 4): Promise<Complaint[]> {
+export async function fetchFtcComplaints(sinceIso: string, maxPages = 4, through = new Date().toISOString(), startPage = 0, onPage?: (size: number) => void): Promise<Complaint[]> {
 	const key = process.env.FTC_API_KEY || 'DEMO_KEY';
 	const since = sinceIso.slice(0, 10);
 	const out: Complaint[] = [];
@@ -145,19 +149,15 @@ export async function fetchFtcComplaints(sinceIso: string, maxPages = 4): Promis
 			new URLSearchParams({
 				api_key: key,
 				items_per_page: '50',
-				offset: String(page * 50),
+				offset: String((startPage + page) * 50),
 				created_date_from: `"${since} 00:00:00"`,
-				sort_by: 'created_date',
+				created_date_to: `"${through.slice(0, 10)} 23:59:59"`,
 				sort_order: 'DESC'
 			}).toString();
-		let body: { data?: { id?: string; attributes?: Record<string, unknown> }[] };
-		try {
-			body = (await fetchJson(url)) as typeof body;
-		} catch (err) {
-			if (page === 0) throw err;
-			break;
-		}
-		const data = Array.isArray(body.data) ? body.data : [];
+		const body = (await fetchJson(url)) as { data?: { id?: string; attributes?: Record<string, unknown> }[] };
+		if (!Array.isArray(body?.data)) throw new Error('Unexpected FTC response');
+		const data = body.data;
+		onPage?.(data.length);
 		for (const item of data) {
 			const a = item.attributes ?? {};
 			const id = typeof item.id === 'string' && /^[a-f0-9]{16,64}$/.test(item.id) ? item.id : null;
@@ -181,79 +181,60 @@ export async function fetchFtcComplaints(sinceIso: string, maxPages = 4): Promis
 	return out;
 }
 
-type Agg = {
-	e164: string;
-	ftc: number;
-	fcc: number;
-	subject: string | null;
-	method: string | null;
-	city: string | null;
-	state: string | null;
-	first: string;
-	last: string;
-	lastAt: number;
-};
-
-/** Inserts complaints we have not seen before and folds them into gov_spam_numbers. */
+/** Each batch reserves complaint IDs and updates the directory in one statement.
+ * Retrying an interrupted run cannot skip IDs from a rolled-back aggregate update. */
 export async function upsertComplaints(complaints: Complaint[]): Promise<{ newComplaints: number; numbers: number }> {
 	if (!complaints.length) return { newComplaints: 0, numbers: 0 };
 	await ensureSchema();
 	const sql = sqlClient();
-	let fresh: Complaint[] = [];
-	for (let i = 0; i < complaints.length; i += 1000) {
-		const chunk = complaints.slice(i, i + 1000);
-		const inserted = (await sql`
-			INSERT INTO gov_complaint_ids (source, complaint_id, e164)
-			SELECT * FROM unnest(${chunk.map((c) => c.source)}::text[], ${chunk.map((c) => c.id)}::text[], ${chunk.map((c) => c.e164)}::text[])
-			ON CONFLICT DO NOTHING
-			RETURNING source, complaint_id`) as { source: string; complaint_id: string }[];
-		const keys = new Set(inserted.map((r) => `${r.source}|${r.complaint_id}`));
-		fresh = fresh.concat(chunk.filter((c) => keys.has(`${c.source}|${c.id}`)));
-	}
-	const byNumber = new Map<string, Agg>();
-	for (const c of fresh) {
-		const t = new Date(c.at).getTime();
-		const agg = byNumber.get(c.e164) ?? {
-			e164: c.e164, ftc: 0, fcc: 0, subject: null, method: null, city: null, state: null,
-			first: c.at, last: c.at, lastAt: 0
-		};
-		if (c.source === 'ftc') agg.ftc++;
-		else agg.fcc++;
-		if (t >= agg.lastAt) {
-			agg.lastAt = t;
-			agg.last = c.at;
-			agg.subject = c.subject ?? agg.subject;
-			agg.method = c.method ?? agg.method;
-			agg.city = c.city ?? agg.city;
-			agg.state = c.state ?? agg.state;
-		}
-		if (t < new Date(agg.first).getTime()) agg.first = c.at;
-		byNumber.set(c.e164, agg);
-	}
-	const aggs = [...byNumber.values()];
-	for (let i = 0; i < aggs.length; i += 500) {
-		const chunk = aggs.slice(i, i + 500);
-		await sql`
-			INSERT INTO gov_spam_numbers AS g (e164, ftc_count, fcc_count, total_gov_count, top_subject, top_method, sample_city, sample_state, first_reported_at, last_reported_at, updated_at)
-			SELECT e164, ftc, fcc, ftc + fcc, subject, method, city, state, first_at, last_at, NOW()
-			FROM unnest(
-				${chunk.map((a) => a.e164)}::text[], ${chunk.map((a) => a.ftc)}::int[], ${chunk.map((a) => a.fcc)}::int[],
-				${chunk.map((a) => a.subject)}::text[], ${chunk.map((a) => a.method)}::text[], ${chunk.map((a) => a.city)}::text[],
-				${chunk.map((a) => a.state)}::text[], ${chunk.map((a) => a.first)}::timestamptz[], ${chunk.map((a) => a.last)}::timestamptz[]
-			) AS t(e164, ftc, fcc, subject, method, city, state, first_at, last_at)
-			ON CONFLICT (e164) DO UPDATE SET
+	const touched = new Set<string>();
+	let newComplaints = 0;
+	for (let i = 0; i < complaints.length; i += 500) {
+		const chunk = complaints.slice(i, i + 500);
+		const results = await sql`
+			WITH incoming AS (
+				SELECT DISTINCT ON (source, id) *
+				FROM jsonb_to_recordset(${JSON.stringify(chunk)}::jsonb)
+					AS c(source text, id text, e164 text, subject text, method text, city text, state text, at timestamptz)
+				ORDER BY source, id, at DESC
+			), inserted AS (
+				INSERT INTO gov_complaint_ids (source, complaint_id, e164)
+				SELECT source, id, e164 FROM incoming ORDER BY source, id
+				ON CONFLICT DO NOTHING RETURNING source, complaint_id
+			), fresh AS (
+				SELECT c.* FROM incoming c JOIN inserted i ON i.source=c.source AND i.complaint_id=c.id
+			), totals AS (
+				SELECT e164, count(*) FILTER (WHERE source='ftc') AS ftc,
+					count(*) FILTER (WHERE source='fcc') AS fcc, count(*) AS n,
+					(array_agg(subject ORDER BY at DESC, id) FILTER (WHERE subject IS NOT NULL))[1] AS subject,
+					(array_agg(method ORDER BY at DESC, id) FILTER (WHERE method IS NOT NULL))[1] AS method,
+					(array_agg(city ORDER BY at DESC, id) FILTER (WHERE city IS NOT NULL))[1] AS city,
+					(array_agg(state ORDER BY at DESC, id) FILTER (WHERE state IS NOT NULL))[1] AS state,
+					min(at) AS first_at, max(at) AS last_at FROM fresh GROUP BY e164
+			), written AS (
+				INSERT INTO gov_spam_numbers AS g (e164, ftc_count, fcc_count, total_gov_count, top_subject, top_method, sample_city, sample_state, first_reported_at, last_reported_at, updated_at)
+				SELECT e164, ftc, fcc, n, subject, method, city, state, first_at, last_at, NOW()
+				FROM totals ORDER BY e164
+				ON CONFLICT (e164) DO UPDATE SET
 				ftc_count = g.ftc_count + EXCLUDED.ftc_count,
 				fcc_count = g.fcc_count + EXCLUDED.fcc_count,
 				total_gov_count = g.total_gov_count + EXCLUDED.total_gov_count,
 				top_subject = CASE WHEN EXCLUDED.last_reported_at >= g.last_reported_at THEN COALESCE(EXCLUDED.top_subject, g.top_subject) ELSE COALESCE(g.top_subject, EXCLUDED.top_subject) END,
 				top_method = CASE WHEN EXCLUDED.last_reported_at >= g.last_reported_at THEN COALESCE(EXCLUDED.top_method, g.top_method) ELSE COALESCE(g.top_method, EXCLUDED.top_method) END,
-				sample_city = COALESCE(EXCLUDED.sample_city, g.sample_city),
-				sample_state = COALESCE(EXCLUDED.sample_state, g.sample_state),
+				sample_city = CASE WHEN EXCLUDED.last_reported_at >= g.last_reported_at THEN COALESCE(EXCLUDED.sample_city, g.sample_city) ELSE COALESCE(g.sample_city, EXCLUDED.sample_city) END,
+				sample_state = CASE WHEN EXCLUDED.last_reported_at >= g.last_reported_at THEN COALESCE(EXCLUDED.sample_state, g.sample_state) ELSE COALESCE(g.sample_state, EXCLUDED.sample_state) END,
 				first_reported_at = LEAST(g.first_reported_at, EXCLUDED.first_reported_at),
 				last_reported_at = GREATEST(g.last_reported_at, EXCLUDED.last_reported_at),
-				updated_at = NOW()`;
+				updated_at = NOW()
+				RETURNING e164
+			)
+			SELECT t.e164, t.n::int AS added FROM totals t JOIN written USING (e164)`;
+		for (const row of results) {
+			touched.add(row.e164);
+			newComplaints += Number(row.added);
+		}
 	}
-	return { newComplaints: fresh.length, numbers: aggs.length };
+	return { newComplaints, numbers: touched.size };
 }
 
 export async function ingestGovComplaints(opts: { days?: number; fccLimit?: number; ftcPages?: number } = {}) {
@@ -504,4 +485,36 @@ export async function dataIndex(): Promise<DataIndex> {
 		subjects: num<{ label: string; numbers: number; complaints: number }>(subjects),
 		methods: num<{ label: string; numbers: number; complaints: number }>(methods)
 	};
+}
+
+/** Replay one completed UTC calendar day. Keep the interactive site and scheduled job independent. */
+export async function replayDay(day: string, source: 'fcc' | 'ftc', apply = false, startPage = 0) {
+	const start = new Date(day + 'T00:00:00Z');
+	const end = new Date(+start + 86400000);
+	if (!/^\d{4}-\d\d-\d\d$/.test(day) || !Number.isFinite(+start) ||
+			start.toISOString().slice(0, 10) !== day || +end > Date.now() ||
+			!['fcc', 'ftc'].includes(source) || !Number.isSafeInteger(startPage) || startPage < 0) {
+		throw new Error('Expected a completed calendar day, a valid source and a non-negative page');
+	}
+	const size = source === 'fcc' ? 1000 : 50;
+	let added = 0;
+	let valid = 0;
+	let previous = '';
+	for (let page = startPage; page < startPage + 500; page++) {
+		let raw = 0;
+		const count = (n: number) => { raw = n; };
+		const rows = source === 'fcc'
+			? await fetchFccComplaints(start.toISOString(), size, end.toISOString(), page * size, count)
+			: await fetchFtcComplaints(start.toISOString(), 1, end.toISOString(), page, count);
+		if (rows.some((r) => r.at.slice(0, 10) !== day)) throw new Error('Source returned a different day');
+		const ids = rows.map((r) => r.id).join(',');
+		if (ids && ids === previous) throw new Error('Source repeated a page');
+		previous = ids;
+		valid += rows.length;
+		if (apply) added += (await upsertComplaints(rows)).newComplaints;
+		if (raw < size) return { day, source, apply, valid, added, lastPage: page };
+		if (apply) console.log({ day, source, nextPage: page + 1 });
+		await new Promise((resolve) => setTimeout(resolve, 300));
+	}
+	throw new Error('Page limit reached. Resume at the next page.');
 }
