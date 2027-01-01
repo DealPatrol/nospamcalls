@@ -505,7 +505,7 @@ export async function replayDay(day: string, source: 'fcc' | 'ftc', apply = fals
 		const count = (n: number) => { raw = n; };
 		const rows = source === 'fcc'
 			? await fetchFccComplaints(start.toISOString(), size, end.toISOString(), page * size, count)
-			: await fetchFtcComplaints(start.toISOString(), 1, end.toISOString(), page, count);
+			: await fetchFtcComplaints(start.toISOString(), 1, day, page, count);
 		if (rows.some((r) => r.at.slice(0, 10) !== day)) throw new Error('Source returned a different day');
 		const ids = rows.map((r) => r.id).join(',');
 		if (ids && ids === previous) throw new Error('Source repeated a page');
