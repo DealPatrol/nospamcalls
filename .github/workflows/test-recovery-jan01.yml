@@ -1,0 +1,28 @@
+name: Check complaint feed recovery
+on:
+  push:
+    branches: [verify/complaint-recovery-jan01]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 475723efe97aa5285da958466672ca61228432c5
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm run test:call-directory
+      - run: npx --yes tsx@4.21.0 --test scripts/test-complaint-recovery.ts
+      - name: Exercise SQL against temporary tables on the local runner
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres createuser --createdb "$USER"
+          createdb "$USER"
+          node scripts/test-complaint-sql.mjs
+      - run: npm run check
+      - run: npm run build
